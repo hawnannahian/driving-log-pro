@@ -3732,7 +3732,7 @@ body.timing #overview #nextCard{display:none}
 /* v1.138 — Lesson progress road (no text): road, round car markers, finish flag. Completed = green + tick, active = yellow, upcoming = white. */
 .lprog{margin:0 0 10px;padding:10px 6px;border:1px solid #e6ebf3;border-radius:20px;background:linear-gradient(180deg,#fff,#f7f9fd);box-shadow:0 8px 22px #1d2a5a14,0 1px 0 #fff inset}
 .lprog.hidden{display:none}
-.lp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 4px 10px;scroll-snap-type:x proximity}
+.lp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 4px 10px}
 .lp-scroll::-webkit-scrollbar{display:none}
 .lp-track{position:relative;display:flex;align-items:center;gap:14px;width:max-content;min-width:100%;padding:0 12px;justify-content:space-around}
 .lp-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:30px;margin-top:-6px;border-radius:15px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px) 6px 50%/auto 3px no-repeat,linear-gradient(180deg,#667289,#4d586f);box-shadow:0 6px 10px #28324a33,inset 0 2px 0 #ffffff33}
@@ -4532,3 +4532,20 @@ body{--ios-bg:#f2f2f7}
 .veh-edit>b{grid-column:1/-1;font-size:15px}
 .veh-edit label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#53627a;min-width:0}
 .veh-edit input,.veh-edit select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--white);color:var(--ink);min-width:0}
+
+/* v1.217 — New expense: one-row categories, quick dates, bar at the very bottom, no history in the form */
+.date-quick{display:none}
+@media(max-width:720px){
+#recordDialog[data-mode="expense"] form{padding-bottom:0;scrollbar-width:none}
+#recordDialog[data-mode="expense"] form::-webkit-scrollbar,#recordDialog[data-mode="expense"] .formgrid::-webkit-scrollbar{display:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips::-webkit-scrollbar{display:none}
+#recordDialog[data-mode="expense"] .typechips button{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;font-size:15px}
+#recordDialog[data-mode="expense"] .typechips button.hidden{display:none}
+#recordDialog[data-mode="expense"] .typechips .chip-ico{width:20px;height:20px}
+#recordDialog[data-mode="expense"] #expenseHistory{display:none}
+#recordDialog[data-mode="expense"] .date-quick{display:flex;gap:8px;padding:0 0 14px}
+#recordDialog[data-mode="expense"] .date-quick button{min-height:36px;padding:0 14px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);color:var(--blue);font-size:14px;font-weight:700}
+#recordDialog[data-mode="expense"] #saveRecord:disabled{opacity:.45;box-shadow:none}
+}
+@media(max-width:720px){#recordDialog[data-mode="expense"] .formgrid>.typechips{min-height:58px;align-self:start}#recordDialog[data-mode="expense"] .formgrid>.veh-card{align-self:start}}

@@ -19,3 +19,10 @@ test("vehicle card, price per litre and settings list exist",()=>{
 test("a student cannot be saved with another student's phone number",()=>{
  assert.match(app,/This phone number already belongs to/);
 });
+test("v1.217: New expense polish — guard, quick dates, one-row categories",()=>{
+ assert.match(app,/Enter the amount\./);
+ assert.match(app,/function syncExpenseSave/);
+ assert.ok(html.includes('id="dateQuick"'));
+ const css=fs.readFileSync(__dirname+"/../styles.css","utf8");
+ assert.match(css,/data-mode="expense"\] form\{padding-bottom:0/);
+});
