@@ -1,3 +1,7 @@
+## v1.225 — Log tab polish (2026-12-10)
+- CSS only: navy "Today's performance" card with centred figures, chevrons on the totals row and Sort, round student initials, grey "Student total", status pills. No data, accounting or filter change. Not tested on a real iPhone.
+- Files: styles.css, index.html (version), sw.js (cache v289), this file, AGENT_SYNC.md.
+
 ## v1.224 — Expense sheet polish (2026-12-10)
 - Display only: no focus ring on Cancel when the record sheet opens (focus starts on the title), no stray line above Litres, no empty space under "Last reading". Not tested on a real iPhone.
 - Files: index.html, styles.css, sw.js (cache v288), this file, AGENT_SYNC.md.
