@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.226: Fuel report redesign (Claude)
+- v1.225 (PR #336, a38794b) verified deployed. v1.226 changes Reports → Fuel presentation only; cache v290.
+
 ### 2026-12-10 — v1.225: Log tab polish (Claude)
 - v1.224 (PR #335, bbfdf2c) verified deployed. v1.225 is CSS only; cache v289.
 
