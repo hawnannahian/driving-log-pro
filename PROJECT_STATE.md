@@ -1,3 +1,10 @@
+## v1.211 — iOS multi-vehicle management UI (2026-12-10; owner requested applying the approved design)
+- Added a Vehicles tab with fleet cards, vehicle profile editor (name, registration, year, transmission and fuel type), per-vehicle latest odometer, expense record count and tracked expense total.
+- Added a compact Your Vehicles section to Overview and quick vehicle-pick chips in the New Expense form. Vehicle profiles are stored in the existing local app state and therefore travel with normal app backup/sync.
+- Fuel, Maintenance and Insurance records now require a vehicle selection before saving. General expenses and refunds can remain unassigned. Existing records are not auto-assigned or rewritten; no bulk migration was performed.
+- Editing an existing profile keeps its vehicle name read-only to avoid silently detaching expense history. No merge or deployment. Real iPhone/WebKit QA still required.
+- Files: app.js, index.html, styles.css, sw.js (cache v275). Branch: feat/multi-vehicle-expense-redesign. Draft PR #322.
+
 ## v1.210 — Multi-vehicle expense records and vehicle-scoped fuel reporting (2026-12-10; owner authorized implementation on a feature branch)
 - Expense records can optionally store a vehicle name. The expense form offers suggestions from already-used vehicle names; a new name becomes available after its first saved record. Existing records are left unchanged and remain Unassigned until the owner explicitly edits them. No live data migration or bulk reassignment is included.
 - Fuel odometer checks and live previous-reading calculations are scoped to the same vehicle (including a separate Unassigned history). The Odometer history list calculates differences within each vehicle instead of across vehicles.
