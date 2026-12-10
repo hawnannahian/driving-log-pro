@@ -1,3 +1,10 @@
+## v1.223 — Clean New expense, History and Edit, month total, update fix (2026-12-10; merged by owner instruction "Apply it"; not deployed until Pages succeeds)
+- Expense sheet restyled to the owner-approved demo: Cancel / title / History header, five category tiles, navy amount card, one-row vehicle switch, plain grouped lists, full-width Save. Today/Yesterday quick buttons are hidden. Lesson form unchanged.
+- History button opens the expense history inside the same sheet; each row says Edit. Month total uses totals().expenses (same definition as Reports). Display only; no stored data or accounting changed.
+- Update fix: the revert/re-apply of v1.219 left sw.js at v283 while v1.221/v1.222 notes claimed v285/v286, so installed phones never saw v1.222. A test now requires sw.js to match the newest entry here.
+- Not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v287), tests, this file.
+
 ## v1.222 — Fuel cost per lesson hour (2026-12-10)
 - Reports → Fuel card: new row "Fuel cost per lesson hour" = Fuel expenses in the period ÷ lesson hours in the period (same hours as the Reports total). Display only; no stored data or accounting changed. An estimate, not a per-lesson measurement. Not tested on a real iPhone.
 - Files: app.js, index.html, sw.js (cache v286), this file.

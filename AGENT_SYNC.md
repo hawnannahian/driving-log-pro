@@ -5,6 +5,10 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.223: clean expense sheet, History/Edit, month total, update fix (Claude)
+- Display only (no data/accounting change). sw cache v287, footer v1.223. Fixed: sw.js had stayed at v283 after the #330 revert/re-apply, and a late dialog "close" event stripped expense mode when editing from history.
+- Rule: never revert sw.js's cache number; tests/expense-redesign.test.js checks it against PROJECT_STATE. Not tested on a real iPhone.
+
 ### 2026-12-10 — v1.212: manual / automatic car (Claude)
 - Entry field `car` ("manual"/"automatic", missing = manual) on Lesson and Fuel; defaults in `state.work.rates`. Keep it this small: no vehicle profiles or Vehicles tab (owner had #322/#323 removed).
 - Not tested: real iPhone.
