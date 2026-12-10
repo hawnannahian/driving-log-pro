@@ -1162,8 +1162,7 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{
 .sectionhead h2{font-size:18px}
 .btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-/* ==========================================================
-   PREMIUM REDESIGN · ALL MAIN TABS + PROFILE SUB-PAGES
+/* ===================================================   PREMIUM REDESIGN · ALL MAIN TABS + PROFILE SUB-PAGES
    Visual-only layer: keeps existing IDs, data flow and actions.
    ========================================================== */
 :root{
@@ -4707,3 +4706,17 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .amount-hero .costfield input{font-size:46px}
 }
 @media(max-width:720px){#recordDialog[data-mode="expense"] .typechips button.active{box-shadow:0 5px 12px color-mix(in srgb,var(--acc) 30%,transparent)}}
+#log .recordicon.exp svg{display:block}
+#log .recordicon.exp.Fuel{background:#e8f0ff;color:var(--blue)}
+#log .recordicon.exp.Insurance{background:#e6f6ee;color:var(--green)}
+#log .recordicon.exp.Refund{background:#f0ecff;color:#6a4fd8}
+#log .log-summary-title{font-size:12px;margin-bottom:2px}
+#log .log-kpi b{font-size:17px}
+#log .log-list-heading h3{white-space:nowrap;font-size:18px}
+#log .log-list-heading #logResultCount{white-space:nowrap;padding:5px 9px;font-size:11px}
+@media(max-width:420px){
+#log .payrow{flex-direction:column;gap:6px}
+#log .payrow .markpaid{min-height:42px;width:100%;border-radius:12px}
+#log .recordmain small.cum{font-size:12px}
+}
+@media(max-width:420px){#log .payrow .markpaid{align-self:stretch;flex:none}}

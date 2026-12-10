@@ -1,3 +1,7 @@
+## v1.219 — Premium New expense + side-by-side vehicles + Log polish (2026-12-10; merged by owner instruction "Apply it"; not deployed until Pages succeeds)
+- Combines the premium New expense redesign (display only; per-category accent, centred amount, side-by-side vehicle cards, frosted header/bar) with the v1.218 Log polish (expense icons, litres/km on Fuel, stacked Mark paid). No data shape change beyond v1.217. Not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v283), this file.
+
 ## v1.217 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
 - New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
 - Compatibility: records saved before this release have no `vehicle`; they resolve to the vehicle with their `car` transmission. Nothing is rewritten, deleted or reassigned. Expenses saved now keep `car` too, so older app versions still read them.
@@ -17,6 +21,10 @@
 - Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
 - Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
 - Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
+
+## v1.218 — Log tab polish (2026-12-10; draft PR, not merged, not deployed)
+- Follow-up to v1.216 (these polish commits were pushed after #328 merged): expense rows get type icons and litres/km on Fuel, "Mark paid" stacks under the card on narrow phones, shorter summary labels, no repeated day-group counts. Display only; no data or accounting change.
+- Files: app.js, index.html, styles.css, sw.js (cache v282), this file.
 
 ## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
