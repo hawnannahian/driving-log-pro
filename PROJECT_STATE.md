@@ -1,3 +1,7 @@
+## v1.224 — Expense sheet polish (2026-12-10)
+- Display only: no focus ring on Cancel when the record sheet opens (focus starts on the title), no stray line above Litres, no empty space under "Last reading". Not tested on a real iPhone.
+- Files: index.html, styles.css, sw.js (cache v288), this file, AGENT_SYNC.md.
+
 ## v1.223 — Clean New expense, History and Edit, month total, update fix (2026-12-10; merged by owner instruction "Apply it"; not deployed until Pages succeeds)
 - Expense sheet restyled to the owner-approved demo: Cancel / title / History header, five category tiles, navy amount card, one-row vehicle switch, plain grouped lists, full-width Save. Today/Yesterday quick buttons are hidden. Lesson form unchanged.
 - History button opens the expense history inside the same sheet; each row says Edit. Month total uses totals().expenses (same definition as Reports). Display only; no stored data or accounting changed.

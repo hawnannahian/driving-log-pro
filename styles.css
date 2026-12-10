@@ -4772,3 +4772,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .typechips button[data-type]:not(.active) .chip-ico{color:#14233a}
 #recordDialog[data-mode="expense"] .typechips button[data-type]{font-size:10px;letter-spacing:-.1px}
 #recordDialog[data-mode="expense"] .veh-opt .veh-copy{display:flex;align-items:center;justify-content:center;width:100%;margin:0;text-align:center}
+/* v1.224 */
+#recordTitle:focus{outline:0}
+#recordDialog[data-mode="expense"] .record-rate-panel label:has(>#fLitres){border-top:0}
+#recordDialog[data-mode="expense"] .odo-calc:empty,#recordDialog[data-mode="expense"] .odo-status:empty{display:none}
