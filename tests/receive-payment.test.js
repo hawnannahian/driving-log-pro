@@ -14,7 +14,7 @@ test("v1.99: it reuses the course ledger - no new top-level data",()=>{
 });
 test("v1.100: only this student's unlinked lessons can be covered: scheduled unpaid ones, and already-Paid lessons of the received date",()=>{
   const code=app.slice(app.indexOf("const receiveEligible"),app.indexOf("const receiveHours"));
-  for(const part of ["sameName(e.student,s.name)","e.done!==false","!e.course","!e.pkg","courseTransferPaid","(!isDone(e)&&!e.paid)","e.paid&&!!date&&e.date===date"])assert.ok(code.includes(part),part);
+  for(const part of ["stuIs(s)(e)","e.done!==false","!e.course","!e.pkg","courseTransferPaid","(!isDone(e)&&!e.paid)","e.paid&&!!date&&e.date===date"])assert.ok(code.includes(part),part);
 });
 test("v1.100: an already-Paid lesson is never pre-ticked and its payment is replaced, not doubled",()=>{
   assert.match(app,/if\(reset&&!i\.dataset\.paid&&h<=left\+\.001\)/);

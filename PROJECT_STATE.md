@@ -1,3 +1,9 @@
+## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
+- Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
+- Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
+- Not changed: accounting formulas, the rule that blocks a duplicate name, calendar/WhatsApp lookups other than via `stuOf`.
+- Files: app.js, reports-dashboard.js, index.html, sw.js (cache v279), tests/student-match.test.js, tests/multiple-booking.test.js, tests/receive-payment.test.js, this file.
+
 ## v1.214 — Student identity, step 1 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - New lessons and new courses also store the student's id as optional `sid`. Names are still the key everywhere; nothing is matched, counted or paid differently yet. Old records have no `sid` and are not rewritten. Repeat copies and quick-add keep `sid`.
 - A student cannot be saved with a phone number (last 9 digits) another student already has.
