@@ -16,3 +16,6 @@ test("expense save stores the vehicle id and a category Save label",()=>{
 test("vehicle card, price per litre and settings list exist",()=>{
  for(const id of["vehCard","vehSelect","fPPL","vehList"])assert.ok(html.includes('id="'+id+'"'),id);
 });
+test("a student cannot be saved with another student's phone number",()=>{
+ assert.match(app,/This phone number already belongs to/);
+});
