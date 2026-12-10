@@ -4515,3 +4515,20 @@ body{--ios-bg:#f2f2f7}
 .cartag.manual{background:#d6e8ff;color:#003e85}
 .cartag.automatic{background:#ffe8cc;color:#7a3e00}
 #crManual,#crAuto{width:7em;font-size:16px;text-align:right}
+
+/* v1.213 — vehicle card (New expense) and vehicle settings */
+.veh-card{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 1px 3px #101c3310}
+.veh-card.hidden{display:none}
+.veh-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#edf1ff;color:var(--blue)}
+.veh-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.veh-copy{display:grid;gap:2px;min-width:0;flex:1}
+.veh-copy b{font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.veh-copy small{font-size:13px;color:var(--muted);line-height:1.35}
+.veh-chev{flex:none;color:var(--blue);font-size:22px;font-weight:700}
+.veh-card select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.veh-card:focus-within{outline:3px solid #315ee826}
+.veh-list{display:grid;gap:14px;margin:0 20px}
+.veh-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.veh-edit>b{grid-column:1/-1;font-size:15px}
+.veh-edit label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#53627a;min-width:0}
+.veh-edit input,.veh-edit select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--white);color:var(--ink);min-width:0}

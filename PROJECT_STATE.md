@@ -1,3 +1,11 @@
+## v1.213 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
+- New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
+- Compatibility: records saved before this release have no `vehicle`; they resolve to the vehicle with their `car` transmission. Nothing is rewritten, deleted or reassigned. Expenses saved now keep `car` too, so older app versions still read them.
+- Odometer previous reading, "+km", odometer warnings and consumption are now worked out per vehicle (never mixed).
+- New expense: vehicle card with picker (name, registration, year, transmission, fuel, last odometer), Price per litre that works both ways (not stored; derived), and a Save button that names the category (Save Fuel Record / Expense / Insurance / Maintenance / Refund).
+- Not done (need owner approval, new data fields): per-category fields (insurance provider/policy/expiry, garage, next-service reminder, related expense), vehicle photo, adding/removing vehicles. Expense history still shows inside the form (existing feature and tests).
+- Files: app.js, index.html, styles.css, sw.js (cache v277), tests/vehicles.test.js, this file.
+
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
 - New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.
 - Settings → Car rates: two default hourly rates (stored in `state.work.rates`). Manual uses the student's own rate first, then the manual default; Automatic uses the automatic default. Only NEW lessons are pre-filled.
