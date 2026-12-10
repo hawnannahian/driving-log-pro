@@ -1,3 +1,7 @@
+## v1.220 — Rollback of #330 (2026-12-10)
+- Owner reported the app stuck after v1.219. Cause not reproduced (Chromium loads fine; no real iPhone available). #330 reverted as a safe rollback; cache bumped to v284 so phones refetch. Redo later after reproducing on a device.
+- Files: app.js, index.html, styles.css, sw.js, tests, this file.
+
 ## v1.217 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
 - New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
 - Compatibility: records saved before this release have no `vehicle`; they resolve to the vehicle with their `car` transmission. Nothing is rewritten, deleted or reassigned. Expenses saved now keep `car` too, so older app versions still read them.
