@@ -4510,3 +4510,25 @@ body{--ios-bg:#f2f2f7}
 #reports .rs-row b,#reports .rs-row b.exp{color:#0b0f1a!important}
 #reports .rsum .dashactions{margin:4px 0 14px}
 #reports .rep-period.rep-seg{margin-top:0}
+/* v1.210 — vehicle-aware expense entry, history and fuel reporting. */
+#recordDialog .vehiclefield{grid-column:1/-1;gap:4px;font-size:13px}
+#recordDialog .vehiclefield small{color:#7b879a;font-size:11px;font-weight:550;line-height:1.4}
+#recordDialog .vehiclefield.hidden{display:none!important}
+#recordDialog .expense-history-head{flex-wrap:wrap}
+#recordDialog .expense-history-filter{display:block;min-width:0}
+#recordDialog .expense-history-filter select{min-height:34px!important;padding:5px 8px!important;border-radius:9px!important;font-size:12px!important;font-weight:700!important}
+#recordDialog .expense-history-head>span{margin-left:auto}
+#reports .fuelhead{align-items:center;gap:12px}
+#reports .fuel-vehicle-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;font-weight:750}
+#reports .fuel-vehicle-filter select{max-width:180px;min-width:0;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);font:inherit;font-size:12px;font-weight:750}
+#reports .vehicle-expense-breakdown{margin-top:14px;padding-top:12px;border-top:1px solid #e8edf5}
+#reports .vehicle-expense-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--navy);font-size:13px}
+#reports .vehicle-expense-head strong{font-size:14px;font-variant-numeric:tabular-nums}
+#reports .vehicle-expense-rows{display:grid;gap:7px}
+#reports .vehicle-expense-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid #e9edf5;border-radius:12px;background:#fbfcff}
+#reports .vehicle-expense-row>span{display:grid;gap:3px;min-width:0}
+#reports .vehicle-expense-row b{font-size:12px;color:var(--ink)}
+#reports .vehicle-expense-row small{color:var(--muted);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+#reports .vehicle-expense-row>strong{flex:none;font-size:13px;color:var(--navy);font-variant-numeric:tabular-nums}
+#reports .vehicle-expense-rows>.muted{margin:4px 0;font-size:12px}
+@media(max-width:390px){#reports .fuelhead{align-items:flex-start;flex-direction:column}#reports .fuel-vehicle-filter{width:100%;justify-content:space-between}#reports .fuel-vehicle-filter select{flex:1;max-width:none}}
