@@ -26,3 +26,12 @@ test("v1.217: New expense polish — guard, quick dates, one-row categories",()=
  const css=fs.readFileSync(__dirname+"/../styles.css","utf8");
  assert.match(css,/data-mode="expense"\] form\{padding-bottom:0/);
 });
+test("v1.217: category details are one optional `detail` object; vehicles can be added, hidden (never deleted) and have a photo",()=>{
+ assert.match(app,/const CAT_FIELDS=/);
+ assert.match(app,/e\.detail=dt/);
+ assert.match(app,/else if\(old&&old\.detail\)e\.detail=old\.detail/,"a lesson or non-expense edit keeps existing detail");
+ assert.match(app,/const vehPick=/);
+ assert.doesNotMatch(app,/vehicles\(\)\.filter\(v=>v\.id!==/,"no code path removes a vehicle");
+ assert.match(app,/canvas.*toDataURL\("image\/jpeg"/s);
+ assert.ok(html.includes('data-vadd="Manual"')&&html.includes('data-vadd="Automatic"'));
+});
