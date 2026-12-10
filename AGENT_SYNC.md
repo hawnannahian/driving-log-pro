@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.225: Log tab polish (Claude)
+- v1.224 (PR #335, bbfdf2c) verified deployed. v1.225 is CSS only; cache v289.
+
 ### 2026-12-10 — v1.224: expense sheet polish after recheck (Claude)
 - v1.223 (PR #334, a96866c) verified deployed; v1.222 → v1.223 update tested in Chromium. v1.224 is CSS plus title autofocus; cache v288.
 

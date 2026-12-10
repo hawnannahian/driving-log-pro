@@ -4776,3 +4776,23 @@ body{--ios-bg:#f2f2f7}
 #recordTitle:focus{outline:0}
 #recordDialog[data-mode="expense"] .record-rate-panel label:has(>#fLitres){border-top:0}
 #recordDialog[data-mode="expense"] .odo-calc:empty,#recordDialog[data-mode="expense"] .odo-status:empty{display:none}
+/* v1.225 — Log tab polish: navy summary matching the expense sheet, centred figures, clear disclosure and sort chevrons, status pills. */
+#log .log-summary{padding:16px 0 0;border:0;border-radius:20px;background:#10294a;box-shadow:0 6px 18px #10294a26;overflow:hidden}
+#log .log-summary-title{margin:0 0 8px;padding:0 16px;color:#b9c9e2}
+#log .log-summary-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 0 14px;background:none;border:0}
+#log .log-kpi{align-items:center;justify-content:center;padding:4px;border:0;border-radius:0;background:none;box-shadow:none}
+#log .log-kpi+.log-kpi{border-left:1px solid #ffffff26}
+#log .log-kpi>div{display:grid;justify-items:center;gap:2px;text-align:center}
+#log .log-kpi b{color:#fff;font-size:21px;white-space:nowrap}
+#log .log-kpi small{color:#b9c9e2}
+#log .log-payment-details{margin:0;border:0;border-top:1px solid #ffffff26;border-radius:0;background:#ffffff0d}
+#log .log-payment-details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 16px;background:none;color:#fff;font-size:13px;cursor:pointer}
+#log .log-payment-details summary::-webkit-details-marker,#log .log-extra-filter summary::-webkit-details-marker{display:none}
+#log .log-payment-details summary::after,#log .log-extra-filter summary::after{content:"";flex:none;position:static;width:7px;height:7px;margin:-4px 2px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#log .log-payment-details[open] summary::after,#log .log-extra-filter[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+#log .log-payment-details .log-payment-summary{background:#fff}
+#log .log-list-heading .log-extra-filter summary{min-height:40px;padding:0 14px}
+#log .recordicon:not(.exp){border-radius:50%;background:#e8f0fc;color:#1a5fd0}
+#log .recordmain small.cum{color:#738096;font-weight:600}
+#log .recordvalue small{display:table;margin:4px 0 0 auto;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,#fff)}
+#log .payrow .markpaid{align-self:stretch;width:100%!important;max-width:none!important}
