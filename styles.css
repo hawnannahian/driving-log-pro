@@ -4720,3 +4720,55 @@ body{--ios-bg:#f2f2f7}
 #log .recordmain small.cum{font-size:12px}
 }
 @media(max-width:420px){#log .payrow .markpaid{align-self:stretch;flex:none}}
+
+/* v1.223 — clean expense sheet (owner-approved demo); last in the file so it wins over the earlier premium layer. */
+.exp-history-btn,.exp-total{display:none}
+#recordDialog[data-mode="expense"]{--acc:#1a5fd0!important;--acc2:#1a5fd0!important;--acc-soft:#e8f0fc!important}
+#recordDialog[data-mode="expense"][open]{background:#f3f5f9}
+#recordDialog[data-mode="expense"] .dialoghead{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:4px;background:#f3f5f9;padding:14px 16px 10px}
+#recordDialog[data-mode="expense"] .rec-glyph,#recordDialog[data-mode="expense"] .rec-titles .eyebrow{display:none!important}
+#recordDialog[data-mode="expense"] .rec-titles{grid-column:2;grid-row:1;text-align:center}
+#recordDialog[data-mode="expense"] .dialoghead h2{font-size:17px;font-weight:700;letter-spacing:0}
+#recordDialog[data-mode="expense"] .dialoghead .iconbtn{grid-column:1;grid-row:1;width:auto;height:auto;min-height:44px;justify-self:start;padding:0;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--acc);font-size:0}
+#recordDialog[data-mode="expense"] .dialoghead .iconbtn::after{content:"Cancel";font-size:16px;font-weight:600}
+#recordDialog[data-mode="expense"] .exp-history-btn{display:block;grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-size:16px;font-weight:600}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:2px 0;min-height:0;overflow:visible}
+#recordDialog[data-mode="expense"] .typechips button{flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:62px;padding:6px 0;border:1px solid #e7eaf0;border-radius:14px;box-shadow:none;font-size:11px;font-weight:600}
+#recordDialog[data-mode="expense"] .typechips button .chip-ico{color:#14233a}
+#recordDialog[data-mode="expense"] .typechips button.active{background:var(--acc);border-color:var(--acc);box-shadow:none}
+#recordDialog[data-mode="expense"] .typechips button.active .chip-ico{color:#fff}
+#recordDialog[data-mode="expense"] .amount-hero{padding:14px 16px 10px;border-radius:20px;background:#10294a}
+#recordDialog[data-mode="expense"] .amount-hero .costfield{color:#b9c9e2}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input{color:#fff;caret-color:#fff;font-size:46px}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input::placeholder{color:#9fb2d0}
+#recordDialog[data-mode="expense"] .amount-hero .costfield::after{display:none}
+#recordDialog[data-mode="expense"] .veh-card{display:flex;gap:3px;padding:3px;border-radius:12px;background:#e4e8f0;overflow-x:auto}
+#recordDialog[data-mode="expense"] .veh-opt{display:flex;flex:1 0 0;align-items:center;justify-content:center;min-width:120px;min-height:44px;padding:6px 8px;border:0;border-radius:10px;background:transparent;box-shadow:none;text-align:center}
+#recordDialog[data-mode="expense"] .veh-opt.on{background:#fff;box-shadow:none}
+#recordDialog[data-mode="expense"] .veh-opt.on b{color:var(--acc)}
+#recordDialog[data-mode="expense"] .veh-opt .veh-ico,#recordDialog[data-mode="expense"] .veh-opt .veh-tick,#recordDialog[data-mode="expense"] .veh-opt small,#recordDialog[data-mode="expense"] .date-quick,#recordDialog[data-mode="expense"] .record-rate-panel:before,#recordDialog[data-mode="expense"] .dialogactions [data-close],#recordDialog[data-mode="expense"] .dialogactions>span{display:none}
+#recordDialog[data-mode="expense"] .record-panel{border-radius:16px;box-shadow:0 1px 3px #10294a14}
+#recordDialog[data-mode="expense"] .dialogactions{display:flex;gap:10px;box-shadow:none;border-top:0;background:#f3f5f9}
+#recordDialog[data-mode="expense"] #saveRecord{flex:1;min-height:54px;border-radius:16px;box-shadow:none;font-size:16px}
+#recordDialog[data-mode="expense"] .exp-total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:56px;padding:10px 16px;border-radius:16px;background:#fff;color:#5b6678;box-shadow:0 1px 3px #10294a14}
+#recordDialog[data-mode="expense"] .exp-total.hidden{display:none}
+#recordDialog[data-mode="expense"] .exp-total b{color:#14233a;font-size:20px}
+#recordDialog[data-mode="expense"] .exp-total small{display:none}
+#recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#expMonthTotal):not(#expenseHistory),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-history-btn{grid-column:1;justify-self:start}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-total{display:grid;gap:4px;padding:18px;background:#10294a;color:#b9c9e2}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-total b{color:#fff;font-size:36px}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-total small{display:block;font-size:13px}
+#recordDialog[data-mode="expense"][data-view="history"] #expenseHistory{display:block}
+#recordDialog[data-mode="expense"] #expenseHistoryList .record::after{content:"Edit";flex:none;align-self:center;padding-left:10px;color:var(--acc);font-weight:700}
+@media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#recordDialog[data-mode="expense"] .typechips button[data-type]{grid-column:auto}
+#recordDialog[data-mode="expense"] .typechips button.hidden{display:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{min-height:max-content}
+#recordDialog[data-mode="expense"] .expense-history-head{display:none}
+#recordDialog[data-mode="expense"][data-view="history"] .expense-history{border-top:0;margin:0;padding:0}
+#recordDialog[data-mode="expense"] .formgrid{grid-auto-rows:max-content}
+#recordDialog[data-mode="expense"] .formgrid>*{flex-shrink:0}
+#recordDialog[data-mode="expense"] .typechips button[data-type]:not(.active) .chip-ico{color:#14233a}
+#recordDialog[data-mode="expense"] .typechips button[data-type]{font-size:10px;letter-spacing:-.1px}
+#recordDialog[data-mode="expense"] .veh-opt .veh-copy{display:flex;align-items:center;justify-content:center;width:100%;margin:0;text-align:center}
