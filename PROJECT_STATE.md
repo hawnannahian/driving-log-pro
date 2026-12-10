@@ -1,3 +1,7 @@
+## v1.218 — Log tab polish (2026-12-10; draft PR, not merged, not deployed)
+- Follow-up to v1.216 (these polish commits were pushed after #328 merged): expense rows get type icons and litres/km on Fuel, "Mark paid" stacks under the card on narrow phones, shorter summary labels, no repeated day-group counts. Display only; no data or accounting change.
+- Files: app.js, index.html, styles.css, sw.js (cache v282), this file.
+
 ## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
 - Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
