@@ -4599,3 +4599,111 @@ body{--ios-bg:#f2f2f7}
 #log .log-kpi small{line-height:1.25}
 #log .log-payment-details summary{padding:10px 8px}
 #log .log-kpi>div{text-align:left}
+
+/* v1.217 — vehicle picker: every vehicle side by side */
+.veh-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;border:0;box-shadow:none;background:none;position:static}
+.veh-card.veh-many{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);overflow-x:auto;scrollbar-width:none}
+.veh-card.veh-many::-webkit-scrollbar{display:none}
+.veh-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:12px;border:2px solid #e3e8f2;border-radius:16px;background:var(--white);text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px #101c3310}
+.veh-opt .veh-ico{width:42px;height:42px}
+.veh-opt .veh-copy{width:100%}
+.veh-opt .veh-copy b{font-size:15px;white-space:normal;line-height:1.2;overflow:visible}
+.veh-opt .veh-copy small{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.veh-opt .veh-tick{position:absolute;top:10px;right:10px;display:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;line-height:22px;text-align:center}
+.veh-opt.on{border-color:var(--blue);background:#f5f8ff;box-shadow:0 4px 12px #315ee822}
+.veh-opt.on .veh-tick{display:block}
+.cat-fields:empty{display:none!important}
+#recordDialog[data-mode="expense"],#recordDialog[data-mode="expense"] form,#recordDialog[data-mode="expense"] .formgrid{scrollbar-width:none}
+#recordDialog[data-mode="expense"]::-webkit-scrollbar{display:none}
+
+/* ===== v1.219 — New expense, premium iOS redesign (display only) ===== */
+#recordDialog[data-mode="expense"]{--acc:#2f6bff;--acc2:#6a93ff;--acc-soft:#e6eeff;--ink:#14213d;--card-sh:0 1px 2px #101c3309,0 10px 28px #101c3310}
+#recordDialog[data-cat="Other Expense"]{--acc:#7a5af8;--acc2:#a591ff;--acc-soft:#efeaff}
+#recordDialog[data-cat="Insurance"]{--acc:#0e9f68;--acc2:#3fcb90;--acc-soft:#e1f7ec}
+#recordDialog[data-cat="Repair"]{--acc:#ee7f12;--acc2:#ffae55;--acc-soft:#fff0dc}
+#recordDialog[data-cat="Refund"]{--acc:#e03e78;--acc2:#ff7ea8;--acc-soft:#ffe5ee}
+#recordDialog .rec-glyph{display:none}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@media(max-width:720px){
+#recordDialog[open][data-mode="expense"]{background:radial-gradient(130% 42% at 50% 0,var(--acc-soft),#f4f6fb 72%) ,#f4f6fb;animation:sheetUp .38s cubic-bezier(.2,.9,.25,1)}
+#recordDialog[data-mode="expense"] form{background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+#recordDialog[data-mode="expense"] .dialoghead{display:flex;align-items:center;gap:12px;background:transparent;padding:18px 0 10px}
+#recordDialog[data-mode="expense"] .rec-glyph{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--acc) 38%,transparent);transition:background .3s}
+#recordDialog[data-mode="expense"] .rec-glyph svg{width:24px;height:24px;stroke:currentColor;fill:none;animation:popIn .35s ease}
+#recordDialog[data-mode="expense"] .rec-titles{flex:1;min-width:0}
+#recordDialog[data-mode="expense"] .rec-titles .eyebrow{margin:0 0 2px;color:var(--acc);font-size:11px;font-weight:800;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recordDialog[data-mode="expense"] .dialoghead h2{font-size:30px;line-height:1.05;letter-spacing:-.9px}
+#recordDialog[data-mode="expense"] .dialoghead .iconbtn{background:#fff;border:1px solid #e6ebf4;box-shadow:var(--card-sh);color:var(--ink)}
+/* category pills */
+#recordDialog[data-mode="expense"] .typechips button{background:#fff;border:1px solid #e6ebf4;color:var(--ink-2);box-shadow:var(--card-sh);transition:transform .18s,background .25s,color .25s,box-shadow .25s}
+#recordDialog[data-mode="expense"] .typechips button:active{transform:scale(.95)}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Fuel"] .chip-ico{color:#2f6bff}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Other Expense"] .chip-ico{color:#7a5af8}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Insurance"] .chip-ico{color:#0e9f68}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Repair"] .chip-ico{color:#ee7f12}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Refund"] .chip-ico{color:#e03e78}
+#recordDialog[data-mode="expense"] .typechips button.active{background:linear-gradient(145deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 40%,transparent)}
+#recordDialog[data-mode="expense"] .typechips button.active .chip-ico{color:#fff}
+/* hero amount */
+#recordDialog[data-mode="expense"] .amount-hero{padding:6px 4px 2px;text-align:center}
+#recordDialog[data-mode="expense"] .amount-hero .costfield{display:grid!important;gap:2px;justify-items:center;min-height:0;margin:0;border:0;padding:0;background:transparent;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7b88a0}
+#recordDialog[data-mode="expense"] .amount-hero .costfield:focus-within{background:transparent;margin:0;padding:0}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input{width:100%!important;max-width:none;min-height:64px!important;text-align:center;font-size:54px;font-weight:800;letter-spacing:-2px;color:var(--acc);font-variant-numeric:tabular-nums;caret-color:var(--acc);transition:color .3s}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input::placeholder{color:color-mix(in srgb,var(--acc) 28%,#fff)}
+#recordDialog[data-mode="expense"] .amount-hero .costfield::after{content:"";display:block;width:56px;height:4px;margin-top:2px;border-radius:4px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s cubic-bezier(.2,.9,.25,1)}
+#recordDialog[data-mode="expense"] .amount-hero .costfield:focus-within::after{width:150px}
+/* vehicles */
+#recordDialog[data-mode="expense"] .veh-opt{border:1.5px solid #e6ebf4;border-radius:20px;box-shadow:var(--card-sh);transition:transform .2s,border-color .25s,background .25s,box-shadow .25s}
+#recordDialog[data-mode="expense"] .veh-opt:active{transform:scale(.97)}
+#recordDialog[data-mode="expense"] .veh-opt .veh-ico{border-radius:13px;background:#eef2fb;color:#6b7a99;transition:background .25s,color .25s}
+#recordDialog[data-mode="expense"] .veh-opt.on{border-color:var(--acc);background:linear-gradient(180deg,#fff,var(--acc-soft));box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 22%,transparent)}
+#recordDialog[data-mode="expense"] .veh-opt.on .veh-ico{background:linear-gradient(145deg,var(--acc2),var(--acc));color:#fff}
+#recordDialog[data-mode="expense"] .veh-opt .veh-tick{background:var(--acc);animation:popIn .3s ease}
+/* cards */
+#recordDialog[data-mode="expense"] .record-panel{border:0;border-radius:22px;background:#fff;box-shadow:var(--card-sh);animation:riseIn .35s ease both}
+#recordDialog[data-mode="expense"] .record-rate-panel.no-fuel{display:none}
+#recordDialog[data-mode="expense"] .record-rate-panel:before{content:"Fuel details";color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+#recordDialog[data-mode="expense"] .record-date-panel input[type=date]{color:var(--ink)}
+#recordDialog[data-mode="expense"] .date-quick button{border-color:color-mix(in srgb,var(--acc) 25%,#fff);background:var(--acc-soft);color:var(--acc);transition:transform .18s}
+#recordDialog[data-mode="expense"] .date-quick button:active{transform:scale(.94)}
+#recordDialog[data-mode="expense"] .kmfield input{font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"] .cat-fields input,#recordDialog[data-mode="expense"] .cat-fields select{border:1.5px solid #e6ebf4;border-radius:14px;background:#f8faff;transition:border-color .2s,box-shadow .2s,background .2s}
+#recordDialog[data-mode="expense"] .cat-fields input:focus,#recordDialog[data-mode="expense"] .cat-fields select:focus,#recordDialog[data-mode="expense"] .record-comment-field textarea:focus{outline:0;border-color:var(--acc);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+#recordDialog[data-mode="expense"] .record-comment-field textarea{border:1.5px solid #e6ebf4;border-radius:16px;background:#fff;box-shadow:var(--card-sh);font-size:16px}
+#recordDialog[data-mode="expense"] .record-comment-field{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7b88a0}
+/* live insights as tiles */
+#recordDialog[data-mode="expense"] .odo-live{margin-top:4px}
+#recordDialog[data-mode="expense"] .odo-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+#recordDialog[data-mode="expense"] .odo-calc>div{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--acc-soft);animation:riseIn .3s ease both}
+#recordDialog[data-mode="expense"] .odo-calc>div span{font-size:11px;font-weight:700;color:color-mix(in srgb,var(--acc) 70%,#44506a)}
+#recordDialog[data-mode="expense"] .odo-calc>div b{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+/* frosted action bar */
+#recordDialog[data-mode="expense"] .dialogactions{background:color-mix(in srgb,#f4f6fb 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #ffffffb3;box-shadow:0 -8px 24px #101c330d}
+#recordDialog[data-mode="expense"] #saveRecord{min-height:54px;border:0;border-radius:18px;background:linear-gradient(145deg,var(--acc2),var(--acc));color:#fff;font-size:17px;font-weight:800;letter-spacing:-.2px;box-shadow:0 10px 22px color-mix(in srgb,var(--acc) 38%,transparent);transition:transform .15s,box-shadow .25s,opacity .25s}
+#recordDialog[data-mode="expense"] #saveRecord:active{transform:scale(.98)}
+#recordDialog[data-mode="expense"] .dialogactions [data-close]{min-height:54px;border:0;border-radius:18px;background:#fff;color:var(--ink-2);font-weight:700;box-shadow:var(--card-sh)}
+}
+@media(prefers-reduced-motion:reduce){#recordDialog[open][data-mode="expense"],#recordDialog[data-mode="expense"] *{animation:none!important;transition:none!important}}
+@media(max-width:720px){
+#recordDialog[data-mode="expense"] .rec-titles .eyebrow{display:block!important}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{background:transparent!important;padding-bottom:14px;margin-bottom:-6px}
+#recordDialog[data-mode="expense"] .veh-card{background:transparent}
+}
+@media(max-width:720px){
+#recordDialog[data-mode="expense"],#recordDialog[data-mode="expense"] form,#recordDialog[data-mode="expense"] .formgrid{overflow-x:clip}
+#recordDialog[data-mode="expense"] .dialoghead{position:sticky;top:0;z-index:4;margin:0 -16px;padding:18px 16px 12px;background:color-mix(in srgb,#f1f4fb 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+}
+@media(max-width:720px){
+#recordDialog[data-mode="expense"] .formgrid>.typechips{padding:12px 16px 22px;margin:-10px -16px -14px}
+#recordDialog[data-mode="expense"] .typechips button{box-shadow:0 1px 2px #101c3310,0 4px 12px #101c330d}
+#recordDialog[data-mode="expense"] #saveRecord{white-space:nowrap}
+}
+@media(max-width:360px){
+#recordDialog[data-mode="expense"] .dialoghead h2{font-size:25px;white-space:nowrap}
+#recordDialog[data-mode="expense"] .rec-glyph{width:40px;height:40px;border-radius:13px}
+#recordDialog[data-mode="expense"] #saveRecord{font-size:15px;padding:0 6px}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input{font-size:46px}
+}
+@media(max-width:720px){#recordDialog[data-mode="expense"] .typechips button.active{box-shadow:0 5px 12px color-mix(in srgb,var(--acc) 30%,transparent)}}
