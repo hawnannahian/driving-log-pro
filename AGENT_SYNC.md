@@ -5,6 +5,10 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.211: PR #322 reverted on owner request (Claude)
+- Multi-vehicle expenses (v1.210) removed; app code equals PR #321. Version v1.211, cache v275. Do not reintroduce unless the owner asks. Branch `feat/multi-vehicle-expense-redesign` was not deleted.
+- Not tested: real iPhone.
+
 ### 2026-11-27 — v1.203–v1.206 and CI (Claude), all merged (PRs up to #316)
 - v1.203 Reports polish: one set of card tokens on `#reports`; Student performance is a list (top 8 + "Show all N students"); the prepaid balance is a one-line row. v1.204 Reports sub-tabs **Summary / Fuel / Students / Data** (sections carry `data-rview`, CSS shows one; every id, render function and button unchanged; period selectors hide on Data; Settings -> data shortcuts switch to Data). The Summary is an iOS-style grouped list. v1.205 self-audit fixes: Reports tab buttons use `aria-pressed` (not `role=tab`), 23 buttons got `type="button"`.
 - CI: `tests/browser/smoke.mjs` (real Chromium via Playwright, synthetic data) now runs in the workflow after the node tests: six tabs, four Reports views, profile + "..." sheet, Receive payment, Edit student, New record at 390x844 and 320x568; fails on uncaught/console errors, horizontal overflow or a Reports view showing another view's sections. The workflow `paths` filter now includes `*.js` and `manifest.webmanifest` (before, edits to files like `reports-dashboard.js` did not trigger CI).
