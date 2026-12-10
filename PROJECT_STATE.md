@@ -1,3 +1,7 @@
+## v1.221 — Premium New expense again, safer CSS (2026-12-10)
+- Re-applies v1.219 (premium New expense, side-by-side vehicles, Log polish) after the v1.220 rollback. Removed the iOS-risky bits: no backdrop-filter, no overflow-x:clip on the dialog, solid sticky header/bar colours. The cause of the earlier hang was never reproduced; not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v285), this file.
+
 ## v1.219 — Premium New expense + side-by-side vehicles + Log polish (2026-12-10; merged by owner instruction "Apply it"; not deployed until Pages succeeds)
 - Combines the premium New expense redesign (display only; per-category accent, centred amount, side-by-side vehicle cards, frosted header/bar) with the v1.218 Log polish (expense icons, litres/km on Fuel, stacked Mark paid). No data shape change beyond v1.217. Not tested on a real iPhone.
 - Files: app.js, index.html, styles.css, sw.js (cache v283), this file.
