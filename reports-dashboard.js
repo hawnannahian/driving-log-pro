@@ -75,7 +75,7 @@ let dashStudentsAll=false;
 function dashStudentPerformance(p,v){
  const query=($("studentReportSearch")?.value||"").trim().toLocaleLowerCase();
  const rows=state.students.map(student=>{
-  const lessons=state.entries.filter(e=>e.type==="Lesson"&&isDone(e)&&inSel(e.date,p,v)&&sameName(e.student,student.name));
+  const lessons=state.entries.filter(e=>e.type==="Lesson"&&isDone(e)&&inSel(e.date,p,v)&&stuIs(student)(e));
   if(!lessons.length)return null;
   const hoursTotal=lessons.reduce((sum,e)=>sum+hours(e),0);
   const earned=lessons.reduce((sum,e)=>sum+income(e),0);
