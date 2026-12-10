@@ -1,3 +1,10 @@
+## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
+- New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.
+- Settings → Car rates: two default hourly rates (stored in `state.work.rates`). Manual uses the student's own rate first, then the manual default; Automatic uses the automatic default. Only NEW lessons are pre-filled.
+- M / A marks on lesson lists; odometer warnings, distance and consumption are worked out per car; Log CSV has a trailing "Car" column.
+- Not changed: course hours (usable for either car), accounting formulas, backup/restore and sync logic.
+- Files: app.js, index.html, styles.css, sw.js (cache v276), tests/car-type.test.js, this file, AGENT_SYNC.md.
+
 ## v1.211 — Revert of v1.210 / PR #322 (2026-12-10; owner: "Delete 322 and related to everything. Go back to 321")
 - All v1.210 multi-vehicle changes (code, styles, tests, notes) are reverted; the app is the v1.209 (PR #321) code. The version and cache move forward (v1.211, cache v275) only so installed phones pick up the change.
 - No stored data is rewritten. A `vehicle` value saved while v1.210 was live is ignored by this code and is dropped if that record is edited.

@@ -4510,3 +4510,8 @@ body{--ios-bg:#f2f2f7}
 #reports .rs-row b,#reports .rs-row b.exp{color:#0b0f1a!important}
 #reports .rsum .dashactions{margin:4px 0 14px}
 #reports .rep-period.rep-seg{margin-top:0}
+/* v1.212 manual / automatic car */
+.cartag{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:6px;font:700 12px/1 system-ui,sans-serif;font-style:normal;vertical-align:middle}
+.cartag.manual{background:#d6e8ff;color:#003e85}
+.cartag.automatic{background:#ffe8cc;color:#7a3e00}
+#crManual,#crAuto{width:7em;font-size:16px;text-align:right}

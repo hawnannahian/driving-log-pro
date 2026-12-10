@@ -9,6 +9,7 @@ function makeHarness(sessions,options={}){
  const ctx={state:clone(options.state||{entries:[],students:[],courses:[{id:"c1",student:"Test Student",date:"2026-01-01",hours:5,price:100}]}),multiSessions:clone(sessions),writes:0,renders:0,syncs:0,toasts:[],persisted:null,seq:0};
  ctx.elements={fStudent:{value:"Test Student"},fPhone:{value:""},fRate:{value:options.rate??"20"},recordError:{textContent:""},recordDialog:{close(){ctx.closed=true;}}};
  ctx.$=id=>ctx.elements[id]||(ctx.elements[id]={value:"",textContent:"",close(){}});
+ ctx.elements.recordDialog.dataset={car:"manual"};ctx.carOf=e=>e.car==="automatic"?"automatic":"manual";
  ctx.num=x=>Number(x)||0;ctx.cleanTime=x=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(x||""))?String(x):"";
  ctx.toMin=x=>{const[a,b]=x.split(":").map(Number);return a*60+b;};
  ctx.dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;

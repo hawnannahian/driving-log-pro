@@ -5,6 +5,10 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.212: manual / automatic car (Claude)
+- Entry field `car` ("manual"/"automatic", missing = manual) on Lesson and Fuel; defaults in `state.work.rates`. Keep it this small: no vehicle profiles or Vehicles tab (owner had #322/#323 removed).
+- Not tested: real iPhone.
+
 ### 2026-12-10 — v1.211: PR #322 reverted on owner request (Claude)
 - Multi-vehicle expenses (v1.210) removed; app code equals PR #321. Version v1.211, cache v275. Do not reintroduce unless the owner asks. Branch `feat/multi-vehicle-expense-redesign` was not deleted.
 - Not tested: real iPhone.
