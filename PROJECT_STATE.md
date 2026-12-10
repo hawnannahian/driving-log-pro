@@ -1,6 +1,6 @@
-## v1.219 — Premium New expense + side-by-side vehicles + Log polish (2026-12-10; merged by owner instruction "Apply it"; not deployed until Pages succeeds)
-- Combines the premium New expense redesign (display only; per-category accent, centred amount, side-by-side vehicle cards, frosted header/bar) with the v1.218 Log polish (expense icons, litres/km on Fuel, stacked Mark paid). No data shape change beyond v1.217. Not tested on a real iPhone.
-- Files: app.js, index.html, styles.css, sw.js (cache v283), this file.
+## v1.220 — Rollback of #330 (2026-12-10)
+- Owner reported the app stuck after v1.219. Cause not reproduced (Chromium loads fine; no real iPhone available). #330 reverted as a safe rollback; cache bumped to v284 so phones refetch. Redo later after reproducing on a device.
+- Files: app.js, index.html, styles.css, sw.js, tests, this file.
 
 ## v1.217 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
 - New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
@@ -10,8 +10,6 @@
 - New expense polish (from the owner's real-iPhone screenshot): the bar no longer double-counts the home-indicator space (blank gap under Cancel/Save), the form scrollbar line is hidden, categories are one scrolling row, Today/Yesterday quick dates, Amount and Odometer start empty (blur no longer puts a 0 back), Save is disabled and guarded until the amount is above 0, Enter moves to the next field, the focused field scrolls clear of the keyboard, Fuel shows an estimated economy (≈ L/100 km, from the litres of this fill and the distance since the last reading), and the Expense history is no longer shown inside the form (it is in the Log tab).
 - Approved by the owner ("Do it"), additive and optional: per-category details stored as one object `detail` on an expense record (Expense/Other: title; Insurance: provider, policy, start, expiry; Maintenance: service, garage, nextDate; Refund: reason, related = id of an earlier expense). Notes (the existing `comment`) are now visible in the expense form. Editing an expense now opens the new expense layout. Old records have no `detail`; unknown keys inside `detail` are preserved on edit. Display only: nextDate/expiry do not trigger reminders. CSV export/import does not carry `detail` (the JSON backup does).
 - Vehicles: add (Manual or Automatic car), hide/show (never deleted; hidden vehicles keep their records and still resolve), optional photo (resized to a 192 px JPEG thumbnail inside `state.work.vehicles[].photo`; synced and backed up with the rest, stays out of the repo). A vehicle's transmission is fixed once created.
-- Owner feedback on the phone: the single vehicle dropdown was replaced by one card per vehicle, side by side (tap to choose; more than two scroll sideways); an empty details card is hidden; the category row starts at Fuel.
-- Premium redesign (display only): category-coloured accent (Fuel blue, Expense violet, Insurance green, Maintenance orange, Refund rose) on the header glyph, category pill, hero Amount, selected vehicle card, insight tiles and Save button; large centred Amount at the top; frosted sticky header and action bar; live insight tiles; gentle sheet/pop/rise animations (all off with reduced motion). The Amount field moved out of the Fuel card into its own section (same id, same logic); the Fuel details card shows only for Fuel.
 - Still open: Expense history inside the form is hidden (not removed); real iPhone check.
 - Lessons (single and multiple booking) also use the vehicle card and save `vehicle`; the Manual/Automatic switch is hidden. Same-time clashes were already warned for any lesson.
 - A student cannot be saved with a phone number (last 9 digits) that another student already has. Same-name students are still blocked: identity is still by name everywhere (see PR for the staged plan).
@@ -21,10 +19,6 @@
 - Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
 - Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
 - Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
-
-## v1.218 — Log tab polish (2026-12-10; draft PR, not merged, not deployed)
-- Follow-up to v1.216 (these polish commits were pushed after #328 merged): expense rows get type icons and litres/km on Fuel, "Mark paid" stacks under the card on narrow phones, shorter summary labels, no repeated day-group counts. Display only; no data or accounting change.
-- Files: app.js, index.html, styles.css, sw.js (cache v282), this file.
 
 ## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
