@@ -14,6 +14,8 @@ function makeHarness(sessions,options={}){
  ctx.toMin=x=>{const[a,b]=x.split(":").map(Number);return a*60+b;};
  ctx.dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
  ctx.sameName=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
+  ctx.sidOf=n=>{const h=ctx.state.students.find(x=>ctx.sameName(x.name,n));return h?h.id:undefined;};
+  ctx.stuRef=n=>n;
  ctx.lessonsOn=iso=>ctx.state.entries.filter(e=>e.type==="Lesson"&&e.date===iso);
  ctx.lessonSpan=(a,b)=>{const x=ctx.toMin(a),y=ctx.toMin(b);return[x,y<=x?y+1440:y];};
  ctx.prayerConflict=()=>options.prayerHit?[{name:"Prayer",start:"12:00",end:"12:30"}]:[];

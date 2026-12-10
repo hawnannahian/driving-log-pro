@@ -1,4 +1,4 @@
-## v1.213 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
+## v1.217 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
 - New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
 - Compatibility: records saved before this release have no `vehicle`; they resolve to the vehicle with their `car` transmission. Nothing is rewritten, deleted or reassigned. Expenses saved now keep `car` too, so older app versions still read them.
 - Odometer previous reading, "+km", odometer warnings and consumption are now worked out per vehicle (never mixed).
@@ -7,6 +7,18 @@
 - Lessons (single and multiple booking) also use the vehicle card and save `vehicle`; the Manual/Automatic switch is hidden. Same-time clashes were already warned for any lesson.
 - A student cannot be saved with a phone number (last 9 digits) that another student already has. Same-name students are still blocked: identity is still by name everywhere (see PR for the staged plan).
 - Files: app.js, index.html, styles.css, sw.js (cache v277), tests/vehicles.test.js, this file.
+
+## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
+- Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
+- Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
+- Not changed: accounting formulas, the rule that blocks a duplicate name, calendar/WhatsApp lookups other than via `stuOf`.
+- Files: app.js, reports-dashboard.js, index.html, sw.js (cache v279), tests/student-match.test.js, tests/multiple-booking.test.js, tests/receive-payment.test.js, this file.
+
+## v1.214 — Student identity, step 1 of 3 (2026-12-10; draft PR, not merged, not deployed)
+- New lessons and new courses also store the student's id as optional `sid`. Names are still the key everywhere; nothing is matched, counted or paid differently yet. Old records have no `sid` and are not rewritten. Repeat copies and quick-add keep `sid`.
+- A student cannot be saved with a phone number (last 9 digits) another student already has.
+- Plan: step 2 = profiles, course hours and reports match by `sid` when both sides have one (name otherwise), with synthetic same-name tests; step 3 = allow the same name (after the owner checks old records and takes a backup). Each step is its own PR.
+- Files: app.js, index.html, sw.js (cache v278), tests/student-sid.test.js, this file. Note: PR #326 (v1.213) also edits PROJECT_STATE.md, the version and sw.js; whichever merges second must renumber.
 
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
 - New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.
