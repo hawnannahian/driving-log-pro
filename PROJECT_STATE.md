@@ -11,6 +11,11 @@
 - A student cannot be saved with a phone number (last 9 digits) that another student already has. Same-name students are still blocked: identity is still by name everywhere (see PR for the staged plan).
 - Files: app.js, index.html, styles.css, sw.js (cache v277), tests/vehicles.test.js, this file.
 
+## v1.216 — Log tab redesign (2026-12-10; draft PR, not merged, not deployed)
+- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
+- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
+- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
+
 ## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
 - Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
