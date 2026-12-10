@@ -1,3 +1,21 @@
+## v1.217 — New expense V2 + vehicles (2026-12-10; draft PR, not merged, not deployed)
+- New optional data: `state.work.vehicles=[{id,name,transmission,plate,year,fuel}]` (inside `state.work`, so backup, restore and sync carry it with no merge-code change) and optional `vehicle` (vehicle id) on expense records. Two vehicles exist by default (ids `veh-m` Manual, `veh-a` Automatic) until the owner edits them in Settings → Car rates → Vehicles.
+- Compatibility: records saved before this release have no `vehicle`; they resolve to the vehicle with their `car` transmission. Nothing is rewritten, deleted or reassigned. Expenses saved now keep `car` too, so older app versions still read them.
+- Odometer previous reading, "+km", odometer warnings and consumption are now worked out per vehicle (never mixed).
+- New expense: vehicle card with picker (name, registration, year, transmission, fuel, last odometer), Price per litre that works both ways (not stored; derived), and a Save button that names the category (Save Fuel Record / Expense / Insurance / Maintenance / Refund).
+- New expense polish (from the owner's real-iPhone screenshot): the bar no longer double-counts the home-indicator space (blank gap under Cancel/Save), the form scrollbar line is hidden, categories are one scrolling row, Today/Yesterday quick dates, Amount and Odometer start empty (blur no longer puts a 0 back), Save is disabled and guarded until the amount is above 0, Enter moves to the next field, the focused field scrolls clear of the keyboard, Fuel shows an estimated economy (≈ L/100 km, from the litres of this fill and the distance since the last reading), and the Expense history is no longer shown inside the form (it is in the Log tab).
+- Approved by the owner ("Do it"), additive and optional: per-category details stored as one object `detail` on an expense record (Expense/Other: title; Insurance: provider, policy, start, expiry; Maintenance: service, garage, nextDate; Refund: reason, related = id of an earlier expense). Notes (the existing `comment`) are now visible in the expense form. Editing an expense now opens the new expense layout. Old records have no `detail`; unknown keys inside `detail` are preserved on edit. Display only: nextDate/expiry do not trigger reminders. CSV export/import does not carry `detail` (the JSON backup does).
+- Vehicles: add (Manual or Automatic car), hide/show (never deleted; hidden vehicles keep their records and still resolve), optional photo (resized to a 192 px JPEG thumbnail inside `state.work.vehicles[].photo`; synced and backed up with the rest, stays out of the repo). A vehicle's transmission is fixed once created.
+- Still open: Expense history inside the form is hidden (not removed); real iPhone check.
+- Lessons (single and multiple booking) also use the vehicle card and save `vehicle`; the Manual/Automatic switch is hidden. Same-time clashes were already warned for any lesson.
+- A student cannot be saved with a phone number (last 9 digits) that another student already has. Same-name students are still blocked: identity is still by name everywhere (see PR for the staged plan).
+- Files: app.js, index.html, styles.css, sw.js (cache v277), tests/vehicles.test.js, this file.
+
+## v1.216 — Log tab redesign (2026-12-10; draft PR, not merged, not deployed)
+- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
+- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
+- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
+
 ## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
 - Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
@@ -9,11 +27,6 @@
 - A student cannot be saved with a phone number (last 9 digits) another student already has.
 - Plan: step 2 = profiles, course hours and reports match by `sid` when both sides have one (name otherwise), with synthetic same-name tests; step 3 = allow the same name (after the owner checks old records and takes a backup). Each step is its own PR.
 - Files: app.js, index.html, sw.js (cache v278), tests/student-sid.test.js, this file. Note: PR #326 (v1.213) also edits PROJECT_STATE.md, the version and sw.js; whichever merges second must renumber.
-
-## v1.216 — Log tab redesign (2026-12-10; draft PR, not merged, not deployed)
-- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
-- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
-- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
 
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
 - New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.

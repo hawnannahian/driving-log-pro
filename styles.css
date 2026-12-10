@@ -3732,7 +3732,7 @@ body.timing #overview #nextCard{display:none}
 /* v1.138 — Lesson progress road (no text): road, round car markers, finish flag. Completed = green + tick, active = yellow, upcoming = white. */
 .lprog{margin:0 0 10px;padding:10px 6px;border:1px solid #e6ebf3;border-radius:20px;background:linear-gradient(180deg,#fff,#f7f9fd);box-shadow:0 8px 22px #1d2a5a14,0 1px 0 #fff inset}
 .lprog.hidden{display:none}
-.lp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 4px 10px;scroll-snap-type:x proximity}
+.lp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 4px 10px}
 .lp-scroll::-webkit-scrollbar{display:none}
 .lp-track{position:relative;display:flex;align-items:center;gap:14px;width:max-content;min-width:100%;padding:0 12px;justify-content:space-around}
 .lp-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:30px;margin-top:-6px;border-radius:15px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px) 6px 50%/auto 3px no-repeat,linear-gradient(180deg,#667289,#4d586f);box-shadow:0 6px 10px #28324a33,inset 0 2px 0 #ffffff33}
@@ -4516,6 +4516,57 @@ body{--ios-bg:#f2f2f7}
 .cartag.automatic{background:#ffe8cc;color:#7a3e00}
 #crManual,#crAuto{width:7em;font-size:16px;text-align:right}
 
+/* v1.213 — vehicle card (New expense) and vehicle settings */
+.veh-card{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 1px 3px #101c3310}
+.veh-card.hidden{display:none}
+.veh-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#edf1ff;color:var(--blue)}
+.veh-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.veh-copy{display:grid;gap:2px;min-width:0;flex:1}
+.veh-copy b{font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.veh-copy small{font-size:13px;color:var(--muted);line-height:1.35}
+.veh-chev{flex:none;color:var(--blue);font-size:22px;font-weight:700}
+.veh-card select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.veh-card:focus-within{outline:3px solid #315ee826}
+.veh-list{display:grid;gap:14px;margin:0 20px}
+.veh-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.veh-edit>b{grid-column:1/-1;font-size:15px}
+.veh-edit label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#53627a;min-width:0}
+.veh-edit input,.veh-edit select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--white);color:var(--ink);min-width:0}
+
+/* v1.217 — New expense: one-row categories, quick dates, bar at the very bottom, no history in the form */
+.date-quick{display:none}
+@media(max-width:720px){
+#recordDialog[data-mode="expense"] form{padding-bottom:0;scrollbar-width:none}
+#recordDialog[data-mode="expense"] form::-webkit-scrollbar,#recordDialog[data-mode="expense"] .formgrid::-webkit-scrollbar{display:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips::-webkit-scrollbar{display:none}
+#recordDialog[data-mode="expense"] .typechips button{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;font-size:15px}
+#recordDialog[data-mode="expense"] .typechips button.hidden{display:none}
+#recordDialog[data-mode="expense"] .typechips .chip-ico{width:20px;height:20px}
+#recordDialog[data-mode="expense"] #expenseHistory{display:none}
+#recordDialog[data-mode="expense"] .date-quick{display:flex;gap:8px;padding:0 0 14px}
+#recordDialog[data-mode="expense"] .date-quick button{min-height:36px;padding:0 14px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);color:var(--blue);font-size:14px;font-weight:700}
+#recordDialog[data-mode="expense"] #saveRecord:disabled{opacity:.45;box-shadow:none}
+}
+@media(max-width:720px){#recordDialog[data-mode="expense"] .formgrid>.typechips{min-height:58px;align-self:start}#recordDialog[data-mode="expense"] .formgrid>.veh-card{align-self:start}}
+#recordDialog:not([data-mode="expense"]) .record-comment-field{display:none}
+.veh-ico img,.veh-thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.veh-ico{overflow:hidden}
+.cat-fields{display:grid;gap:12px}
+.cat-fields.hidden{display:none}
+.cat-fields input,.cat-fields select{font-size:16px}
+.veh-edit-head{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.veh-edit-head b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.veh-thumb{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#edf1ff;color:var(--blue);overflow:hidden;flex:none}
+.veh-thumb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.veh-photo{display:inline-flex!important;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--blue);font-weight:700;position:relative;overflow:hidden}
+.veh-photo input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.veh-fixed,.veh-edit .veh-hide{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.veh-edit.is-hidden{opacity:.7}
+.veh-add{margin:12px 20px 0;width:calc(100% - 40px)}
+@media(max-width:720px){#recordDialog[data-mode="expense"] .cat-fields{padding:14px 16px}}
+.veh-add-row{display:flex;gap:10px;margin:12px 20px 0}.veh-add-row .btn{flex:1;min-height:46px}
+#recordDialog[data-mode="expense"] .record-comment-field{display:grid!important}
 /* v1.216 — Log tab: search, filter chips, day groups, compact summary */
 #log .log-search{position:relative;margin:0 0 10px}
 #log .log-search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#8a96aa;stroke-width:2;stroke-linecap:round;pointer-events:none}
