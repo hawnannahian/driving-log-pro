@@ -4,6 +4,7 @@
 - Odometer previous reading, "+km", odometer warnings and consumption are now worked out per vehicle (never mixed).
 - New expense: vehicle card with picker (name, registration, year, transmission, fuel, last odometer), Price per litre that works both ways (not stored; derived), and a Save button that names the category (Save Fuel Record / Expense / Insurance / Maintenance / Refund).
 - Not done (need owner approval, new data fields): per-category fields (insurance provider/policy/expiry, garage, next-service reminder, related expense), vehicle photo, adding/removing vehicles. Expense history still shows inside the form (existing feature and tests).
+- Lessons (single and multiple booking) also use the vehicle card and save `vehicle`; the Manual/Automatic switch is hidden. Same-time clashes were already warned for any lesson.
 - Files: app.js, index.html, styles.css, sw.js (cache v277), tests/vehicles.test.js, this file.
 
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
