@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-10 — v1.224: expense sheet polish after recheck (Claude)
+- v1.223 (PR #334, a96866c) verified deployed; v1.222 → v1.223 update tested in Chromium. v1.224 is CSS plus title autofocus; cache v288.
+
 ### 2026-12-10 — v1.223: clean expense sheet, History/Edit, month total, update fix (Claude)
 - Display only (no data/accounting change). sw cache v287, footer v1.223. Fixed: sw.js had stayed at v283 after the #330 revert/re-apply, and a late dialog "close" event stripped expense mode when editing from history.
 - Rule: never revert sw.js's cache number; tests/expense-redesign.test.js checks it against PROJECT_STATE. Not tested on a real iPhone.
