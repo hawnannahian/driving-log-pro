@@ -10,6 +10,11 @@
 - Plan: step 2 = profiles, course hours and reports match by `sid` when both sides have one (name otherwise), with synthetic same-name tests; step 3 = allow the same name (after the owner checks old records and takes a backup). Each step is its own PR.
 - Files: app.js, index.html, sw.js (cache v278), tests/student-sid.test.js, this file. Note: PR #326 (v1.213) also edits PROJECT_STATE.md, the version and sw.js; whichever merges second must renumber.
 
+## v1.216 — Log tab redesign (2026-12-10; draft PR, not merged, not deployed)
+- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
+- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
+- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
+
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
 - New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.
 - Settings → Car rates: two default hourly rates (stored in `state.work.rates`). Manual uses the student's own rate first, then the manual default; Automatic uses the automatic default. Only NEW lessons are pre-filled.
