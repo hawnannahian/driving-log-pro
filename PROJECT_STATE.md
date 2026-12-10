@@ -1,19 +1,19 @@
-## v1.215 — Student identity, step 2 of 3 (2026-12-10; draft PR, not merged, not deployed)
+## v1.216 — Log tab redesign (2026-12-10; draft PR #328, not merged, not deployed)
+- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
+- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
+- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Draft PR #326 (v1.213) also edits the version, cache and this file; it must be renumbered on merge.
+
+## v1.215 — Student identity, step 2 of 3 (2026-12-10; merged as PR #327)
 - Lessons, courses, packages, profile figures, course-hour pooling/allocation, Record payment helpers, student rename and the Reports per-student rows now match a student by `sid`/id when both sides have one, and by name otherwise. Results are identical to v1.214 for every record today (names are still unique); the change only matters once two students share a name (step 3).
 - Old records without `sid` are matched by name (so with two same-name students an old record would match both until step 3's owner check assigns ids). Nothing is rewritten.
 - Not changed: accounting formulas, the rule that blocks a duplicate name, calendar/WhatsApp lookups other than via `stuOf`.
 - Files: app.js, reports-dashboard.js, index.html, sw.js (cache v279), tests/student-match.test.js, tests/multiple-booking.test.js, tests/receive-payment.test.js, this file.
 
-## v1.214 — Student identity, step 1 of 3 (2026-12-10; draft PR, not merged, not deployed)
+## v1.214 — Student identity, step 1 of 3 (2026-12-10; merged as PR #327)
 - New lessons and new courses also store the student's id as optional `sid`. Names are still the key everywhere; nothing is matched, counted or paid differently yet. Old records have no `sid` and are not rewritten. Repeat copies and quick-add keep `sid`.
 - A student cannot be saved with a phone number (last 9 digits) another student already has.
 - Plan: step 2 = profiles, course hours and reports match by `sid` when both sides have one (name otherwise), with synthetic same-name tests; step 3 = allow the same name (after the owner checks old records and takes a backup). Each step is its own PR.
 - Files: app.js, index.html, sw.js (cache v278), tests/student-sid.test.js, this file. Note: PR #326 (v1.213) also edits PROJECT_STATE.md, the version and sw.js; whichever merges second must renumber.
-
-## v1.216 — Log tab redesign (2026-12-10; draft PR, not merged, not deployed)
-- Search box and filter chips (Today, All, Lessons, Expenses, Unpaid, Paid, Courses) replace the dropdown; records are grouped by day (Today, Yesterday, weekday date); the summary is compact; lesson cards no longer cut text ("Upcoming" moved to the second line).
-- Display only: no stored data, accounting, filter rules or sort rules changed. `#logFilter` stays as a hidden compatibility control that the chips drive.
-- Files: app.js, index.html, styles.css, sw.js (cache v280), tests/log-tab.test.js, this file. Version/cache numbers collide with draft PRs #326/#327; whichever merges later renumbers.
 
 ## v1.212 — Manual and automatic car (2026-12-10; owner approved the sample: "Apply it")
 - New lessons and Fuel records have a Manual / Automatic switch. A record without `car` counts as Manual; existing records are not rewritten.
