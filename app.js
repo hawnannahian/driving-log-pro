@@ -837,7 +837,7 @@ function fuelTodoFor(list){return vehicles().map(v=>{const mine=list.filter(e=>v
 function renderFuel(rep){
  const cars=vehicles().filter(v=>!v.hidden||rep.some(e=>vehId(e)===v.id));if(!cars.some(v=>v.id===fuelCar))fuelCar="";
  $("fuelCars").innerHTML=[{id:"",name:"All"},...cars].map(v=>`<button type="button" data-fcar="${esc(v.id)}" aria-pressed="${v.id===fuelCar}">${esc(v.name)}</button>`).join("");
- const list=fuelCar?rep.filter(e=>vehId(e)===fuelCar):rep,fills=list.filter(e=>e.type==="Fuel"),cost=fills.reduce((a,e)=>a+Number(e.cost||0),0),hrs=totals(list).hours,todo=fuelTodoFor(list),missing=fills.filter(e=>!(Number(e.litres)>0));
+ const list=fuelCar?rep.filter(e=>vehId(e)===fuelCar):rep,fills=list.filter(e=>e.type==="Fuel"),cost=fills.reduce((a,e)=>a+Number(e.cost||0),0),hrs=totals(list).hours,todo=fuelTodoFor(list),missing=fills.filter(e=>!(Number(e.litres)>0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  // In "All", combined distance and consumption would silently leave out a car with incomplete readings.
  const km=todo.length?null:kmStats(list),ls=litreStats(list,km),sel=$("periodValue"),when=$("period").value==="all"?"All time":sel.options[sel.selectedIndex]?.text||"",num=(n,u)=>n.toLocaleString("pt-PT",{maximumFractionDigits:1})+" "+u;
  const put=(id,v)=>{$(id).textContent=v||"–";const row=$(id).closest("#fuelRows>div,#fuelHero p");if(row)row.classList.toggle("hidden",!v);};
@@ -848,7 +848,7 @@ function renderFuel(rep){
  $("fuelEmptyTitle").textContent=`No ${fuelCar?cars.find(v=>v.id===fuelCar).name+" ":""}fuel added · ${when}`;
  $("fuelTodo").classList.toggle("hidden",empty||!(todo.length||missing.length));$("fuelTodoList").innerHTML=todo.map(t=>`<li>${esc(t)}</li>`).join("");
  $("fuelMissingTitle").textContent=missing.length?`Missing litres (${missing.length})`:"";
- $("fuelMissing").innerHTML=missing.map(e=>`<button type="button" data-fix="${esc(e.id)}"><span>${esc(fmtDate(e.date))} · ${esc(vehOf(e).name)} · ${euro(e.cost)}</span><b>Add litres ›</b></button>`).join("");
+ $("fuelMissing").innerHTML=missing.slice(0,5).map(e=>`<button type="button" data-fix="${esc(e.id)}"><span>${esc(fmtDate(e.date))} · ${esc(vehOf(e).name)} · ${euro(e.cost)}</span><b>Add litres ›</b></button>`).join("")+(missing.length>5?`<p>+ ${missing.length-5} older fill-ups</p>`:"");
 }
 $("fuelCars").addEventListener("click",ev=>{const b=ev.target.closest("[data-fcar]");if(!b)return;fuelCar=b.dataset.fcar;render();});
 $("fuelMissing").addEventListener("click",ev=>{const b=ev.target.closest("[data-fix]");if(b)openRecord(b.dataset.fix);});

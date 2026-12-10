@@ -4823,3 +4823,4 @@ body{--ios-bg:#f2f2f7}
 #reports:not([data-view="fuel"]) #fuelCard.hidden{display:none}
 #fuelCard .fuel-hero>div:not(:has(p:not(.hidden))){display:none}
 #fuelCard .fuel-add{font-size:16px}
+#fuelCard #fuelMissing p{margin:0;padding:8px 0 0;border-top:1px solid #e7eaf0;color:#5b6678;font-size:13px}

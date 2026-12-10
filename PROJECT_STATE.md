@@ -1,3 +1,7 @@
+## v1.227 — Fuel report: shorter missing-litres list (2026-12-10)
+- Only the five newest fill-ups without litres are listed, then "+ N older fill-ups". Display only. Not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v291), tests/fuel-view.test.js, this file, AGENT_SYNC.md.
+
 ## v1.226 — Fuel report redesign (2026-12-10)
 - Reports → Fuel: car selector (All / each vehicle), navy summary (fuel cost, litres, average price), "Finish your fuel data" card (per-car missing readings; fill-ups without litres open for editing), only computable rows shown, empty state, Add fuel button. Same kmStats/litreStats/totals calculations; in All, distance and consumption are hidden while any car with fuel has incomplete readings. No stored data changed. Not tested on a real iPhone.
 - Files: app.js, index.html, styles.css, sw.js (cache v290), tests/fuel-view.test.js, this file, AGENT_SYNC.md.
