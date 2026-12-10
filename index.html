@@ -251,10 +251,33 @@
             <p class="pr-foot">Used every day instead of the mosque or calculated times. Friday uses the Jum’a time. A blank time falls back to the automatic time.</p>
           </div>
         </div>
-        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.210</p>
+        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.211</p>
         <p class="settings-note" data-spane="menu">These settings are saved with your app data and included in backup and sync. Lesson timer and completed-hour accounting are not affected.</p>
       </section>
     </section>
+
+    <section class="panel tabpanel hidden vehicles-panel" id="vehicles">
+      <div class="sectionhead vehicle-page-head"><div><p class="eyebrow">YOUR FLEET</p><h1>Vehicles</h1><p class="muted">Manage each car and keep its costs and odometer history separate.</p></div><button type="button" class="btn primary" id="addVehicleBtn">＋ Add vehicle</button></div>
+      <div class="vehicle-summary"><article><b id="vehicleCount">0</b><span>Vehicles</span></article><article><b id="vehicleExpenseTotal">€0.00</b><span>Tracked expenses</span></article></div>
+      <div class="vehicle-list" id="vehicleList" aria-live="polite"></div>
+      <p class="vehicle-footnote">Older expense records remain unchanged and Unassigned until you edit them. Adding a vehicle profile does not reassign any existing records.</p>
+    </section>
+
+    <dialog id="vehicleDialog" class="vehicle-dialog">
+      <form method="dialog" id="vehicleForm">
+        <div class="dialoghead"><div><p class="eyebrow">VEHICLE PROFILE</p><h2 id="vehicleDialogTitle">Add vehicle</h2></div><button type="button" class="iconbtn" data-close aria-label="Close">×</button></div>
+        <input type="hidden" id="vehicleOriginalName">
+        <div class="vehicle-form-grid">
+          <label>Vehicle name<input id="vehicleName" required maxlength="60" placeholder="e.g. Honda Insight"></label>
+          <label>Registration (optional)<input id="vehicleRegistration" maxlength="20" placeholder="e.g. 49-MC-64"></label>
+          <label>Year (optional)<input id="vehicleYear" type="number" min="1950" max="2100" inputmode="numeric" placeholder="2011"></label>
+          <label>Transmission<select id="vehicleTransmission"><option value="">Select</option><option>Manual</option><option>Automatic</option></select></label>
+          <label>Fuel type<select id="vehicleFuel"><option value="">Select</option><option>Petrol</option><option>Diesel</option><option>Hybrid Petrol</option><option>Hybrid Diesel</option><option>Electric</option><option>LPG</option></select></label>
+        </div>
+        <p id="vehicleError" class="formerror" role="alert"></p>
+        <div class="dialogactions"><span></span><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary">Save vehicle</button></div>
+      </form>
+    </dialog>
 
     <section class="panel tabpanel hidden" id="students">
       <div class="sectionhead stu-head"><div><h2>Students</h2></div><button type="button" class="stu-plus" id="addStudentBtn" aria-label="Add student">+</button></div>
@@ -469,7 +492,7 @@
         <p class="lesson-time-help">Start time updates End automatically. You can edit End time anytime.</p><div class="record-subtitle">Duration</div><div class="chiprow durchips lessonfield wide" id="durChips" role="group" aria-label="Lesson length"><button type="button" data-dur="30">30 m</button><button type="button" data-dur="60">1 h</button><button type="button" data-dur="90">1.5 h</button><button type="button" data-dur="120">2 h</button><button type="button" data-dur="180">3 h</button></div><div class="record-duration-summary" id="recordDurationSummary" aria-live="polite"></div><p class="lesson-time-error hidden" id="lessonTimeError" role="alert" aria-live="polite"></p><div class="timewarn hidden" id="prayerWarn" role="alert" aria-live="polite"></div></section>
         <section class="record-panel record-rate-panel wide"><label class="lessonfield rate-field">Hourly rate (€)<input type="number" id="fRate" min="0" step=".01" inputmode="decimal" placeholder="Enter amount"><small>Set the rate for this lesson. No default amount is applied.</small></label>
         <p class="course-rate-note hidden" id="courseRateNote" role="status"></p>
-        <label class="vehiclefield wide">Vehicle (optional)<input id="fVehicle" list="vehicleOptions" autocomplete="off" placeholder="Select or enter a vehicle"><datalist id="vehicleOptions"></datalist><small>Fuel, maintenance and insurance stay separate for each vehicle.</small></label>
+        <label class="vehiclefield wide"><span class="vehicle-field-label">Vehicle <em>Required for fuel, maintenance &amp; insurance</em></span><input id="fVehicle" list="vehicleOptions" autocomplete="off" placeholder="Choose a vehicle"><datalist id="vehicleOptions"></datalist><div class="vehicle-quick-pick" id="vehicleQuickPick" aria-label="Choose a saved vehicle"></div><small>Each vehicle keeps its own fuel, odometer, maintenance and insurance history.</small></label>
         <label class="costfield">Amount (€)<input type="number" id="fCost" min="0" step=".01" value="0" placeholder="0"></label>
         <label class="kmfield">Odometer (km)<input type="number" id="fKm" min="0" step=".1" value="0" placeholder="0"></label>
         <label class="kmfield litresfield">Litres (L)<input type="number" id="fLitres" min="0" step=".01" inputmode="decimal" placeholder="Optional, e.g. 18.78"></label>
@@ -622,6 +645,7 @@
     <button type="button" class="tab active" data-tab="overview" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Overview</span></button>
     <button type="button" class="tab" data-tab="calendar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Calendar</span></button>
     <button type="button" class="tab" data-tab="log"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg><span>Log</span></button>
+    <button type="button" class="tab" data-tab="vehicles"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5h11L19 16M3.5 16h17v4h-17zM7 20v1M17 20v1"/><circle cx="7.5" cy="16.5" r="1"/><circle cx="16.5" cy="16.5" r="1"/></svg><span>Vehicles</span></button>
     <button type="button" class="tab" data-tab="students"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3.5 19.5c.6-3.4 3-5.2 6-5.2s5.400 1.800 6 5.200"/><path d="M16 5.400a3.300 3.300 0 0 1 0 6.200M18 14.800c1.500.8 2.300 2.300 2.600 4.300"/></svg><span>Students</span></button>
     <button type="button" class="tab" data-tab="reports"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Reports</span></button>
     <button type="button" class="tab" data-tab="islamic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6.5 20v-6.5c0-3 2.5-5 5.5-6.5 3 1.5 5.5 3.5 5.5 6.5V20"/><path d="M12 4.5v2.5"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/><path d="M3.5 20v-8M20.5 20v-8"/></svg><span>Islamic</span></button>
