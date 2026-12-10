@@ -4515,3 +4515,36 @@ body{--ios-bg:#f2f2f7}
 .cartag.manual{background:#d6e8ff;color:#003e85}
 .cartag.automatic{background:#ffe8cc;color:#7a3e00}
 #crManual,#crAuto{width:7em;font-size:16px;text-align:right}
+
+/* v1.216 — Log tab: search, filter chips, day groups, compact summary */
+#log .log-search{position:relative;margin:0 0 10px}
+#log .log-search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#8a96aa;stroke-width:2;stroke-linecap:round;pointer-events:none}
+#log .log-search input{width:100%;min-height:48px;padding:0 14px 0 42px;border:1px solid #dfe6f0;border-radius:14px;background:var(--white);font-size:16px;color:var(--ink);box-sizing:border-box}
+#log .log-search input:focus{outline:3px solid #315ee826;border-color:var(--blue)}
+#log .log-chips{display:flex;gap:8px;margin:0 -2px 12px;padding:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#log .log-chips::-webkit-scrollbar{display:none}
+#log .log-chips button{flex:none;min-height:40px;padding:0 16px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer}
+#log .log-chips button.active{background:var(--blue);border-color:var(--blue);color:var(--white);box-shadow:0 4px 10px #315ee830}
+#log .log-toolbar{margin:0 0 10px;display:flex;justify-content:flex-end}
+#log .log-extra-filter summary{padding:6px 4px}
+#log .log-summary{margin:0 0 16px;padding:12px 8px 6px}
+#log .log-summary-title{margin:0 0 6px 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#log .log-kpi{flex-direction:column;align-items:flex-start;gap:2px;padding:4px 10px}
+#log .log-kpi-icon{display:none}
+#log .log-kpi b{font-size:18px}
+#log .log-kpi small{font-size:12px;margin:0}
+#log .log-list-heading{margin:4px 0 8px}
+#log .log-list-heading h3{font-size:19px}
+#log .loggroup{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px;color:var(--muted);font-size:13px}
+#log .loggroup b{font-size:13px;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+#log .loggroup:first-child{margin-top:4px}
+#log .recordmain small{font-size:12.5px;overflow:visible;white-space:normal;text-overflow:clip}
+#log .record{box-shadow:0 1px 2px #101c3310}
+#log .log-list-heading{display:flex;align-items:center;gap:10px}
+#log .log-list-heading h3{margin-right:auto}
+#log .log-list-heading .log-extra-filter summary{padding:8px 12px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);min-height:0}
+#log .log-summary{padding:10px 4px 2px}
+#log .log-kpi{text-align:left;min-height:0}
+#log .log-kpi small{line-height:1.25}
+#log .log-payment-details summary{padding:10px 8px}
+#log .log-kpi>div{text-align:left}
