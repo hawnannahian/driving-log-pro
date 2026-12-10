@@ -1,3 +1,7 @@
+## v1.226 — Fuel report redesign (2026-12-10)
+- Reports → Fuel: car selector (All / each vehicle), navy summary (fuel cost, litres, average price), "Finish your fuel data" card (per-car missing readings; fill-ups without litres open for editing), only computable rows shown, empty state, Add fuel button. Same kmStats/litreStats/totals calculations; in All, distance and consumption are hidden while any car with fuel has incomplete readings. No stored data changed. Not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v290), tests/fuel-view.test.js, this file, AGENT_SYNC.md.
+
 ## v1.225 — Log tab polish (2026-12-10)
 - CSS only: navy "Today's performance" card with centred figures, chevrons on the totals row and Sort, round student initials, grey "Student total", status pills. No data, accounting or filter change. Not tested on a real iPhone.
 - Files: styles.css, index.html (version), sw.js (cache v289), this file, AGENT_SYNC.md.
