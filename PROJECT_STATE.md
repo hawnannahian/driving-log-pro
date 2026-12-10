@@ -1,3 +1,7 @@
+## v1.222 — Fuel cost per lesson hour (2026-12-10)
+- Reports → Fuel card: new row "Fuel cost per lesson hour" = Fuel expenses in the period ÷ lesson hours in the period (same hours as the Reports total). Display only; no stored data or accounting changed. An estimate, not a per-lesson measurement. Not tested on a real iPhone.
+- Files: app.js, index.html, sw.js (cache v286), this file.
+
 ## v1.221 — Premium New expense again, safer CSS (2026-12-10)
 - Re-applies v1.219 (premium New expense, side-by-side vehicles, Log polish) after the v1.220 rollback. Removed the iOS-risky bits: no backdrop-filter, no overflow-x:clip on the dialog, solid sticky header/bar colours. The cause of the earlier hang was never reproduced; not tested on a real iPhone.
 - Files: app.js, index.html, styles.css, sw.js (cache v285), this file.
