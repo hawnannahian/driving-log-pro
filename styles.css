@@ -4852,3 +4852,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-t span{grid-column:1}
 #recordDialog .cs-t b{grid-column:2;grid-row:1/span 2;font-size:24px}
 @media(max-width:360px){#recordDialog .cs-card b{font-size:17px}#recordDialog .cs-t b{font-size:20px}}
+/* v1.229 — no new refunds: four category tiles; a fifth only while an old Refund is being edited */
+#recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(4,minmax(0,1fr))}
+#recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(3,minmax(0,1fr))}}

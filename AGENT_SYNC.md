@@ -6,7 +6,7 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 ## Recent handover entries
 
 ### 2026-12-11 — v1.229: spending-by-car cards on New expense (Claude)
-- Draft PR only. Owner said no deployment: do not merge without their say. Refund definition differs from Reports; see PROJECT_STATE.
+- Draft PR only. Owner said no deployment: do not merge without their say. Refund option removed for new expenses; old Refund records untouched.
 
 ### 2026-12-11 — v1.228: Cost by car card on Reports Summary (Claude)
 - Owner asked for it. Display only; cache v292.

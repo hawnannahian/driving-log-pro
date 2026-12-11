@@ -1,6 +1,6 @@
 ## v1.229 — New expense: spending by car (2026-12-11; owner request; NOT merged or deployed)
 - The month total on the expense sheet is replaced by Manual / Automatic / Combined cards for the selected category, with a Month / All time switch. History view shows all categories.
-- Definition used by these cards only: a Refund is money back and is subtracted; a linked refund follows the related expense's category and car. Reports ("Money spent", Cost by car) is unchanged and still adds refunds — owner decision pending.
+- Owner (2026-12-11): remove the Refund option. The Refund tile no longer appears for new expenses; old Refund records are kept, still open as Refund when edited, and the cards count them as Reports does (as spending).
 - No data or schema change. Files: app.js, index.html, styles.css, sw.js (cache v293), tests, this file, AGENT_SYNC.md. Not tested on a real iPhone.
 
 ## v1.228 — Reports Summary: Cost by car (2026-12-11)
