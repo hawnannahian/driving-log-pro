@@ -4916,15 +4916,31 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] #amountHero .costfield::after{display:block;width:44px;height:3px;border-radius:3px;background:#7fb0ff;content:"";transition:width 220ms cubic-bezier(.2,.9,.25,1)}
 #recordDialog[data-mode="expense"] #amountHero .costfield:focus-within::after{width:110px}
 @media(max-width:360px){#recordDialog[data-mode="expense"] #amountHero .costfield input{font-size:42px}}
-#recordDialog .cs-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#14233a;text-align:left}
-#recordDialog .cs-toggle i{font-style:normal;font-size:18px;color:#6b7a99;transition:transform 180ms cubic-bezier(.2,.9,.25,1)}
-#recordDialog .carsum[data-open="true"] .cs-toggle i{transform:rotate(180deg)}
-#recordDialog .carsum[data-open="false"] .cs-body{display:none}
-#recordDialog[data-view="history"] .cs-toggle{display:none}
-#recordDialog[data-view="history"] .carsum[data-open] .cs-body{display:block}
 #recordDialog .cs-m{border-color:#c9dcfb;background:linear-gradient(180deg,#fff,#eef4ff)}
 #recordDialog .cs-a{border-color:#dccff7;background:linear-gradient(180deg,#fff,#f4efff)}
 #recordDialog .cs-m span{color:#1a5fd0}
 #recordDialog .cs-a span{color:#6b46c8}
 #recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on{border-color:#6b46c8;background:#f1ebff}
 #recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on b{color:#6b46c8}
+/* v1.237 — New expense redesign: one summary card, calm palette (navy neutral, blue = Manual, violet = Automatic) */
+#recordDialog[data-mode="expense"] .carsum{padding:12px 14px 4px;border:1px solid #e3e8f2;border-radius:18px;background:#fff;box-shadow:none}
+#recordDialog .cs-head{flex-wrap:nowrap;margin-bottom:8px}
+#recordDialog .cs-head h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#recordDialog .cs-range button{min-height:34px}
+#recordDialog .cs-cars{grid-template-columns:1fr 1fr;gap:0}
+#recordDialog .cs-m,#recordDialog .cs-a{min-height:60px;padding:6px 0 10px;border:0;border-radius:0;background:none;box-shadow:none}
+#recordDialog .cs-a{padding-left:14px;border-left:1px solid #e9edf5}
+#recordDialog .cs-m span::before,#recordDialog .cs-a span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%}
+#recordDialog .cs-m span::before{background:#1a5fd0}
+#recordDialog .cs-a span::before{background:#6b46c8}
+#recordDialog .cs-m span,#recordDialog .cs-a span{color:#5b6678}
+#recordDialog .cs-t{min-height:0;padding:10px 0 11px;border:0;border-top:1px solid #e9edf5;border-radius:0;background:none;box-shadow:none}
+#recordDialog .cs-t span{color:#14233a;font-size:13px;font-weight:700}
+#recordDialog .cs-t b{font-size:22px;letter-spacing:-.5px}
+#recordDialog .cs-card[aria-expanded="true"]{border-color:inherit;box-shadow:none;background:#f4f7fc;border-radius:12px}
+#recordDialog .cs-card[aria-expanded="true"].cs-t,#recordDialog .cs-card[aria-expanded="true"].cs-a{border-radius:12px}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button.active{background:#14213d;border-color:#14213d}
+#recordDialog[data-mode="expense"] #amountHero .costfield input{font-size:48px}
+#recordDialog[data-mode="expense"] .veh-opt .veh-copy{flex-direction:column;gap:0}
+#recordDialog[data-mode="expense"] .veh-opt .veh-copy small:last-child{display:block;font-size:11px;font-weight:500;color:#7a869a}
+#recordDialog[data-mode="expense"] .veh-opt{min-height:52px}

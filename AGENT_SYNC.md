@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.237: New expense redesign (Claude)
+- #csToggle removed; summary always open; one-card layout; cache v301. Display only.
+
 ### 2026-12-11 — v1.236: New expense polish (Claude)
 - Amount hero, collapsible summary (#csToggle, #csBody), car colours; cache v300. Display only.
 
