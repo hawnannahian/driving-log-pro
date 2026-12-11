@@ -1,3 +1,6 @@
+## v1.240 — Gear icon visible in the New expense car picker (2026-12-11) (cache v304)
+- CSS only: the vehicle option icon (gear knob) was hidden by an older rule; now shown at 40px. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.239 — Manual/Automatic gear-knob icons (2026-12-11) (cache v303)
 - Original SVG gear-knob icons (manual H-pattern knob, automatic knob on slot) on the New expense car toggle and summary rows. Display only; not copied from the owner's reference photos. Files: index.html, styles.css, sw.js, this file, AGENT_SYNC.md.
 

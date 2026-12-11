@@ -4991,3 +4991,10 @@ body{--ios-bg:#f2f2f7}
 /* v1.239 — gear-knob icons for Manual / Automatic */
 #carRow .booking-mode-option{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 #carRow .booking-mode-option svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* v1.240 — show gear-knob icon in the New expense car picker */
+#recordDialog[data-mode="expense"] .veh-opt{gap:10px;min-height:60px;justify-content:flex-start;text-align:left;padding:6px 10px}
+#recordDialog[data-mode="expense"] .veh-opt .veh-ico{display:grid;width:40px;height:40px;border-radius:12px;background:#fff;color:#6c6c72}
+#recordDialog[data-mode="expense"] .veh-opt .veh-ico svg{width:26px;height:26px}
+#recordDialog[data-mode="expense"] .veh-opt.on .veh-ico{background:#007aff;color:#fff}
+#recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on .veh-ico{background:#8e4ec6}
+#recordDialog[data-mode="expense"] .veh-opt .veh-copy{display:grid;gap:1px;min-width:0}
