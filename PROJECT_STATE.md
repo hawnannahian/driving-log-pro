@@ -1,3 +1,6 @@
+## v1.250 — Lesson screen: rate helper text removed (2026-12-11) (cache v314)
+- Removed "Filled from your car rates in Settings. You can change it." under Hourly rate (owner request). The rate is still prefilled from Settings and editable. Files: index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.249 — Lesson screen: three helper texts removed (2026-12-11) (cache v313)
 - Removed "Name or phone: one is enough.", the "Lesson time" title and "Start time updates End automatically…" from the New record screen (owner request). Behaviour is unchanged (End still follows Start; name or phone is still enough). Files: index.html, sw.js, this file, AGENT_SYNC.md.
 
