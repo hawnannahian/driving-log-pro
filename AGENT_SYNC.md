@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.234: press feel, CSS only (Claude)
+- styles.css end-of-file block using :where(); cache v298. Reduce-motion respected.
+
 ### 2026-12-11 — v1.230 / v1.231: course-capacity bug fixes, rollback episode, merge rule (Claude)
 - v1.230 (PR #341, ada418c) and v1.231 (PR #342, 29714e2) merged; Pages workflow succeeded for both (v1.231 / cache v295 is live in source and deployed). Docs PR #343 (99b53cf) records the owner's rule: always merge own green PRs, never ask (CLAUDE.md §3a).
 - **Bug (my fault, introduced in v1.214 / PR #327):** `stuIs` treated any object with a `name` as a student record. Courses created by "Record payment" carry `name:"Prepaid payment"` plus `student`, so a course passed as the reference matched nothing: saving/booking a lesson on such a course said "needs 1 h of the course, but only 0 h are available", the course list in the dialog and the Record-payment course choice could come out empty. Fixed in v1.231: records with a `student` field match by `student`/`sid`; only student records use `name`/`id`. "New course" courses (no name) were never affected. No stored data was changed by the bug or the fix. Regression test in tests/student-sid.test.js.
