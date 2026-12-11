@@ -4891,3 +4891,9 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-m,#recordDialog .cs-a{background:#fff}
 #recordDialog .cs-t{background:var(--acc-soft);border-color:#dbe4f7}
 @media(max-width:360px){#recordDialog[data-mode="expense"] .dialoghead h2{font-size:20px;letter-spacing:-.2px}}
+/* v1.234 — press feel. Zero specificity (:where), so any control with its own press or transition rule keeps it. */
+:where(button,.btn,.chipbtn,.record,.student,[role="button"],[role="radio"]):where(:not(:disabled)){transition:transform 180ms cubic-bezier(.2,.9,.25,1),background-color 180ms cubic-bezier(.2,.9,.25,1)}
+:where(button,.btn,.chipbtn,[role="button"],[role="radio"]):where(:not(:disabled)):active{transform:scale(.96);transition-duration:90ms}
+@keyframes pressPop{from{transform:scale(.94)}to{transform:scale(1)}}
+:where(.typechips button.active,.booking-mode-option.active,.veh-opt.on,.rep-views button[aria-pressed="true"],.cs-range button[aria-pressed="true"]){animation:pressPop 220ms cubic-bezier(.2,.9,.25,1)}
+@media(prefers-reduced-motion:reduce){:where(button,.btn,.chipbtn,.record,.student,[role="button"],[role="radio"],.typechips button.active,.booking-mode-option.active,.veh-opt.on){animation:none;transition:none}:where(button,.btn,.chipbtn,[role="button"],[role="radio"]):active{transform:none}}

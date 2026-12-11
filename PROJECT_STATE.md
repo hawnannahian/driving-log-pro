@@ -1,3 +1,7 @@
+## v1.234 — Press feel for buttons (2026-12-11; owner request, CSS only) (cache v298)
+- Every button, chip and radio card shrinks to 0.96 on press and eases back in 180 ms (ease-out); the newly selected tab or chip pops once in 220 ms. Written with `:where()` so controls that already have their own press or transition keep them. "Reduce motion" turns it all off. The "Saved" feedback is the existing toast.
+- Not changed: lists are not staggered (Log and History open often). No data, logic or markup change. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.233 — Students are identified by phone number; same names allowed (2026-12-11; owner instruction)
 - Owner: "Always identify individual student by their phone number, not name." A phone number already could not be shared (v1.214). Now two students may have the same name if their phones differ.
 - Student form: a same-name student needs a phone number (and the existing one must have one). When the second same-name student is added, existing lessons/courses that have no student id and carry that name are stamped with the first student's id (adds `sid` only; nothing deleted or rewritten otherwise).
