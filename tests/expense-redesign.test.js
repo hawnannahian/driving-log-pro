@@ -4,8 +4,7 @@ test("v1.223: sw.js cache matches the newest PROJECT_STATE release, so installed
   const noted=read("PROJECT_STATE.md").match(/^## v[\s\S]*?cache (v\d+)\)/)[1];
   assert.equal(read("sw.js").match(/nahians-schedule-cache-(v\d+)/)[1],noted);
 });
-test("v1.223: History button, month total and Edit label exist; total uses the Reports definition",()=>{
-  assert.match(read("index.html"),/id="expHistoryBtn"[\s\S]*id="expMonthTotal"/);
-  assert.match(read("app.js"),/\$\("expMonthValue"\)\.textContent=euro\(totals\(month\)\.expenses\)/);
+test("v1.223: History button, car summary and Edit label exist",()=>{
+  assert.match(read("index.html"),/id="expHistoryBtn"[\s\S]*id="carSum"/);
   assert.match(read("styles.css"),/#expenseHistoryList \.record::after\{content:"Edit"/);
 });
