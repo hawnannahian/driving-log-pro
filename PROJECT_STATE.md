@@ -1,3 +1,7 @@
+## v1.228 — Reports Summary: Cost by car (2026-12-11)
+- New card compares each car for the selected period: total cost, fuel, other costs, litres, L/100 km, lesson hours, cost per hour. Read-only display; no stored data or existing calculation changed. Not tested on a real iPhone.
+- Files: app.js, index.html, styles.css, sw.js (cache v292), tests/car-cost.test.js, this file, AGENT_SYNC.md.
+
 ## v1.227 — Fuel report: shorter missing-litres list (2026-12-10)
 - Only the five newest fill-ups without litres are listed, then "+ N older fill-ups". Display only. Not tested on a real iPhone.
 - Files: app.js, index.html, styles.css, sw.js (cache v291), tests/fuel-view.test.js, this file, AGENT_SYNC.md.
