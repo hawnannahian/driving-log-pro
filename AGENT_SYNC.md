@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.242: gear illustrations in car picker (Claude)
+- app.js renderVehCard prefers gearManual/gearAuto over photo; cache v306; no data change.
+
 ### 2026-12-11 — v1.241: car photos and amount centring (Claude)
 - CSS-only; cache v305; iPhone off-centre amount not reproduced locally.
 
