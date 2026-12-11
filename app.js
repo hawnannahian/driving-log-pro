@@ -49,7 +49,7 @@ const BACKUP_KEY=DB_KEY+"-last-backup",SYNC_KEY=DB_KEY+"-students-synced";
 // v1.214 — step 1 of student identity: new lessons and courses also store the student's id as `sid` (the name is still the key everywhere). Old records have no `sid` and are never rewritten.
 const sidOf=name=>{const n=(name||"").trim().toLowerCase(),h=n&&state.students.find(x=>(x.name||"").trim().toLowerCase()===n);return h?h.id:undefined;};
 // v1.214 step 2 — match by student id when both sides have one, by name otherwise. `who` is a student record, a lesson/course/package record, or a plain name.
-const stuIs=who=>{const w=who&&typeof who==="object"?who:null,nm=w?(w.name!==undefined?w.name:w.student):who,id=w?(w.name!==undefined?w.id:w.sid):undefined;return r=>!!r&&(id&&r.sid?r.sid===id:sameName(r.student,nm));};
+const stuIs=who=>{const w=who&&typeof who==="object"?who:null,rec=!!w&&w.student!==undefined,nm=w?(rec?w.student:w.name):who,id=w?(rec?w.sid:w.id):undefined;return r=>!!r&&(id&&r.sid?r.sid===id:sameName(r.student,nm));};
 const stuOf=e=>state.students.find(x=>e&&e.sid&&x.id===e.sid)||state.students.find(x=>sameName(x.name,e&&e.student));
 const stuRef=n=>state.students.find(x=>sameName(x.name,n))||n;
 const sameName=(a,b)=>(a||"").trim().toLowerCase()===(b||"").trim().toLowerCase();
