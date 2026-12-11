@@ -5069,3 +5069,13 @@ body{--ios-bg:#f2f2f7}
 #recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{font-size:15px}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{width:20px;height:20px;font-size:12px}}
 @media(max-width:360px){#recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{display:none}}
+/* v1.248 — calendar in the unified design (light): same card, line and radius as the lesson screen */
+#calendar .calboard,#calendar .cal-students-panel,#calendar .timeline,#calendar #upcomingList{background:#fff;border:0.5px solid #e3e8f1;border-radius:16px;box-shadow:none}
+#calendar .stripday,#calendar .calday{background:#fff;border:0.5px solid #e3e8f1;box-shadow:none}
+#calendar .stripday.selected{background:#e8f1ff;border-color:#9fc3ff}
+#calendar .calviews{background:#e6eaf2;border-radius:12px;padding:3px;border:0;box-shadow:none}
+#calendar .calviews button{border:0;border-radius:10px;background:transparent;color:#6c7690;box-shadow:none;font-weight:500}
+#calendar .calviews button.active,#calendar .calviews button[aria-pressed="true"]{background:#fff;color:#14213d;font-weight:600}
+#calendar .cal-students-heading h3,#calendar h3.caltitle{font-size:18px;font-weight:700;color:#14213d}
+#calendar .todayrow,#calendar #upcomingList .record{border:0.5px solid #e3e8f1;border-radius:14px;box-shadow:none}
+#calendar .cal-students-count{background:#e8f1ff;color:#0b4fb3}
