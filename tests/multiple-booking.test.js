@@ -20,11 +20,12 @@ function makeHarness(sessions,options={}){
  ctx.lessonSpan=(a,b)=>{const x=ctx.toMin(a),y=ctx.toMin(b);return[x,y<=x?y+1440:y];};
  ctx.prayerConflict=()=>options.prayerHit?[{name:"Prayer",start:"12:00",end:"12:30"}]:[];
  ctx.prayerNames=hits=>hits.map(x=>x.name).join(", ");ctx.suggestLessonTimes=(date,start,end)=>options.noSuggestion?[]:[{start:"09:00",end:"10:00"}];ctx.confirms=[];ctx.confirm=msg=>{ctx.confirms.push(msg);return options.confirmAnswer!==false;};ctx.workCfg=()=>options.work||{start:"08:00",end:"20:00"};
- ctx.resolveStudent=(name,phone)=>{let s=ctx.state.students.find(x=>ctx.sameName(x.name,name));if(!s){s={id:"student-1",name,phone,createdAt:"2026-01-01"};ctx.state.students.push(s);}return s.name;};
+ ctx.resolveStudent=(name,phone)=>{let s=ctx.state.students.find(x=>ctx.sameName(x.name,name));if(!s){s={id:"student-1",name,phone,createdAt:"2026-01-01"};ctx.state.students.push(s);}ctx.resolvedId=s.id;return s.name;};
+  ctx.stuIs=who=>{const nm=who&&typeof who==="object"?who.name:who;return r=>!!r&&ctx.sameName(r.student,nm);};
  ctx.uid=()=>`lesson-${++ctx.seq}`;ctx.hours=e=>(ctx.toMin(e.end)-ctx.toMin(e.start))/60;
  const free=c=>{const used=ctx.state.entries.filter(e=>e.type==="Lesson").reduce((sum,e)=>{if(Array.isArray(e.courseAlloc))return sum+e.courseAlloc.filter(x=>x.c===c.id).reduce((a,x)=>a+Number(x.h),0);return sum+(e.course===c.id?ctx.hours(e):0);},0);return Math.max(0,Number(c.hours)-used);};
- ctx.pooledFreeH=student=>ctx.state.courses.filter(c=>ctx.sameName(c.student,student)).reduce((a,c)=>a+free(c),0);
- ctx.planCourseAlloc=(student,need)=>{let left=need,out=[];for(const c of ctx.state.courses.filter(c=>ctx.sameName(c.student,student)).sort((a,b)=>(a.date||"").localeCompare(b.date||""))){const take=Math.min(free(c),left);if(take>0){out.push({c:c.id,h:take});left-=take;}if(left<=.001)break;}return left<=.001&&out.length?out:null;};
+ ctx.pooledFreeH=student=>ctx.state.courses.filter(c=>ctx.sameName(c.student,typeof student==="object"?student.name:student)).reduce((a,c)=>a+free(c),0);
+ ctx.planCourseAlloc=(student,need)=>{let left=need,out=[];for(const c of ctx.state.courses.filter(c=>ctx.sameName(c.student,typeof student==="object"?student.name:student)).sort((a,b)=>(a.date||"").localeCompare(b.date||""))){const take=Math.min(free(c),left);if(take>0){out.push({c:c.id,h:take});left-=take;}if(left<=.001)break;}return left<=.001&&out.length?out:null;};
  ctx.applyAlloc=(e,parts)=>{e.course=parts[0].c;if(parts.length>1)e.courseAlloc=parts.map(x=>({c:x.c,h:x.h}));};
  ctx.fmtH=x=>String(Math.round(x*100)/100);ctx.writeState=()=>{ctx.writes++;if(options.storageFail)return false;ctx.persisted=clone(ctx.state);return true;};
  ctx.render=()=>ctx.renders++;ctx.scheduleSync=()=>ctx.syncs++;ctx.toast=x=>ctx.toasts.push(x);

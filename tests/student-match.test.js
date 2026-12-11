@@ -5,13 +5,13 @@ function ctx(){
   {id:"1",type:"Lesson",student:"Sam Test",sid:"A"},{id:"2",type:"Lesson",student:"Sam Test",sid:"B"},{id:"3",type:"Lesson",student:"Sam Test"},{id:"4",type:"Lesson",student:"Other",sid:"C"}],
   courses:[{id:"c1",student:"Sam Test",sid:"A"},{id:"c2",student:"Sam Test",sid:"B"},{id:"c3",student:"Sam Test"}]},courses:()=>c.state.courses,courseFreeH:x=>({c1:1,c2:2,c3:4}[x.id]),round4:x=>x};
  vm.createContext(c);
- vm.runInContext([/^const sameName=.*$/m,/^const stuIs=.*$/m,/^const lessonsOf=.*$/m,/^const pooledFreeH=.*$/m].map(pick).join("\n")+"\nthis.stuIs=stuIs;this.lessonsOf=lessonsOf;this.pooledFreeH=pooledFreeH;",c);return c;}
+ vm.runInContext([/^const sameName=.*$/m,/^const nameCount=.*$/m,/^const stuIs=.*$/m,/^const lessonsOf=.*$/m,/^const pooledFreeH=.*$/m].map(pick).join("\n")+"\nthis.stuIs=stuIs;this.lessonsOf=lessonsOf;this.pooledFreeH=pooledFreeH;",c);return c;}
 test("v1.214 step 2: same-name students stay apart when records carry an id",()=>{
  const c=ctx(),A=c.state.students[0],B=c.state.students[1];
- assert.deepEqual(c.lessonsOf(A).map(e=>e.id),["1","3"],"own lesson + an old record with no id (matched by name)");
- assert.deepEqual(c.lessonsOf(B).map(e=>e.id),["2","3"]);
- assert.equal(c.pooledFreeH(A),1+4);
- assert.equal(c.pooledFreeH(B),2+4);
+ assert.deepEqual(c.lessonsOf(A).map(e=>e.id),["1"],"v1.233: a record with no id is not given to either of two same-name students");
+ assert.deepEqual(c.lessonsOf(B).map(e=>e.id),["2"]);
+ assert.equal(c.pooledFreeH(A),1);
+ assert.equal(c.pooledFreeH(B),2);
 });
 test("v1.214 step 2: records without an id still match by name; plain names work",()=>{
  const c=ctx();

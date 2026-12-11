@@ -1,3 +1,11 @@
+## v1.233 — Students are identified by phone number; same names allowed (2026-12-11; owner instruction)
+- Owner: "Always identify individual student by their phone number, not name." A phone number already could not be shared (v1.214). Now two students may have the same name if their phones differ.
+- Student form: a same-name student needs a phone number (and the existing one must have one). When the second same-name student is added, existing lessons/courses that have no student id and carry that name are stamped with the first student's id (adds `sid` only; nothing deleted or rewritten otherwise).
+- Booking (single, multiple): the phone number picks the student first; a name that belongs to several students without a phone is refused ("Enter the phone number"); a known name with a different new phone asks before creating a separate student. Recent-student chips carry the student (a short phone ending is shown for same names).
+- Matching: records with a student id match by id; records without one match by name only when the name is unique. Student totals in the Log and the Reports attendance/student counts group by student id.
+- Not changed: legacy package matching (by name), Full-Time register, storage keys, backup format. Synthetic tests only (tests/browser/phone-identity.mjs); the owner's live data was never read; not tested on a real iPhone.
+- Files: app.js, reports-dashboard.js, sw.js (cache v297), index.html, tests, this file.
+
 ## v1.232 — New expense: calmer look (2026-12-11)
 - Owner asked to calm the screen after a developer called it unprofessional. CSS only: one accent colour for every category (no per-category colours), flat cards with a hairline border, no glow shadows, no gradients on header/chips/vehicle card/Save, smaller title and amount, entry animations off. Layout, fields, data and behaviour unchanged. Not tested on a real iPhone.
 - Files: styles.css, index.html, sw.js (cache v296), this file.
