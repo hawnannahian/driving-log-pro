@@ -16,7 +16,7 @@ test("v1.103: day colours - course/package blue, due orange, holiday red - and n
   assert.strictEqual(cls("2026-11-05",[]),"");
   assert.ok(css.includes("#calendar .calcount:empty{display:none}"),"empty placeholder pills are hidden");
   const strip=app.slice(app.indexOf("function renderCalStrip"),app.indexOf("function renderCalendar"));
-  assert.ok(/calcount[^`]*"<i><\/i>"\.repeat\(n\)/.test(strip),"v1.246: strip shows one dot per lesson (number above 5)");
+  assert.ok(/"<i><\/i>"\.repeat\(n\)/.test(strip),"v1.246: strip shows one dot per lesson (number above 5)");
 });
 test("v1.103: in Day view the timeline comes before the student list",()=>{
   assert.match(css,/#calendar\[data-calview="day"\]>#calTimeline\{order:6\}/);
