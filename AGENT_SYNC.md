@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.228: Cost by car card on Reports Summary (Claude)
+- Owner asked for it. Display only; cache v292.
+
 ### 2026-12-10 — v1.227: missing-litres list capped at five (Claude)
 - v1.226 (PR #337, 342ecde) verified deployed. Cache v291.
 

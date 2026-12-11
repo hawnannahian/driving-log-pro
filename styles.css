@@ -4824,3 +4824,19 @@ body{--ios-bg:#f2f2f7}
 #fuelCard .fuel-hero>div:not(:has(p:not(.hidden))){display:none}
 #fuelCard .fuel-add{font-size:16px}
 #fuelCard #fuelMissing p{margin:0;padding:8px 0 0;border-top:1px solid #e7eaf0;color:#5b6678;font-size:13px}
+/* v1.228 — Cost by car */
+#carCost{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:16px;margin:0 0 14px}
+#carCost.hidden{display:none}
+#carCost .cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+#carCost h3{margin:0;font-size:16px;color:#10294a}
+#carCost .cc-head span,#carCost .cc-note{font-size:13px;color:#5b6678}
+#carCost .cc-note{margin:8px 0 0}
+#carCost .cc-scroll{overflow-x:auto}
+#carCost table{width:100%;border-collapse:collapse;font-size:14px;color:#10294a;font-variant-numeric:tabular-nums}
+#carCost th,#carCost td{padding:8px 0 8px 8px;text-align:right;border:0;border-bottom:1px solid #eef0f4;background:none}
+#carCost th[scope=row]{text-align:left;padding-left:0;font-weight:400;color:#5b6678}
+#carCost thead th,#carCost thead td{font-size:13px;font-weight:600;color:#5b6678;text-transform:none;letter-spacing:0}
+#carCost tbody td{white-space:nowrap}
+#carCost .cc-total td{font-size:19px;font-weight:700}
+#carCost .cc-hour td,#carCost .cc-hour th[scope=row]{border-bottom:0;font-weight:700;color:#10294a}
+@media(max-width:360px){#carCost{padding:12px}#carCost table{font-size:13px}#carCost .cc-total td{font-size:15px}}
