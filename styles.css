@@ -4897,3 +4897,14 @@ body{--ios-bg:#f2f2f7}
 @keyframes pressPop{from{transform:scale(.94)}to{transform:scale(1)}}
 :where(.typechips button.active,.booking-mode-option.active,.veh-opt.on,.rep-views button[aria-pressed="true"],.cs-range button[aria-pressed="true"]){animation:pressPop 220ms cubic-bezier(.2,.9,.25,1)}
 @media(prefers-reduced-motion:reduce){:where(button,.btn,.chipbtn,.record,.student,[role="button"],[role="radio"],.typechips button.active,.booking-mode-option.active,.veh-opt.on){animation:none;transition:none}:where(button,.btn,.chipbtn,[role="button"],[role="radio"]):active{transform:none}}
+/* v1.235 — tap a summary card to see the records behind it */
+#recordDialog .cs-card{appearance:none;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+#recordDialog .cs-t{text-align:left}
+#recordDialog .cs-card[aria-expanded="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#recordDialog .cs-card small::after{content:" ›";font-weight:700}
+#recordDialog .cs-card[aria-expanded="true"] small::after{content:" ⌃"}
+#recordDialog .cs-list{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e6ebf4}
+#recordDialog .cs-list.hidden{display:none}
+#recordDialog .cs-list-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:13px;color:#14233a}
+#recordDialog .cs-list-head span{color:#6b7a99}
+#recordDialog .cs-list .muted{margin:0;font-size:13px}

@@ -1,3 +1,6 @@
+## v1.235 — New expense: tap a summary card to see its records (2026-12-11; owner request) (cache v299)
+- The Manual, Automatic and Combined cards are buttons. Tapping one lists the records behind it (same category and Month / All time as the cards, newest first, with their total); tapping a row opens it for editing; tapping the card again closes the list. Read-only display; no data change. Files: app.js, index.html, styles.css, sw.js, tests, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.234 — Press feel for buttons (2026-12-11; owner request, CSS only) (cache v298)
 - Every button, chip and radio card shrinks to 0.96 on press and eases back in 180 ms (ease-out); the newly selected tab or chip pops once in 220 ms. Written with `:where()` so controls that already have their own press or transition keep them. "Reduce motion" turns it all off. The "Saved" feedback is the existing toast.
 - Not changed: lists are not staggered (Log and History open often). No data, logic or markup change. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
