@@ -1,3 +1,6 @@
+## v1.243 — Lesson screen car cards: picture and Manual / Auto only (2026-12-11) (cache v307)
+- New record (lesson) car cards show the gear picture and "Manual" / "Auto"; plate, km and transmission lines hidden there. New expense picker unchanged. Display only; the time-summary mismatch seen on the lesson screen is not addressed here. Files: app.js, styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.242 — Illustrated gear knobs in the car picker (2026-12-11) (cache v306)
 - New original SVG illustrations (manual 1-5/R knob, automatic knob on P/R/D/N plate) replace the uploaded vehicle photos in the New expense picker only. Saved vehicle photos and data are untouched and still show elsewhere. Files: app.js, styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
 
