@@ -1,3 +1,6 @@
+## v1.242 — Illustrated gear knobs in the car picker (2026-12-11) (cache v306)
+- New original SVG illustrations (manual 1-5/R knob, automatic knob on P/R/D/N plate) replace the uploaded vehicle photos in the New expense picker only. Saved vehicle photos and data are untouched and still show elsewhere. Files: app.js, styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.241 — Vehicle photos shown whole; amount card centring hardened (2026-12-11) (cache v305)
 - CSS only. Vehicle photos in the New expense car picker use a 76px white tile with object-fit contain. Amount label and input forced to full width, centred. Owner saw an off-centre amount on a real iPhone that could not be reproduced in WebKit; not verified on device. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
 
