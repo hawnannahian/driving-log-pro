@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.250: rate helper text removed (Claude)
+- One static text deleted from index.html; no logic change; cache v314.
+
 ### 2026-12-11 — v1.249: helper texts removed (Claude)
 - Three static texts deleted from index.html; no logic change; cache v313.
 
