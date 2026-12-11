@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.247: lesson screen unified design (Claude)
+- CSS-only block at the end of styles.css scoped to #recordDialog:not([data-mode="expense"]); cache v311.
+
 ### 2026-12-11 — v1.246: calendar polish (Claude)
 - #calLegend removed from index.html (test updated); carTag uses SVG; strip counts as dots; cache v310; no data change.
 

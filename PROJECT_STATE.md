@@ -1,3 +1,6 @@
+## v1.247 — Lesson (New record) screen in the unified design (2026-12-11) (cache v311)
+- CSS only, scoped to non-expense mode: cards for each section, segmented Single/Multiple, tinted time summary, blue duration chips and Save, white Paid/Completed cards. Gear car pictures and all logic unchanged. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not checked on a real iPhone.
+
 ## v1.246 — Calendar polish (2026-12-11) (cache v310)
 - Removed the calendar legend (Course/package, Holiday, Money due). Manual/Automatic tags are now gear-knob icons (blue / violet). Day-strip lesson counts are dots (a number above 5). Completed/past lessons in the day timeline are full-contrast with a green tick. Display only. Files: app.js, styles.css, index.html, sw.js, tests/calendar-today-view.test.js, this file, AGENT_SYNC.md.
 

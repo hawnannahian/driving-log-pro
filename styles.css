@@ -5042,3 +5042,30 @@ body{--ios-bg:#f2f2f7}
 #calendar .tlles.past *,#calendar .tlles.done *{color:#4b5b78}
 #calendar .tlles.done,#calendar .tlles.past{position:relative}
 #calendar .tlles.done::after,#calendar .tlles.past::after{content:"\2713";position:absolute;top:8px;right:10px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1f9d55;color:#fff;font-size:12px;font-weight:800}
+/* v1.247 — lesson screen in the unified design (light). Car pictures and logic unchanged. */
+#recordDialog:not([data-mode="expense"]){background:#f4f6fb;--u-ink:#14213d;--u-mut:#6c7690;--u-line:#e3e8f1;--u-blue:#007aff;--u-field:#f4f6fb}
+#recordDialog:not([data-mode="expense"]) .record-panel,#recordDialog:not([data-mode="expense"]) .multi-booking-panel{background:#fff;border:0.5px solid var(--u-line);border-radius:16px;box-shadow:none;padding:12px}
+#recordDialog:not([data-mode="expense"]) .record-panel-title{font-size:15px;font-weight:700;color:var(--u-ink);margin:0 0 8px}
+#recordDialog:not([data-mode="expense"]) .lessonfield{font-size:12px;font-weight:600;color:var(--u-mut)}
+#recordDialog:not([data-mode="expense"]) .record-panel input:not([type="checkbox"]),#recordDialog:not([data-mode="expense"]) .record-panel select{background:var(--u-field);border:0;border-radius:10px;color:var(--u-ink)}
+#recordDialog:not([data-mode="expense"]) .record-time-panel input[type="time"]{font-size:17px;font-weight:600;text-align:center}
+#recordDialog:not([data-mode="expense"]) .lesson-booking-preview{background:#e8f1ff;border:0;border-radius:14px;color:#0b4fb3}
+#recordDialog:not([data-mode="expense"]) .lesson-booking-preview b{color:#0b4fb3}
+#recordDialog:not([data-mode="expense"]) .booking-mode-options{background:#e6eaf2;border-radius:12px;padding:3px;gap:2px;border:0;box-shadow:none}
+#recordDialog:not([data-mode="expense"]) .booking-mode-option{border-radius:10px;border:0;background:transparent;color:var(--u-mut);box-shadow:none;font-weight:500}
+#recordDialog:not([data-mode="expense"]) .booking-mode-option.active,#recordDialog:not([data-mode="expense"]) .booking-mode-option[aria-pressed="true"]{background:#fff;color:var(--u-ink);font-weight:600}
+#recordDialog:not([data-mode="expense"]) .durchips button{border:0;border-radius:10px;background:var(--u-field);color:var(--u-ink);box-shadow:none}
+#recordDialog:not([data-mode="expense"]) .durchips button.active{background:var(--u-blue);color:#fff}
+#recordDialog:not([data-mode="expense"]) .payment-option{border:1.5px solid var(--u-line);border-radius:14px;background:#fff;box-shadow:none}
+#recordDialog:not([data-mode="expense"]) .payment-option[aria-pressed="true"]{border-color:var(--u-blue);background:#e8f1ff;color:#0b4fb3}
+#recordDialog:not([data-mode="expense"]) #saveRecord{background:var(--u-blue);border-radius:14px;box-shadow:none}
+#recordDialog:not([data-mode="expense"]) .dialogactions .btn:not(#saveRecord){border-radius:14px}
+#recordDialog:not([data-mode="expense"]) .dialoghead,#recordDialog:not([data-mode="expense"]) .dialogactions{background:#f4f6fb}
+#recordDialog:not([data-mode="expense"]) .record-rate-panel .record-panel-title,#recordDialog:not([data-mode="expense"]) .record-rate-panel>.record-panel-title{color:var(--u-ink)}
+#recordDialog:not([data-mode="expense"]) .record-toggle-paid,#recordDialog:not([data-mode="expense"]) .record-toggle-done{background:#fff;border:0.5px solid var(--u-line);border-radius:14px;box-shadow:none}
+#recordDialog:not([data-mode="expense"]) .record-panel .record-panel-title{color:var(--u-ink)!important}
+@media(max-width:360px){#recordDialog:not([data-mode="expense"]) .veh-opt{gap:6px;padding:8px}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico:has(.gear-art){width:44px;height:44px}
+#recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{font-size:15px}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{width:20px;height:20px;font-size:12px}}
+@media(max-width:360px){#recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{display:none}}
