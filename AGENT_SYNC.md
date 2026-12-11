@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.236: New expense polish (Claude)
+- Amount hero, collapsible summary (#csToggle, #csBody), car colours; cache v300. Display only.
+
 ### 2026-12-11 — v1.235: summary cards open their records (Claude)
 - Display only; cache v299. Cards are now buttons (data-cs) with a list #csList.
 
