@@ -4944,3 +4944,47 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .veh-opt .veh-copy{flex-direction:column;gap:0}
 #recordDialog[data-mode="expense"] .veh-opt .veh-copy small:last-child{display:block;font-size:11px;font-weight:500;color:#7a869a}
 #recordDialog[data-mode="expense"] .veh-opt{min-height:52px}
+/* v1.238 — Apple-style New expense: icon tiles, grouped summary rows, tinted amount card */
+#recordDialog[data-mode="expense"] .formgrid>.typechips{gap:4px}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type]{display:grid;justify-items:center;align-content:start;gap:5px;min-height:0;padding:4px 0;border:0;border-radius:14px;background:none;box-shadow:none;font-size:11.5px;font-weight:500;color:#6c6c72}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type] .chip-ico{box-sizing:border-box;width:46px;height:46px;padding:11px;border-radius:13px;background:#fff;color:#6c6c72;box-shadow:inset 0 0 0 1px #e3e3e8}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type].active{background:none;color:#111118}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type].active .chip-ico{background:#007aff;color:#fff;box-shadow:none}
+#recordDialog[data-mode="expense"] #amountHero{border:1px solid #cfe0fb;background:linear-gradient(160deg,#f5f9ff,#dfeaff);box-shadow:none;padding:14px 16px 16px}
+#recordDialog[data-mode="expense"] #amountHero .costfield{color:#4a6fa8}
+#recordDialog[data-mode="expense"] #amountHero .costfield input{color:#0b4fb3;caret-color:#007aff}
+#recordDialog[data-mode="expense"] #amountHero .costfield input::placeholder{color:#9db8e0}
+#recordDialog[data-mode="expense"] #amountHero .costfield::after{background:#007aff}
+#recordDialog[data-mode="expense"][data-car="automatic"] #amountHero{border-color:#dccaf2;background:linear-gradient(160deg,#faf5ff,#eee0fb)}
+#recordDialog[data-mode="expense"][data-car="automatic"] #amountHero .costfield{color:#7a58a6}
+#recordDialog[data-mode="expense"][data-car="automatic"] #amountHero .costfield input{color:#5a2f9b;caret-color:#8e4ec6}
+#recordDialog[data-mode="expense"][data-car="automatic"] #amountHero .costfield input::placeholder{color:#c3a9e6}
+#recordDialog[data-mode="expense"][data-car="automatic"] #amountHero .costfield::after{background:#8e4ec6}
+#recordDialog[data-mode="expense"] .veh-opt.on{border-color:#007aff;background:#e5f0ff}
+#recordDialog[data-mode="expense"] .veh-opt.on b{color:#007aff}
+#recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on{border-color:#8e4ec6;background:#f1e8fb}
+#recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on b{color:#8e4ec6}
+#recordDialog[data-mode="expense"] #saveRecord{background:#007aff;border-radius:14px}
+#recordDialog .cs-cars{grid-template-columns:1fr}
+#recordDialog .cs-card{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"bd name val" "bd sub val";align-items:center;column-gap:12px;row-gap:0;min-height:56px;padding:6px 0;border:0;border-top:1px solid #e3e3e8;border-radius:0;background:none;box-shadow:none}
+#recordDialog .cs-m{border-top:0}
+#recordDialog .cs-a{padding-left:0;border-left:0}
+#recordDialog .cs-t{grid-column:auto;grid-template-columns:30px 1fr auto;padding:6px 0}
+#recordDialog .cs-bd{grid-area:bd;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff}
+#recordDialog .cs-bd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#recordDialog .cs-m .cs-bd{background:#007aff}
+#recordDialog .cs-a .cs-bd{background:#8e4ec6}
+#recordDialog .cs-t .cs-bd{background:#111118}
+#recordDialog .cs-card span,#recordDialog .cs-t span{grid-area:name;grid-column:auto;color:#111118;font-size:16px;font-weight:500}
+#recordDialog .cs-t span{font-weight:700}
+#recordDialog .cs-m span::before,#recordDialog .cs-a span::before{display:none}
+#recordDialog .cs-card small{grid-area:sub;font-size:12px;color:#6c6c72}
+#recordDialog .cs-card b,#recordDialog .cs-t b{grid-area:val;grid-column:auto;grid-row:auto;font-size:17px;font-weight:600;letter-spacing:-.2px}
+#recordDialog .cs-t b{font-size:19px;font-weight:700}
+#recordDialog .cs-card[aria-expanded="true"]{background:#f2f2f7;border-radius:10px}
+#recordDialog .cs-split{display:flex;height:6px;margin:6px 0 10px;border-radius:6px;overflow:hidden;gap:2px;background:#e9e9ee}
+#recordDialog .cs-split i{display:block;height:100%;transition:flex-grow 520ms cubic-bezier(.2,.9,.25,1)}
+#recordDialog .cs-split #csSplitM{background:#007aff}
+#recordDialog .cs-split #csSplitA{background:#8e4ec6}
+#recordDialog .cs-split.empty i{background:none}
+@media(prefers-reduced-motion:reduce){#recordDialog .cs-split i{transition:none}}

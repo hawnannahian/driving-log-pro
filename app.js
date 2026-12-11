@@ -930,6 +930,7 @@ function renderCarSum(){const history=$("recordDialog").dataset.view==="history"
  for(const [id,c] of [["csManual",s.manual],["csAuto",s.automatic],["csTotal",s.total]]){$(id).textContent=euro(c.cents/100);$(id+"Sub").textContent=c.count?`${c.count} record${c.count===1?"":"s"}`:"No records";}
  document.querySelectorAll("[data-csr]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.csr===carSumRange)));
  document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-expanded",String(b.dataset.cs===carSumOpen)));
+ {const t=s.total.cents,pm=t>0?Math.round(s.manual.cents/t*100):0;$("csSplitM").style.flexGrow=t>0?Math.max(s.manual.cents,1):1;$("csSplitA").style.flexGrow=t>0?Math.max(s.automatic.cents,1):1;$("csSplit").classList.toggle("empty",t<=0);$("csSplit").setAttribute("aria-label",t>0?`Manual ${pm}%, Automatic ${100-pm}%`:"No spending yet");}
 
  const box=$("csList"),c=carSumOpen&&s[carSumOpen==="total"?"total":carSumOpen];box.classList.toggle("hidden",!c);if(!c)return;
  const rows=[...c.rows].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
