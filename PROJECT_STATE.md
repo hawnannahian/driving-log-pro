@@ -1,3 +1,7 @@
+## v1.237 — New expense redesign (2026-12-11; owner approved the sample) (cache v301)
+- Summary is always open again (no collapse button): one card with Manual and Automatic side by side and Combined underneath; tapping any of them still lists its records. One palette: navy for the selected category and text, blue for Manual, violet for Automatic. The car options show the last odometer reading. Amount hero and Save as in v1.236.
+- Display only; no data change. Files: app.js, index.html, styles.css, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.236 — New expense polish: amount hero, collapsible car summary, car colours (2026-12-11; owner "Do it") (cache v300)
 - Amount is a navy card with a large centred white figure. The Manual / Automatic / Combined summary starts collapsed as one line ("Combined … · Show cars") and opens on tap (always open in History). Manual cards are tinted blue and Automatic purple, and the Automatic choice in the car switch turns purple. Save was already disabled until an amount is entered.
 - Display only; no data change. Files: app.js, index.html, styles.css, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
