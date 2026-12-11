@@ -1,3 +1,6 @@
+## v1.245 — Lesson summary card stays in step with the time fields (2026-12-11) (cache v309)
+- Bug: after a free slot was picked or "Add lesson" set Start/End from code, the "New lesson" summary card kept 10:00–11:00 while the fields showed the real slot. syncDur() and the quick date buttons now refresh the card. Display only; saved times were always read from the fields. Files: app.js, tests/lesson-preview-sync.test.js, index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.244 — Lesson car cards made compact (2026-12-11) (cache v308)
 - CSS only: 52px picture beside the Manual / Auto name instead of a large stacked card. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
 

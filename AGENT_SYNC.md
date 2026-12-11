@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.245: lesson summary card refresh (Claude)
+- updateLessonBookingPreview() now called from syncDur() and the date-shift buttons; cache v309; no data change.
+
 ### 2026-12-11 — v1.244: compact lesson car cards (Claude)
 - CSS-only override at end of styles.css; cache v308.
 
