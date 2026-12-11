@@ -4722,7 +4722,7 @@ body{--ios-bg:#f2f2f7}
 @media(max-width:420px){#log .payrow .markpaid{align-self:stretch;flex:none}}
 
 /* v1.223 — clean expense sheet (owner-approved demo); last in the file so it wins over the earlier premium layer. */
-.exp-history-btn,.exp-total{display:none}
+.exp-history-btn,.carsum{display:none}
 #recordDialog[data-mode="expense"]{--acc:#1a5fd0!important;--acc2:#1a5fd0!important;--acc-soft:#e8f0fc!important}
 #recordDialog[data-mode="expense"][open]{background:#f3f5f9}
 #recordDialog[data-mode="expense"] .dialoghead{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:4px;background:#f3f5f9;padding:14px 16px 10px}
@@ -4750,15 +4750,8 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .record-panel{border-radius:16px;box-shadow:0 1px 3px #10294a14}
 #recordDialog[data-mode="expense"] .dialogactions{display:flex;gap:10px;box-shadow:none;border-top:0;background:#f3f5f9}
 #recordDialog[data-mode="expense"] #saveRecord{flex:1;min-height:54px;border-radius:16px;box-shadow:none;font-size:16px}
-#recordDialog[data-mode="expense"] .exp-total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:56px;padding:10px 16px;border-radius:16px;background:#fff;color:#5b6678;box-shadow:0 1px 3px #10294a14}
-#recordDialog[data-mode="expense"] .exp-total.hidden{display:none}
-#recordDialog[data-mode="expense"] .exp-total b{color:#14233a;font-size:20px}
-#recordDialog[data-mode="expense"] .exp-total small{display:none}
-#recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#expMonthTotal):not(#expenseHistory),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
+#recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#carSum):not(#expenseHistory),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
 #recordDialog[data-mode="expense"][data-view="history"] .exp-history-btn{grid-column:1;justify-self:start}
-#recordDialog[data-mode="expense"][data-view="history"] .exp-total{display:grid;gap:4px;padding:18px;background:#10294a;color:#b9c9e2}
-#recordDialog[data-mode="expense"][data-view="history"] .exp-total b{color:#fff;font-size:36px}
-#recordDialog[data-mode="expense"][data-view="history"] .exp-total small{display:block;font-size:13px}
 #recordDialog[data-mode="expense"][data-view="history"] #expenseHistory{display:block}
 #recordDialog[data-mode="expense"] #expenseHistoryList .record::after{content:"Edit";flex:none;align-self:center;padding-left:10px;color:var(--acc);font-weight:700}
 @media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -4840,3 +4833,22 @@ body{--ios-bg:#f2f2f7}
 #carCost .cc-total td{font-size:19px;font-weight:700}
 #carCost .cc-hour td,#carCost .cc-hour th[scope=row]{border-bottom:0;font-weight:700;color:#10294a}
 @media(max-width:360px){#carCost{padding:12px}#carCost table{font-size:13px}#carCost .cc-total td{font-size:15px}}
+/* v1.229 — spending by car on the expense sheet */
+#recordDialog[data-mode="expense"] .carsum{display:block;padding:12px;border-radius:20px;background:#fff;box-shadow:0 2px 10px #10294a14}
+#recordDialog[data-mode="expense"] .carsum.hidden{display:none}
+#recordDialog .cs-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin-bottom:10px}
+#recordDialog .cs-head h3{margin:0;font-size:13px;font-weight:700;color:#14233a}
+#recordDialog .cs-range{display:flex;gap:2px;padding:2px;border-radius:10px;background:#eceef3;margin-left:auto}
+#recordDialog .cs-range button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:12px;font-weight:600;color:#4d586a}
+#recordDialog .cs-range button[aria-pressed="true"]{background:#fff;color:#14233a;box-shadow:0 1px 3px #10294a29}
+#recordDialog .cs-cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#recordDialog .cs-card{display:grid;gap:2px;min-width:0;padding:10px 12px;border-radius:14px;color:#fff}
+#recordDialog .cs-card span{font-size:12px;font-weight:600}
+#recordDialog .cs-card b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#recordDialog .cs-card small{font-size:11px;color:#fff}
+#recordDialog .cs-m{background:linear-gradient(135deg,#1668d8,#0b4a9e)}
+#recordDialog .cs-a{background:linear-gradient(135deg,#7b4bd6,#522a9e)}
+#recordDialog .cs-t{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:linear-gradient(135deg,#10294a,#0d6a63)}
+#recordDialog .cs-t span{grid-column:1}
+#recordDialog .cs-t b{grid-column:2;grid-row:1/span 2;font-size:24px}
+@media(max-width:360px){#recordDialog .cs-card b{font-size:17px}#recordDialog .cs-t b{font-size:20px}}

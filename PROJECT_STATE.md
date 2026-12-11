@@ -1,3 +1,8 @@
+## v1.229 — New expense: spending by car (2026-12-11; owner request; NOT merged or deployed)
+- The month total on the expense sheet is replaced by Manual / Automatic / Combined cards for the selected category, with a Month / All time switch. History view shows all categories.
+- Definition used by these cards only: a Refund is money back and is subtracted; a linked refund follows the related expense's category and car. Reports ("Money spent", Cost by car) is unchanged and still adds refunds — owner decision pending.
+- No data or schema change. Files: app.js, index.html, styles.css, sw.js (cache v293), tests, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.228 — Reports Summary: Cost by car (2026-12-11)
 - New card compares each car for the selected period: total cost, fuel, other costs, litres, L/100 km, lesson hours, cost per hour. Read-only display; no stored data or existing calculation changed. Not tested on a real iPhone.
 - Files: app.js, index.html, styles.css, sw.js (cache v292), tests/car-cost.test.js, this file, AGENT_SYNC.md.
