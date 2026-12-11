@@ -4856,3 +4856,38 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(4,minmax(0,1fr))}
 #recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== v1.232 — New expense, calmer look (display only): one accent, flat cards, no glow/animation ===== */
+#recordDialog[data-mode="expense"],#recordDialog[data-mode][data-cat]{--acc:#2f5fe0;--acc2:#2f5fe0;--acc-soft:#eef2fc;--card-sh:0 1px 2px #101c3308}
+#recordDialog[open][data-mode="expense"]{background:#f5f7fb;animation:none}
+#recordDialog[data-mode="expense"] .rec-glyph{background:var(--acc-soft);color:var(--acc);box-shadow:none;width:42px;height:42px;border-radius:12px}
+#recordDialog[data-mode="expense"] .rec-glyph svg{animation:none;width:22px;height:22px}
+#recordDialog[data-mode="expense"] .dialoghead h2{font-size:26px;letter-spacing:-.5px}
+#recordDialog[data-mode="expense"] .rec-titles .eyebrow{color:#6b7a99;letter-spacing:.06em}
+#recordDialog[data-mode="expense"] .typechips button .chip-ico,#recordDialog[data-mode="expense"] .typechips button[data-type] .chip-ico{color:#6b7a99}
+#recordDialog[data-mode="expense"] .typechips button{box-shadow:none;border-color:#dfe5f1}
+#recordDialog[data-mode="expense"] .typechips button.active{background:var(--acc);border-color:var(--acc);box-shadow:none}
+#recordDialog[data-mode="expense"] .typechips button.active .chip-ico{color:#fff}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input{font-size:44px;letter-spacing:-1px;color:var(--ink)}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input::placeholder{color:#c3cbdb}
+#recordDialog[data-mode="expense"] .amount-hero .costfield::after{background:var(--acc);height:3px;width:44px}
+#recordDialog[data-mode="expense"] .amount-hero .costfield:focus-within::after{width:96px}
+#recordDialog[data-mode="expense"] .veh-opt{border:1.5px solid #dfe5f1;box-shadow:none}
+#recordDialog[data-mode="expense"] .veh-opt.on{border-color:var(--acc);background:var(--acc-soft);box-shadow:none}
+#recordDialog[data-mode="expense"] .veh-opt.on .veh-ico{background:var(--acc);color:#fff}
+#recordDialog[data-mode="expense"] .veh-opt .veh-tick{animation:none}
+#recordDialog[data-mode="expense"] .record-panel{border:1px solid #e6ebf4;box-shadow:none;animation:none}
+#recordDialog[data-mode="expense"] .record-rate-panel:before{color:#6b7a99}
+#recordDialog[data-mode="expense"] .date-quick button{border-color:#dfe5f1;background:#fff;color:var(--ink)}
+#recordDialog[data-mode="expense"] .record-comment-field textarea{box-shadow:none}
+#recordDialog[data-mode="expense"] .dialogactions{box-shadow:none;border-top:1px solid #e6ebf4}
+#recordDialog[data-mode="expense"] #saveRecord{background:var(--acc);box-shadow:none}
+#recordDialog[data-mode="expense"] .amount-hero{background:#fff;border:1px solid #e6ebf4}
+#recordDialog[data-mode="expense"] .amount-hero .costfield{color:#6b7a99}
+#recordDialog[data-mode="expense"] .amount-hero .costfield input{color:#14213d;caret-color:var(--acc)}
+#recordDialog[data-mode="expense"] .carsum{box-shadow:none;border:1px solid #e6ebf4}
+#recordDialog .cs-card{color:#14213d;border:1px solid #dfe5f1}
+#recordDialog .cs-card small{color:#6b7a99}
+#recordDialog .cs-m,#recordDialog .cs-a{background:#fff}
+#recordDialog .cs-t{background:var(--acc-soft);border-color:#dbe4f7}
+@media(max-width:360px){#recordDialog[data-mode="expense"] .dialoghead h2{font-size:20px;letter-spacing:-.2px}}

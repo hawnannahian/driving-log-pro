@@ -1,3 +1,7 @@
+## v1.232 — New expense: calmer look (2026-12-11)
+- Owner asked to calm the screen after a developer called it unprofessional. CSS only: one accent colour for every category (no per-category colours), flat cards with a hairline border, no glow shadows, no gradients on header/chips/vehicle card/Save, smaller title and amount, entry animations off. Layout, fields, data and behaviour unchanged. Not tested on a real iPhone.
+- Files: styles.css, index.html, sw.js (cache v296), this file.
+
 ## v1.231 — Fix false "0 h available" when booking on a prepaid course (2026-12-11)
 - Root cause (found from the owner's screenshot showing course 4.6 h, 3 h used elsewhere, yet "0 h available"): `stuIs` (added in v1.214) treated any object with a `name` as a student. Courses created from a payment carry `name:"Prepaid payment"` plus `student`, so a course passed as the reference matched no course at all and the pooled free hours became 0. `stuIs` now reads `student`/`sid` first when the object has a `student` field (lessons, courses), and `name`/`id` only for student records.
 - Display and checks only; no stored data changed. Same bug affected saving/booking any lesson on such a course.
