@@ -5011,3 +5011,13 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on .veh-ico:has(.gear-art){box-shadow:inset 0 0 0 2px #8e4ec6}
 #recordDialog .veh-ico .gear-art{width:100%;height:100%;fill:initial;stroke:none}
 #recordDialog[data-mode="expense"] .veh-opt .veh-ico svg.gear-art{width:100%;height:100%}
+/* v1.243 — lesson screen: car cards show only the picture and Manual / Auto */
+#recordDialog .veh-opt .vn-short{display:none}
+#recordDialog:not([data-mode="expense"]) .veh-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;padding:14px 10px 12px;text-align:center}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico:has(.gear-art){display:grid;width:92px;height:92px;border-radius:20px;background:linear-gradient(160deg,#fff,#eceef3);box-shadow:inset 0 0 0 1px #e3e3e8}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico svg.gear-art{width:100%;height:100%}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy{display:grid;justify-items:center}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy small{display:none}
+#recordDialog:not([data-mode="expense"]) .veh-opt .vn-full{display:none}
+#recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{display:inline;font-size:18px;font-weight:700}
+#recordDialog:not([data-mode="expense"]) .veh-card{margin-bottom:12px}
