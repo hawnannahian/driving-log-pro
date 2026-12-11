@@ -1,3 +1,8 @@
+## v1.230 — Editing a course lesson no longer re-checks capacity when its course link and hours are unchanged (2026-12-11)
+- Owner saw "needs 1 h of the course, but only 0 h are available" when saving an existing completed lesson that is already linked to a course. The save re-planned the allocation whenever the lesson's student id differed from the course's (same-name students), even though nothing changed. Now an unchanged link (same course id, same hours) is kept as is. A new or changed link is still checked exactly as before. The error text now also shows the course hours and hours used by other lessons, to diagnose any remaining case.
+- Not reproduced with the owner's data (unavailable); verified with synthetic cases only. Not tested on a real iPhone.
+- Files: app.js, index.html, sw.js (cache v294), tests/course-edit-unchanged.test.js, this file.
+
 ## v1.229 — New expense: spending by car (2026-12-11; owner request; released on the owner's "Live all")
 - The month total on the expense sheet is replaced by Manual / Automatic / Combined cards for the selected category, with a Month / All time switch. History view shows all categories.
 - Owner (2026-12-11): remove the Refund option. The Refund tile no longer appears for new expenses; old Refund records are kept, still open as Refund when edited, and the cards count them as Reports does (as spending).
@@ -28,7 +33,7 @@
 - History button opens the expense history inside the same sheet; each row says Edit. Month total uses totals().expenses (same definition as Reports). Display only; no stored data or accounting changed.
 - Update fix: the revert/re-apply of v1.219 left sw.js at v283 while v1.221/v1.222 notes claimed v285/v286, so installed phones never saw v1.222. A test now requires sw.js to match the newest entry here.
 - Not tested on a real iPhone.
-- Files: app.js, index.html, styles.css, sw.js (cache v287), tests, this file.
+- Files: app.js, index.html, styles.css, sw.js (cache v294), tests, this file.
 
 ## v1.222 — Fuel cost per lesson hour (2026-12-10)
 - Reports → Fuel card: new row "Fuel cost per lesson hour" = Fuel expenses in the period ÷ lesson hours in the period (same hours as the Reports total). Display only; no stored data or accounting changed. An estimate, not a per-lesson measurement. Not tested on a real iPhone.
