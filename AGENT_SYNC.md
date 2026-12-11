@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.249: helper texts removed (Claude)
+- Three static texts deleted from index.html; no logic change; cache v313.
+
 ### 2026-12-11 — v1.248: calendar unified design (Claude)
 - CSS-only block at the end of styles.css scoped to #calendar; cache v312.
 

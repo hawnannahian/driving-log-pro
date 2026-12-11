@@ -1,3 +1,6 @@
+## v1.249 — Lesson screen: three helper texts removed (2026-12-11) (cache v313)
+- Removed "Name or phone: one is enough.", the "Lesson time" title and "Start time updates End automatically…" from the New record screen (owner request). Behaviour is unchanged (End still follows Start; name or phone is still enough). Files: index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.248 — Calendar in the unified design (2026-12-11) (cache v312)
 - CSS only, scoped to #calendar: cards with 0.5px line and 16px radius, grey segmented Month/Week/Day, tinted selected day, section titles 18px. Display only. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not checked on a real iPhone.
 
