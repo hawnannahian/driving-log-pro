@@ -1,3 +1,7 @@
+## v1.238 — New expense, Apple-style final design (2026-12-11; owner approved the sample) (cache v302)
+- Order: category icon tiles, Amount, car choice, spending summary, Date, details. The summary is a grouped list (Manual, Automatic, Combined total; each opens its records) with a two-colour share bar. The Amount card is tinted blue for Manual and violet for Automatic. iOS blue is used for the selected category and Save. No dark mode (not in this PR).
+- Display only; no data change. Files: app.js, index.html, styles.css, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.237 — New expense redesign (2026-12-11; owner approved the sample) (cache v301)
 - Summary is always open again (no collapse button): one card with Manual and Automatic side by side and Combined underneath; tapping any of them still lists its records. One palette: navy for the selected category and text, blue for Manual, violet for Automatic. The car options show the last odometer reading. Amount hero and Save as in v1.236.
 - Display only; no data change. Files: app.js, index.html, styles.css, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
