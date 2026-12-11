@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.244: compact lesson car cards (Claude)
+- CSS-only override at end of styles.css; cache v308.
+
 ### 2026-12-11 — v1.243: lesson car cards simplified (Claude)
 - renderVehCard emits .vn-full/.vn-short spans; CSS-only layout for non-expense mode; cache v307.
 

@@ -5021,3 +5021,9 @@ body{--ios-bg:#f2f2f7}
 #recordDialog:not([data-mode="expense"]) .veh-opt .vn-full{display:none}
 #recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{display:inline;font-size:18px;font-weight:700}
 #recordDialog:not([data-mode="expense"]) .veh-card{margin-bottom:12px}
+/* v1.244 — lesson screen car cards compact: small picture beside the name */
+#recordDialog:not([data-mode="expense"]) .veh-opt{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;min-height:0}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico:has(.gear-art){width:52px;height:52px;border-radius:14px;flex:none}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy{justify-items:start}
+#recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{font-size:17px}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{position:static;margin-left:auto;flex:none}

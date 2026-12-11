@@ -1,3 +1,6 @@
+## v1.244 — Lesson car cards made compact (2026-12-11) (cache v308)
+- CSS only: 52px picture beside the Manual / Auto name instead of a large stacked card. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
+
 ## v1.243 — Lesson screen car cards: picture and Manual / Auto only (2026-12-11) (cache v307)
 - New record (lesson) car cards show the gear picture and "Manual" / "Auto"; plate, km and transmission lines hidden there. New expense picker unchanged. Display only; the time-summary mismatch seen on the lesson screen is not addressed here. Files: app.js, styles.css, index.html, sw.js, this file, AGENT_SYNC.md.
 
