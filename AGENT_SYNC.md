@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.241: car photos and amount centring (Claude)
+- CSS-only; cache v305; iPhone off-centre amount not reproduced locally.
+
 ### 2026-12-11 — v1.240: car picker icon visible (Claude)
 - CSS-only override at end of styles.css; cache v304.
 
