@@ -5,6 +5,14 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.230 / v1.231: course-capacity bug fixes, rollback episode, merge rule (Claude)
+- v1.230 (PR #341, ada418c) and v1.231 (PR #342, 29714e2) merged; Pages workflow succeeded for both (v1.231 / cache v295 is live in source and deployed). Docs PR #343 (99b53cf) records the owner's rule: always merge own green PRs, never ask (CLAUDE.md §3a).
+- **Bug (my fault, introduced in v1.214 / PR #327):** `stuIs` treated any object with a `name` as a student record. Courses created by "Record payment" carry `name:"Prepaid payment"` plus `student`, so a course passed as the reference matched nothing: saving/booking a lesson on such a course said "needs 1 h of the course, but only 0 h are available", the course list in the dialog and the Record-payment course choice could come out empty. Fixed in v1.231: records with a `student` field match by `student`/`sid`; only student records use `name`/`id`. "New course" courses (no name) were never affected. No stored data was changed by the bug or the fix. Regression test in tests/student-sid.test.js.
+- v1.230: saving an existing lesson whose course link and hours are unchanged no longer re-plans capacity (needed when student ids differ); error text now shows course hours and hours used by other lessons.
+- Earlier today: v1.219 (premium New expense) was merged, the owner reported the app stuck on the phone, it was rolled back (v1.220, PR #331) and re-applied as v1.221 (PR #332) without backdrop-filter / overflow-x:clip; v1.222 (PR #333) added Reports → Fuel "Fuel cost per lesson hour" (display only). The cause of the hang was never reproduced; the owner confirmed the app works again.
+- Not verified: real iPhone for any of the above; the owner's live data (never read). Open: the owner's developer called the New expense design "not professional" (no details yet); student identity step 3 (allow same names, backfill ids) still parked; ChatGPT-style mock for New expense (header gradient, icon-left rows, plate badge) offered but not requested.
+- For ChatGPT: do not copy `name` onto non-student records and then rely on `stuIs`; pass student or `{student,sid}` shaped records.
+
 ### 2026-12-11 — v1.229: spending-by-car cards on New expense (Claude)
 - Owner approved going live ("Live all"). Refund option removed for new expenses; old Refund records untouched.
 
