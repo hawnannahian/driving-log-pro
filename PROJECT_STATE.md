@@ -1,3 +1,8 @@
+## v1.231 — Fix false "0 h available" when booking on a prepaid course (2026-12-11)
+- Root cause (found from the owner's screenshot showing course 4.6 h, 3 h used elsewhere, yet "0 h available"): `stuIs` (added in v1.214) treated any object with a `name` as a student. Courses created from a payment carry `name:"Prepaid payment"` plus `student`, so a course passed as the reference matched no course at all and the pooled free hours became 0. `stuIs` now reads `student`/`sid` first when the object has a `student` field (lessons, courses), and `name`/`id` only for student records.
+- Display and checks only; no stored data changed. Same bug affected saving/booking any lesson on such a course.
+- Files: app.js, index.html, sw.js (cache v295), tests/student-sid.test.js, this file.
+
 ## v1.230 — Editing a course lesson no longer re-checks capacity when its course link and hours are unchanged (2026-12-11)
 - Owner saw "needs 1 h of the course, but only 0 h are available" when saving an existing completed lesson that is already linked to a course. The save re-planned the allocation whenever the lesson's student id differed from the course's (same-name students), even though nothing changed. Now an unchanged link (same course id, same hours) is kept as is. A new or changed link is still checked exactly as before. The error text now also shows the course hours and hours used by other lessons, to diagnose any remaining case.
 - Not reproduced with the owner's data (unavailable); verified with synthetic cases only. Not tested on a real iPhone.
