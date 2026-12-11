@@ -5027,3 +5027,18 @@ body{--ios-bg:#f2f2f7}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy{justify-items:start}
 #recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{font-size:17px}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-tick{position:static;margin-left:auto;flex:none}
+/* v1.246 — calendar polish: gear tags, dot counts, readable completed lessons, no legend */
+.cartag{width:24px;height:24px;border-radius:7px}
+.cartag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cartag.manual{background:#007aff;color:#fff}
+.cartag.automatic{background:#8e4ec6;color:#fff}
+#calendar .stripday .calcount{display:flex;justify-content:center;align-items:center;gap:3px;min-height:14px;padding:0;background:none}
+#calendar .stripday .calcount i{display:block;width:6px;height:6px;border-radius:50%;background:#2f5fe3}
+#calendar .stripday.selected .calcount i{background:#2f5fe3}
+#calendar .stripday .calcount .cc-n{font-size:11px;font-weight:800;color:#2f5fe3;line-height:14px}
+#calendar .stripday.past .calcount i{background:#aab4c3}
+#calendar .tlles.past,#calendar .tlles.done{opacity:1}
+#calendar .tlles.past,#calendar .tlles.done{background:#f3f6fb}
+#calendar .tlles.past *,#calendar .tlles.done *{color:#4b5b78}
+#calendar .tlles.done,#calendar .tlles.past{position:relative}
+#calendar .tlles.done::after,#calendar .tlles.past::after{content:"\2713";position:absolute;top:8px;right:10px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1f9d55;color:#fff;font-size:12px;font-weight:800}

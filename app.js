@@ -201,7 +201,8 @@ const WORK_DEFAULT={start:"08:00",end:"22:00"},MIN_FREE=30;
 // v1.212 — manual and automatic car. A record without `car` is Manual (all records before this release). The two default rates live in state.work, so backup and sync carry them unchanged.
 const carOf=e=>e&&e.car==="automatic"?"automatic":"manual";
 const carName=e=>carOf(e)==="automatic"?"Automatic":"Manual";
-const carTag=e=>`<i class="cartag ${carOf(e)}" role="img" aria-label="${carName(e)} car">${carName(e)[0]}</i>`;
+const tagSvg={manual:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="5.5"/><path d="M9.5 5v5M12 5v5M14.5 5v5M9.5 7.5h5M12 13v5M6 21h12M8 18h8l1 3H7z"/></svg>',automatic:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="5.5"/><path d="M12 13v4M8 17h8a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2zM9.5 7.5h5"/></svg>'};
+const carTag=e=>`<i class="cartag ${carOf(e)}" role="img" aria-label="${carName(e)} car">${tagSvg[carOf(e)]||carName(e)[0]}</i>`;
 const carRates=()=>{const r=(state.work&&state.work.rates)||{};return{manual:Number(r.manual)>0?Number(r.manual):0,automatic:Number(r.automatic)>0?Number(r.automatic):0};};
 // A student's own saved rate is for the manual car; the automatic car uses the automatic default.
 const startRate=(s,car)=>car!=="automatic"&&s&&Number(s.rate)>0?Number(s.rate):carRates()[car];
@@ -725,7 +726,7 @@ function calDayClass(iso,L){return (L.some(e=>isCourseLesson(e)||e.pkg)?" course
 function calStripDays(sel,today){const t=new Date(today+"T12:00:00"),roll=[...Array(7)].map((_,i)=>dateISO(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)));return roll.includes(sel)?roll:weekDays(sel);}
 function renderCalStrip(days,today){days=calStripDays(cal.day,today);const box=$("calStrip");box.classList.toggle("hidden",cal.view!=="day");if(cal.view!=="day")return;
  box.innerHTML=days.map(iso=>{const L=lessonsOn(iso),n=unitsOf(L),d=new Date(iso+"T12:00:00"),hd=holidayOn(iso);
-  return `<button type="button" class="stripday${iso===cal.day?" selected":""}${iso===today?" today":""}${iso<today?" past":""}${calDayClass(iso,L)}" data-sday="${iso}" aria-label="${esc(dayName(iso))}: ${n} lessons${hd?", "+esc(hd):""}"><small>${d.toLocaleDateString("en-GB",{weekday:"short"}).toUpperCase()}</small><b>${d.getDate()}</b><span class="calcount">${n||""}</span></button>`;}).join("");
+  return `<button type="button" class="stripday${iso===cal.day?" selected":""}${iso===today?" today":""}${iso<today?" past":""}${calDayClass(iso,L)}" data-sday="${iso}" aria-label="${esc(dayName(iso))}: ${n} lessons${hd?", "+esc(hd):""}"><small>${d.toLocaleDateString("en-GB",{weekday:"short"}).toUpperCase()}</small><b>${d.getDate()}</b><span class="calcount">${n>5?`<b class="cc-n">${n}</b>`:"<i></i>".repeat(n)}</span></button>`;}).join("");
  box.querySelectorAll("[data-sday]").forEach(b=>b.onclick=()=>{cal.day=b.dataset.sday;const d=new Date(cal.day+"T12:00:00");cal.y=d.getFullYear();cal.m=d.getMonth();renderCalendar();bindRecords();});}
 function renderCalendar(){const today=dateISO(new Date()),v=cal.view,days=weekDays(cal.day),first=new Date(cal.y,cal.m,1);$("calendar").dataset.calview=v;renderCalStrip(days,today);
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));

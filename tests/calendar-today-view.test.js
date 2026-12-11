@@ -2,7 +2,7 @@ const test=require("node:test"),assert=require("node:assert"),fs=require("fs");
 const app=fs.readFileSync(__dirname+"/../app.js","utf8"),html=fs.readFileSync(__dirname+"/../index.html","utf8"),css=fs.readFileSync(__dirname+"/../styles.css","utf8");
 test("v1.103: Day is the default Calendar view and the week strip exists",()=>{
   assert.match(app,/localStorage\.getItem\(DB_KEY\+"-calview"\):"day";/);
-  assert.ok(html.includes('id="calStrip"'));assert.ok(html.includes('id="calLegend"'));
+  assert.ok(html.includes('id="calStrip"'));assert.ok(!html.includes('id="calLegend"'));
   assert.match(app,/\$\("calendar"\)\.dataset\.calview=v;renderCalStrip\(days,today\);/);
 });
 test("v1.103: day colours - course/package blue, due orange, holiday red - and no dot markers",()=>{
@@ -16,7 +16,7 @@ test("v1.103: day colours - course/package blue, due orange, holiday red - and n
   assert.strictEqual(cls("2026-11-05",[]),"");
   assert.ok(css.includes("#calendar .calcount:empty{display:none}"),"empty placeholder pills are hidden");
   const strip=app.slice(app.indexOf("function renderCalStrip"),app.indexOf("function renderCalendar"));
-  assert.ok(!/<i[ >]/.test(strip),"no <i> dot elements in the strip");
+  assert.ok(/"<i><\/i>"\.repeat\(n\)/.test(strip),"v1.246: strip shows one dot per lesson (number above 5)");
 });
 test("v1.103: in Day view the timeline comes before the student list",()=>{
   assert.match(css,/#calendar\[data-calview="day"\]>#calTimeline\{order:6\}/);
