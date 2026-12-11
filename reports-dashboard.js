@@ -28,7 +28,7 @@ function dashStats(p,v){
  rep.filter(e=>e.type!=="Lesson"&&!isBooking(e)).forEach(e=>{cats[dashCatOf(e)]+=Number(e.cost||0);});
  const owedPk=dueInPeriod(p,v);
  return {rev:dashRound(t.income),exp:dashRound(t.expenses),net:dashRound(t.income-t.expenses),col:dashCollected(p,v),out:dashRound(t.unpaid+owedPk),hours:t.hours,lessons:unitsOf(done),
-  students:new Set(done.map(e=>(e.student||"").trim().toLowerCase()).filter(Boolean)).size,cats:cats.map(dashRound)};}
+  students:new Set(done.map(e=>e.sid||(e.student||"").trim().toLowerCase()).filter(Boolean)).size,cats:cats.map(dashRound)};}
 
 function dashPrev(p,v){if(p==="all"||!v)return null;if(p==="year")return String(Number(v)-1);
  if(p==="month"){const [y,m]=v.split("-").map(Number);return dateISO(new Date(y,m-2,1)).slice(0,7);}
@@ -61,12 +61,12 @@ function dashAttendanceInsights(p,v){
  $("attendanceRate").textContent=confirmed?Math.round(done.length/confirmed*100)+"%":"–";
  const byStudent=new Map();
  for(const e of lessons){
-  const name=(e.student||"").trim()||"Unnamed student";
-  const row=byStudent.get(name)||{done:0,missed:0,unconfirmed:0};
+  const name=(e.student||"").trim()||"Unnamed student",gk=e.sid||name;
+  const row=byStudent.get(gk)||{done:0,missed:0,unconfirmed:0,name};
   if(e.done===true)row.done++;else if(e.done===false)row.missed++;else row.unconfirmed++;
-  byStudent.set(name,row);
+  byStudent.set(gk,row);
  }
- const rows=[...byStudent.entries()].map(([name,x])=>({name,...x,rate:x.done+x.missed?Math.round(x.done/(x.done+x.missed)*100):null}))
+ const rows=[...byStudent.values()].map(x=>({...x,rate:x.done+x.missed?Math.round(x.done/(x.done+x.missed)*100):null}))
  .sort((a,b)=>b.done-a.done||b.missed-a.missed||a.name.localeCompare(b.name));
  $("attendanceRows").innerHTML=rows.length?rows.map(x=>`<tr><th scope="row">${esc(x.name)}</th><td>${x.done}</td><td>${x.missed}</td><td>${x.rate===null?"–":x.rate+"%"}</td></tr>`).join(""):'<tr><td colspan="4">No attendance records in this period.</td></tr>';
 }
