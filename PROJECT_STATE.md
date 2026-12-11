@@ -1,3 +1,6 @@
+## v1.246 — Calendar polish (2026-12-11) (cache v310)
+- Removed the calendar legend (Course/package, Holiday, Money due). Manual/Automatic tags are now gear-knob icons (blue / violet). Day-strip lesson counts are dots (a number above 5). Completed/past lessons in the day timeline are full-contrast with a green tick. Display only. Files: app.js, styles.css, index.html, sw.js, tests/calendar-today-view.test.js, this file, AGENT_SYNC.md.
+
 ## v1.245 — Lesson summary card stays in step with the time fields (2026-12-11) (cache v309)
 - Bug: after a free slot was picked or "Add lesson" set Start/End from code, the "New lesson" summary card kept 10:00–11:00 while the fields showed the real slot. syncDur() and the quick date buttons now refresh the card. Display only; saved times were always read from the fields. Files: app.js, tests/lesson-preview-sync.test.js, index.html, sw.js, this file, AGENT_SYNC.md.
 
