@@ -1,3 +1,6 @@
+## v1.248 — Calendar in the unified design (2026-12-11) (cache v312)
+- CSS only, scoped to #calendar: cards with 0.5px line and 16px radius, grey segmented Month/Week/Day, tinted selected day, section titles 18px. Display only. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not checked on a real iPhone.
+
 ## v1.247 — Lesson (New record) screen in the unified design (2026-12-11) (cache v311)
 - CSS only, scoped to non-expense mode: cards for each section, segmented Single/Multiple, tinted time summary, blue duration chips and Save, white Paid/Completed cards. Gear car pictures and all logic unchanged. Files: styles.css, index.html, sw.js, this file, AGENT_SYNC.md. Not checked on a real iPhone.
 

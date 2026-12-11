@@ -5,6 +5,9 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+### 2026-12-11 — v1.248: calendar unified design (Claude)
+- CSS-only block at the end of styles.css scoped to #calendar; cache v312.
+
 ### 2026-12-11 — v1.247: lesson screen unified design (Claude)
 - CSS-only block at the end of styles.css scoped to #recordDialog:not([data-mode="expense"]); cache v311.
 
