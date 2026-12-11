@@ -38,13 +38,13 @@ Never treat a stale local checkout, old branch, PR branch or generated summary a
 - Do not modify another agent's branch or PR unless the owner explicitly directs you to do so.
 - If `main` changes while you work, stop and assess whether your branch needs a safe update. Never blindly rebase or overwrite work.
 
-## 3a. Merge authorization — standing owner instruction (2026-11-09)
+## 3a. Merge authorization — standing owner instruction (updated 2026-12-11)
 
-The owner said: "Don't wait for me for the merge command, do it yourself." Therefore Claude may merge **its own** pull requests without waiting for a separate "Merge #N" message, only when ALL of these hold:
+The owner said (2026-11-09): "Don't wait for me for the merge command, do it yourself." On 2026-12-11 the owner repeated: "Dont ask me for merge please. Always merge." Therefore Claude merges **its own** pull requests itself and never asks the owner for a merge command. Conditions:
 
 - The PR is Claude's own, targets `main`, is mergeable ("clean"), and the GitHub checks for its head commit are green.
 - All applicable tests from §9 passed and the PR description follows §13 honestly (tests not run, e.g. real iPhone, are stated).
-- The change does NOT touch the high-risk areas that need explicit approval anyway: accounting definitions, booking/course allocation rules, payment behaviour, data shape/migration, backup/restore, cloud sync, authentication, push/Cloudflare (§4, §5, §10). For those, ask first.
+- This now also covers changes in the previously restricted areas (accounting, booking/course allocation, payment behaviour, data shape, backup/restore, sync): do not wait for approval, but be extra careful, add regression tests, state the data impact in the PR, and tell the owner. Still never rewrite or migrate live records, never touch tokens/secrets or deploy Cloudflare/push infrastructure without being asked.
 - Never force-push, never delete branches, never merge another agent's PR, never merge a PR the owner has asked to wait on.
 - After merging, update `AGENT_SYNC.md` / `PROJECT_STATE.md` (§7b) and tell the owner in short Bangla (PR number, commit, what to check on the phone). "Deployed" is only claimed after the Pages workflow succeeded.
 
@@ -55,7 +55,7 @@ The owner decides product behavior and approves production changes.
 - Do only the requested task. Do not start new features or redesign adjacent screens without approval.
 - Preserve the existing UI/UX unless the task explicitly requests a visual change.
 - Ask before changing accounting definitions, booking rules, course/package allocation, payment behavior, data migration, backup/restore, cloud sync, authentication, push notifications or historical records.
-- Merge authorization: follow §3a. Claude may merge its own PR only when every §3a condition is met; never merge another agent's PR. Do not treat merge authorization as permission to claim deployment. Verify the GitHub Pages workflow separately.
+- Merge authorization: follow §3a. Claude merges its own PR itself when every §3a condition is met and never asks for a merge command; never merge another agent's PR. Do not treat merge authorization as permission to claim deployment. Verify the GitHub Pages workflow separately.
 - Never claim work is deployed, live, browser-tested or iPhone-tested unless that exact verification was performed.
 - Report source changes, automated test results, GitHub Pages deployment and real-device tests as separate statuses.
 
