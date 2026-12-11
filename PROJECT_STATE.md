@@ -1,3 +1,7 @@
+## v1.236 — New expense polish: amount hero, collapsible car summary, car colours (2026-12-11; owner "Do it") (cache v300)
+- Amount is a navy card with a large centred white figure. The Manual / Automatic / Combined summary starts collapsed as one line ("Combined … · Show cars") and opens on tap (always open in History). Manual cards are tinted blue and Automatic purple, and the Automatic choice in the car switch turns purple. Save was already disabled until an amount is entered.
+- Display only; no data change. Files: app.js, index.html, styles.css, sw.js, this file, AGENT_SYNC.md. Not tested on a real iPhone.
+
 ## v1.235 — New expense: tap a summary card to see its records (2026-12-11; owner request) (cache v299)
 - The Manual, Automatic and Combined cards are buttons. Tapping one lists the records behind it (same category and Month / All time as the cards, newest first, with their total); tapping a row opens it for editing; tapping the card again closes the list. Read-only display; no data change. Files: app.js, index.html, styles.css, sw.js, tests, this file, AGENT_SYNC.md. Not tested on a real iPhone.
 

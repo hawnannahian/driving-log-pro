@@ -4908,3 +4908,23 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-list-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:13px;color:#14233a}
 #recordDialog .cs-list-head span{color:#6b7a99}
 #recordDialog .cs-list .muted{margin:0;font-size:13px}
+/* v1.236 — expense sheet: amount hero, collapsible car summary, car colours */
+#recordDialog[data-mode="expense"] #amountHero{display:grid;justify-items:center;padding:18px 16px 16px;border:0;border-radius:22px;background:linear-gradient(160deg,#10294a,#1a4380);box-shadow:0 8px 22px #10294a33}
+#recordDialog[data-mode="expense"] #amountHero .costfield{display:grid;justify-items:center;width:100%;gap:2px;color:#b9c9e2;font-size:12px;font-weight:700;letter-spacing:.8px;text-align:center}
+#recordDialog[data-mode="expense"] #amountHero .costfield input{width:100%!important;min-height:64px!important;border:0;background:none;box-shadow:none;text-align:center;font-size:52px;font-weight:800;letter-spacing:-1.5px;color:#fff;caret-color:#7fb0ff}
+#recordDialog[data-mode="expense"] #amountHero .costfield input::placeholder{color:#7f95b8}
+#recordDialog[data-mode="expense"] #amountHero .costfield::after{display:block;width:44px;height:3px;border-radius:3px;background:#7fb0ff;content:"";transition:width 220ms cubic-bezier(.2,.9,.25,1)}
+#recordDialog[data-mode="expense"] #amountHero .costfield:focus-within::after{width:110px}
+@media(max-width:360px){#recordDialog[data-mode="expense"] #amountHero .costfield input{font-size:42px}}
+#recordDialog .cs-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#14233a;text-align:left}
+#recordDialog .cs-toggle i{font-style:normal;font-size:18px;color:#6b7a99;transition:transform 180ms cubic-bezier(.2,.9,.25,1)}
+#recordDialog .carsum[data-open="true"] .cs-toggle i{transform:rotate(180deg)}
+#recordDialog .carsum[data-open="false"] .cs-body{display:none}
+#recordDialog[data-view="history"] .cs-toggle{display:none}
+#recordDialog[data-view="history"] .carsum[data-open] .cs-body{display:block}
+#recordDialog .cs-m{border-color:#c9dcfb;background:linear-gradient(180deg,#fff,#eef4ff)}
+#recordDialog .cs-a{border-color:#dccff7;background:linear-gradient(180deg,#fff,#f4efff)}
+#recordDialog .cs-m span{color:#1a5fd0}
+#recordDialog .cs-a span{color:#6b46c8}
+#recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on{border-color:#6b46c8;background:#f1ebff}
+#recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on b{color:#6b46c8}
