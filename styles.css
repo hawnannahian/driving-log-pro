@@ -5175,4 +5175,48 @@ body{--ios-bg:#f2f2f7}
 #log #logList .record .recordmain small.cum{display:none}
 #log .log-summary{padding-top:0}
 #log .log-summary-main{padding-top:14px}
-:root{--css-ver:278}
+
+#log.logpanel.logpanel{background:transparent;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
+#log .log-add{background:#10294a;border-color:#10294a;height:50px;border-radius:14px;box-shadow:none;transition:transform .15s}
+#log .log-add:active{transform:scale(.98)}
+#log .log-add span{color:#f5b82e}
+#log .log-chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+#log .log-chips button{min-height:36px;padding:0 14px;font-size:14px;transition:background .2s,color .2s,transform .15s}
+#log .log-chips button:active{transform:scale(.96)}
+#log .log-chips button.active{background:#10294a;border-color:#10294a;box-shadow:none}
+#log .log-road{position:relative;height:24px;margin:0 16px 14px}
+#log .log-road:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed #cfd7e6}
+#log .log-road i{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:#f5b82e;width:0;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+#log .log-road span{position:absolute;top:0;left:0;width:24px;height:24px;margin-left:-12px;border-radius:12px;background:#10294a;color:#f5b82e;display:grid;place-items:center;transition:left .9s cubic-bezier(.3,.8,.3,1)}
+#log .log-list-heading{display:flex;align-items:center;gap:10px}
+#log .log-list-heading h3{display:flex;align-items:center;gap:10px;flex:1;margin:0}
+#log .log-list-heading h3:after{content:"";flex:1;border-top:2px dashed #cfd7e6}
+#log #logList .record{align-items:center;min-height:64px;animation:dlpUp .35s cubic-bezier(.2,.8,.3,1) both;transition:background .15s,transform .15s}
+#log #logList .record:active{background:#f4f6fb;transform:scale(.99)}
+#log #logList .record:nth-child(2){animation-delay:.05s}#log #logList .record:nth-child(3){animation-delay:.1s}#log #logList .record:nth-child(4){animation-delay:.15s}#log #logList .record:nth-child(5){animation-delay:.2s}#log #logList .record:nth-child(n+6){animation-delay:.25s}
+@keyframes dlpUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#log #logList .record{animation:none}#log .log-road i,#log .log-road span{transition:none}}
+#log #logList .payrow{display:flex;align-items:center;min-height:64px}
+#log #logList .payrow .record{flex:1;min-width:0;width:auto;min-height:64px;padding:8px 8px 8px 16px}
+#log #logList .payrow .record .recordvalue small{display:none}
+#log #logList .payrow .markpaid{flex:none;margin:0 16px 0 0;height:32px;min-height:32px;max-height:32px;background:#fdf1d3;color:#8a5a00;transition:transform .15s}
+#log #logList .payrow .markpaid:active{transform:scale(.95)}
+#log #logList .payrow{animation:dlpUp .35s cubic-bezier(.2,.8,.3,1) both}
+#log #logList .payrow .record{animation:none}
+#log #logList .payrow{flex-direction:row;gap:0;align-items:center}
+#log #logList .payrow .markpaid{width:auto!important;max-width:none!important;align-self:center;flex:none;padding:0 14px;border-radius:999px}
+#log.logpanel.logpanel{border:0}
+#log #logList .payrow .record .recordmain small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#log #logList .record .recordmain b{font-weight:600;color:#1b2b45;font-size:16px}
+#log #logList .record .recordmain small{color:#7a869b;font-weight:400}
+#log #logList .record .recordvalue{font-weight:500;color:#1b2b45}
+#log #logList .record .recordvalue small{font-weight:500;font-size:12px}
+#log .log-list-heading h3{font-weight:600;color:#1b2b45;font-size:17px}
+#log .log-chips button{font-weight:500;color:#4a5875}
+#log .log-chips button.active{color:#fff}
+#log .log-add{font-weight:600}
+#log .log-kpi b{font-weight:600;color:#1b2b45}
+#log .log-kpi small{font-weight:400;color:#7a869b}
+#log #logList .payrow .markpaid{font-weight:600}
+#log #logList .payrow .record .recordmain small{white-space:normal;overflow:visible;text-overflow:clip}
+:root{--css-ver:279}

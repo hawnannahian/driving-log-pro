@@ -1,3 +1,8 @@
+## v1.279 — Log: road-style progress, navy actions, compact payment rows (cache v343)
+
+- Log tab: navy Add expense button with amber plus; chips wrap instead of fading out; summary card gets a dashed road line with a car that advances as collected cash grows (collected ÷ collected + outstanding, today's lessons); list heading "Schedule" with a dashed divider; no outer white card; rows vertically centred, "Mark paid" sits inline at the row end (amber pill), rows fade in one after another (disabled with prefers-reduced-motion).
+- Data impact: none. Display only; no storage, accounting or sync change.
+
 ## v1.278 — Log: "Today's performance" label removed (2026-12-12) (cache v342)
 - Removed the "TODAY'S PERFORMANCE" heading above the three numbers in the Log summary card (owner request). Display only. Not tested on a real iPhone.
 

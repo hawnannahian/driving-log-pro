@@ -816,6 +816,7 @@ function render(){recomputeAlloc();doneByName={};state.entries.forEach(e=>{if(is
  $("logRevenueToday").textContent=euro(logRevenue);
  $("logCollectedToday").textContent=euro(logCollected);
  $("logOutstandingToday").textContent=euro(logOutstanding);
+ {const tot=logCollected+logOutstanding,pc=tot>0?Math.min(100,Math.max(0,logCollected/tot*100)):0;$("logRoadFill").style.width=pc+"%";$("logRoadCar").style.left=pc+"%";}
  const todayISO=dateISO(new Date()),todays=lessonsOn(todayISO);
  const completedToday=todays.filter(isDone).length;
  const upcomingToday=todays.filter(e=>!isDone(e)&&(e.date>todayISO||(e.date===todayISO&&e.end&&toMin(e.end)>nowMin()))).length;
@@ -834,7 +835,7 @@ function render(){recomputeAlloc();doneByName={};state.entries.forEach(e=>{if(is
  $("logResultCount").textContent=shown.length+(shown.length===1?" record":" records");
  const pkgRows=filter==="prepaid"?[...courses()].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(courseRowHTML).join(""):"";
  $("logList").className="recordlist"+(shown.length||pkgRows?"":" empty");{const grouped=!pkgRows&&(sortMode==="latest"||sortMode==="oldest");let html="",last="";for(const e of shown){if(grouped&&filter!=="today"&&e.date!==last){last=e.date;const n=shown.filter(x=>x.date===e.date).length;html+=`<p class="loggroup"><b>${esc(logDayLabel(e.date,todayISO))}</b></p>`;}html+=recordHTML(e,true);}
- $("logListTitle").textContent=filter==="today"?"Today":{all:"All records",Lesson:"Lessons",expense:"Expenses",unpaid:"Unpaid lessons",paid:"Paid lessons",prepaid:"Courses"}[filter]||"Records";
+ $("logListTitle").textContent=filter==="today"?"Schedule":{all:"All records",Lesson:"Lessons",expense:"Expenses",unpaid:"Unpaid lessons",paid:"Paid lessons",prepaid:"Courses"}[filter]||"Records";
  $("logList").innerHTML=pkgRows+html||(q?"Nothing matches your search.":filter==="today"?"No lessons today. Tap All to see older records.":"No matching records.");}
  const ss=($("studentSearch")?.value||"").trim().toLowerCase(),studentFilter=$("studentFilter")?.value||"all",allStudentStats=new Map(state.students.map(s=>[s.id,studentStats(s)])),sort=$("studentSort")?.value||"activity";
  const dueStudents=state.students.filter(s=>allStudentStats.get(s.id)?.unpaid>0),courseStudents=state.students.filter(s=>allStudentStats.get(s.id)?.hasCourse);
