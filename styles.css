@@ -5124,3 +5124,6 @@ body{--ios-bg:#f2f2f7}
 #overview #nextDayList .carswap{display:flex;align-items:center;gap:8px;padding:6px 16px;background:#fff7e6;border-top:.5px solid #f5deb3;color:#8a5a00;font-size:13px;font-weight:600}
 #overview #nextDayList .carswap svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:360px){#overview #nextDayList .tfg{gap:8px;padding-left:12px}#overview #nextDayList .tmain b{font-size:15px}#overview #nextDayList .tstat.unpaid{display:none}}
+/* v1.268: day-strip lesson count (6+ lessons) was styled like the date circle (blue disc / ring) */
+#calendar .stripday .calcount .cc-n{display:inline;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:12px;font-weight:800;line-height:14px;color:#2f5fe3}
+#calendar .stripday.past .calcount .cc-n{color:#aab4c3}

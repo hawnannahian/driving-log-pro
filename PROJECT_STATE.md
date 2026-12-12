@@ -1,3 +1,6 @@
+## v1.268 — Calendar day strip count badge (2026-12-12) (cache v332)
+- Day view date strip: for days with 6+ lessons the count number was drawn as a second date circle (solid blue disc when selected, ring when today, number invisible). Now plain bold number. CSS only; no data change. Not tested on a real iPhone.
+
 ## v1.267 — Next Day list matches Today (2026-12-12) (cache v331)
 - Overview Next Day rows now use the Today layout: status dot, car icon first, bold time + name, plain status text (Paid/Unpaid/Completed), round WhatsApp button, one list with hairline separators (no per-row cards). When two lessons are back to back (end = next start) and the car type changes, a "Switch car · Automatic → Manual" hint is shown between them. Header summary now reads "N lessons · Xh · Y unpaid". Display only; no data, storage or accounting change. Not tested on a real iPhone.
 
