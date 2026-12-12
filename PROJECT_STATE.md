@@ -1,3 +1,6 @@
+## v1.265 — Student profile: icon tab bar (2026-12-12) (cache v329)
+- The profile's Overview / Lessons / Courses / Payments tabs were plain text buttons with a pill. Now an iOS-style tab bar: icon above label, grey inactive, blue active with a light tint, solid white, thin top border. CSS only (icons are CSS masks); buttons, IDs and handlers unchanged; no data change. Not tested on a real iPhone.
+
 ## v1.264 — Student profile: tab bar stays at the bottom (2026-12-12) (cache v328)
 - On short tabs (Lessons, Courses, Payments with little content) the Overview/Lessons/Courses/Payments tab bar floated in the middle of the profile with a large blank area below it. The profile dialog is now a flex column so the tab bar is always pinned to the bottom. CSS only (`#profileDialog[open]` display:flex; closed dialog stays hidden). No data change. Not tested on a real iPhone.
 
