@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.274 (cache v338): Log title row removed; css-ver 274. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.273 (cache v337): wide Add expense button restored in Log (owner preference). css-ver bumped to 273. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.272 (cache v336): stale-CSS self-heal; every release must also bump `--css-ver` at the end of styles.css (test enforces). Tests run; real iPhone not tested.

@@ -5142,4 +5142,5 @@ body{--ios-bg:#f2f2f7}
 
 #log .log-action-row{display:block;margin:0 0 12px}
 #log .log-add{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;box-sizing:border-box}
-:root{--css-ver:273}
+#log #logRecordsPanel>.log-action-row{margin-top:4px}
+:root{--css-ver:274}
