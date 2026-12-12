@@ -1,3 +1,6 @@
+## v1.271 — Service worker prefers the current cache (2026-12-12) (cache v335)
+- The shell lookup for scripts/styles searched all caches in creation order, so during an update an older release cache could still answer and a new index.html could get the previous styles.css (seen on the owner's iPhone after v1.270: new Log markup, old CSS). It now looks in the current release cache first. Cache name bumped so every device reinstalls the shell cleanly. No app or data change. Not tested on a real iPhone.
+
 ## v1.270 — Log tab header and rows cleaned up (2026-12-12) (cache v334)
 - Log tab now matches Calendar/Students: large "Log" title with round ⋮ and + (the + keeps id `addRecordBtn`); eyebrow, helper text and the wide "Add expense" button removed. Filter chips fade at the right edge to show they scroll. Lesson rows: initial-letter avatar hidden (car icon stays), status is plain coloured text instead of a pill, "Student total" line hidden in the Today filter only. Display only; no data or accounting change. Not tested on a real iPhone.
 
