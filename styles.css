@@ -5115,3 +5115,22 @@ body{--ios-bg:#f2f2f7}
 .nextname .cartag{color:#fff}
 #calendar .tlles .cartag,#calendar .tlles.past .cartag,#calendar .tlles.done .cartag{color:#fff}
 #calendar .tlles .cartag svg{stroke:#fff!important}
+/* v1.259: Students + Reports in the unified design (cards, grey segmented controls, white fields) */
+#students,#reports{--u-ink:#14213d;--u-mut:#6c7690;--u-line:#e3e8f1;--u-blue:#007aff;--u-seg:#eef1f7}
+#students .ft-tabs,#students .stu-seg,#reports .rep-views,#reports .rep-seg{background:var(--u-seg);border:0;border-radius:12px;padding:3px;box-shadow:none}
+#students .ft-tabs button,#students .stu-seg button,#reports .rep-views button,#reports .rep-seg button{border:0;border-radius:9px;background:transparent;color:var(--u-mut);box-shadow:none;font-weight:600}
+#students .ft-tabs button.active,#students .ft-tabs button[aria-pressed="true"],#students .stu-seg button.active,#students .stu-seg button[aria-pressed="true"],#reports .rep-views button[aria-pressed="true"],#reports .rep-seg button.active,#reports .rep-seg button[aria-pressed="true"]{background:#fff;color:var(--u-ink);box-shadow:0 1px 2px #14213d14}
+#students input[type="search"],#students select,#reports select{background:#fff;border:0.5px solid var(--u-line);border-radius:12px;color:var(--u-ink);box-shadow:none;font-size:16px}
+#students select,#reports select{font-weight:600}
+#students #studentList,#students .studentgrid{background:#fff;border:0.5px solid var(--u-line);border-radius:16px;box-shadow:none}
+#reports .rs-grp{background:#fff;border:0.5px solid var(--u-line);border-radius:16px;box-shadow:none}
+#reports .rs-note,#reports .rs-foot{color:var(--u-mut);font-size:13px;line-height:1.4}
+#reports .rs-cap{color:var(--u-blue);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#reports .chipbtn{background:#fff;border:0.5px solid var(--u-line);border-radius:12px;color:var(--u-ink);box-shadow:none}
+#students .ft-tabs button[aria-selected="true"]{background:#fff;color:var(--u-ink);box-shadow:0 1px 2px #14213d14}
+#students .ft-tabs{display:flex;flex-wrap:nowrap;gap:2px}
+#students .ft-tabs button{flex:1}
+#students .student-toolbar input[type="search"],#students .student-toolbar select,#reports .toolbar select{background:#fff!important;border:0.5px solid var(--u-line)!important;border-radius:12px!important;color:var(--u-ink)!important;box-shadow:none!important}
+#students .student-toolbar select,#reports .toolbar select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236c7690' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/12px!important;padding-right:38px}
+#reports .toolbar select{min-width:220px;padding-right:44px}
+@media(max-width:360px){#reports .rep-views button{padding-inline:6px;font-size:14px}}

@@ -1,3 +1,6 @@
+## v1.259 — Students and Reports in the unified design (2026-12-12) (cache v323)
+- Students and Reports now match Calendar and the lesson screen: grey segmented controls with white selected pill, white bordered search/select fields, bordered cards, blue section labels. CSS only, scoped to `#students` and `#reports`; no markup, data or accounting change. Not tested on a real iPhone.
+
 ## v1.258 — Car icon visible everywhere (2026-12-12) (cache v322)
 - All-screens audit (390/320, synthetic data): no page overflow. Fixed the empty blue car badge on the Overview "Next lesson" card and the grey icon on past Calendar timeline rows. CSS only; no data change. Not tested on a real iPhone. Students/Reports still use the older grey style (not changed).
 
