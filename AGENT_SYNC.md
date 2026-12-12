@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.261 (cache v325): Overview car-type badge + icon-first Today rows. UI only. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.260 (cache v324): dead CSS removed (19 unused classes); computed-style diff before/after identical. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.259 (cache v323): Students + Reports restyled (CSS only). Tests run; real iPhone not tested.
