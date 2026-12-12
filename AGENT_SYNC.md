@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.272 (cache v336): stale-CSS self-heal; every release must also bump `--css-ver` at the end of styles.css (test enforces). Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.271 (cache v335): sw.js prefers current cache for shell files (stale-CSS mix after v1.270). Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.270 (cache v334): Log tab header/rows restyle. UI only. Tests run; real iPhone not tested.

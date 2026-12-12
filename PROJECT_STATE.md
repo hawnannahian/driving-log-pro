@@ -1,3 +1,6 @@
+## v1.272 — Stale-stylesheet self-heal (2026-12-12) (cache v336)
+- styles.css now ends with `:root{--css-ver:NNN}` (must equal the footer release number; checked by tests/version-parity.test.js, so bump it every release). At start-up app.js compares it with the footer; on a mismatch (new page, old CSS, as on the owner's iPhone after v1.270) it clears the caches, unregisters the service worker, re-fetches styles.css/app.js and reloads once per release. No data change. Not tested on a real iPhone.
+
 ## v1.271 — Service worker prefers the current cache (2026-12-12) (cache v335)
 - The shell lookup for scripts/styles searched all caches in creation order, so during an update an older release cache could still answer and a new index.html could get the previous styles.css (seen on the owner's iPhone after v1.270: new Log markup, old CSS). It now looks in the current release cache first. Cache name bumped so every device reinstalls the shell cleanly. No app or data change. Not tested on a real iPhone.
 
