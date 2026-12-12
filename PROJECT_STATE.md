@@ -1,3 +1,6 @@
+## v1.257 — Log list: row layout hardened (2026-12-12) (cache v321)
+- Log rows with a "Mark paid" button no longer depend on the 420px media query for their column layout; the button has a fixed height so it cannot grow into a huge box (owner screenshot showed a broken Today row). CSS only; no data change. Cause not reproduced in WebKit; not tested on a real iPhone.
+
 ## v1.256 — New lesson: native student list removed (2026-12-12)
 - Owner: the app hangs when the Student name field is tapped (happened twice). The field also carried a native `<datalist>` of every student (iOS builds and shows its own picker on focus, which is known to be slow with many options), on top of the app's own suggestion list. The datalist and its per-render rebuild are removed; the app's own suggestions (name or number) stay. Not reproduced in Chromium (no pause there); unproven on a real iPhone.
 - Files: index.html, app.js, sw.js (cache v320), this file.

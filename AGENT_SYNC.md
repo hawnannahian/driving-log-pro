@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.257 (cache v321): Log payrow layout hardened after owner screenshot of broken Today row. CSS only; tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.251 (cache v315): upcoming-lessons list restyled (fixed columns, small Mark paid, Course on detail line). UI only; no data/accounting change. Unit + browser tests passed; real iPhone not tested. Doctor-appointment row idea not implemented (no personal-entry type exists).
 
 ### 2026-12-11 — v1.250: rate helper text removed (Claude)

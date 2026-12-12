@@ -5106,3 +5106,7 @@ body{--ios-bg:#f2f2f7}
 #calendar #upcomingList .record .cartag,#calendar #calDayList .record .cartag{flex:0 0 28px}
 #calendar #upcomingList .record .recordmain,#calendar #calDayList .record .recordmain{flex:1 1 0;min-width:0}
 #calendar #upcomingList .record .recordvalue,#calendar #calDayList .record .recordvalue{flex:none}
+/* v1.257: Log rows never depend on the 420px media query; button can't grow into a huge box */
+#log .payrow{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+#log .payrow .record{flex:none;width:100%;box-sizing:border-box}
+#log .payrow .markpaid{flex:none;width:100%!important;height:42px;min-height:42px;max-height:42px;align-self:stretch}
