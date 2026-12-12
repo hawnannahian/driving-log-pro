@@ -1,3 +1,6 @@
+## v1.267 — Next Day list matches Today (2026-12-12) (cache v331)
+- Overview Next Day rows now use the Today layout: status dot, car icon first, bold time + name, plain status text (Paid/Unpaid/Completed), round WhatsApp button, one list with hairline separators (no per-row cards). When two lessons are back to back (end = next start) and the car type changes, a "Switch car · Automatic → Manual" hint is shown between them. Header summary now reads "N lessons · Xh · Y unpaid". Display only; no data, storage or accounting change. Not tested on a real iPhone.
+
 ## v1.266 — Edit/Add student sheet and profile lesson rows (2026-12-12) (cache v330)
 - Edit/Add student: on phones the dialog was mis-positioned (top cut under the status bar, gap below, opened scrolled past the name field). It is now a bottom sheet with a sticky header and sticky Cancel/Save bar; section labels in blue caps; helper texts removed (kept "Applies to new lessons only."); Delete student is a plain red text action inside the scroll area. Student profile lesson rows: full date/time visible and "Mark paid" is a slim full-width action. Only text removed from index.html; no ids, handlers, data or accounting change. Not tested on a real iPhone.
 
