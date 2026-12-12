@@ -1,3 +1,6 @@
+## v1.261 — Overview: car type first in rows, big badge on Next lesson (2026-12-12) (cache v325)
+- Today's lessons list: the Manual/Automatic icon now sits at the start of each row (after the status dot) instead of after the name. Next lesson card: a large Manual/Auto badge (icon + label) fills the empty space on the right so the next car type is clear at a glance. Markup change in two templates in app.js plus scoped CSS; no data, schema or accounting change. Not tested on a real iPhone.
+
 ## v1.260 — Dead CSS removed (2026-12-12) (cache v324)
 - Removed 83 CSS rules and trimmed 99 selectors that only target 19 classes used nowhere in HTML/JS (callegend, dashhero, formhint, fuelbig, fuelcard, fuelhead, lesson-time-help, lgnum, log-toolbar, payment-add, profile-content, record-date-shortcuts, record-panel-title, remindchip, rep-hint, student-card, student-performance, studentacts, veh-chev). Selectors using :is/:where/:has/:not were never touched. styles.css 5136 → 5046 lines. Verified by comparing the computed style of every element on all 6 tabs at 402 and 320 before/after: identical except clock-driven items. No JS, markup or data change. Unused JS functions (agendaHTML, courseSummaryHTML, inPeriod, matchPhone, timerBeep, timerCancel) deliberately left. Not tested on a real iPhone.
 
