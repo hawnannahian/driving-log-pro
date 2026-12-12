@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.269 (cache v333): Calendar helper texts removed. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.268 (cache v332): Calendar day-strip count badge fix (CSS). Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.267 (cache v331): Next Day list restyled to match Today, car-switch hint, summary line. UI only. Tests run; real iPhone not tested.
