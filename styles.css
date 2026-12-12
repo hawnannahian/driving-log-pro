@@ -5128,3 +5128,14 @@ body{--ios-bg:#f2f2f7}
 #calendar .stripday .calcount .cc-n{display:inline;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:12px;font-weight:800;line-height:14px;color:#2f5fe3}
 #calendar .stripday.past .calcount .cc-n{color:#aab4c3}
 #calendar .rm-head em{margin-left:auto}
+/* v1.270: Log tab matches Calendar/Students — large title, round +, no helper text, compact rows */
+#log .log-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px;padding:2px 2px 0}
+#log .log-heading h2{margin:0;color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:800}
+#log .log-menu-wrap{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+#log .log-menu-toggle{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#fff;border:.5px solid #e3e8f1;box-shadow:none;font-size:22px;line-height:1}
+#log .log-plus{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer}
+#log .log-chips{gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#log .log-chips button{min-height:38px;padding:0 13px;font-size:15px}
+#log:has(#logChips [data-lf="today"].active) .cum{display:none}
+#log .recordvalue small{display:block;margin:2px 0 0;padding:0;border-radius:0;background:none;text-align:right}
+#log .record .recordicon:not(.exp):not(.pkg){display:none}
