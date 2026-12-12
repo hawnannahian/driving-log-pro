@@ -5127,3 +5127,4 @@ body{--ios-bg:#f2f2f7}
 /* v1.268: day-strip lesson count (6+ lessons) was styled like the date circle (blue disc / ring) */
 #calendar .stripday .calcount .cc-n{display:inline;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:12px;font-weight:800;line-height:14px;color:#2f5fe3}
 #calendar .stripday.past .calcount .cc-n{color:#aab4c3}
+#calendar .rm-head em{margin-left:auto}

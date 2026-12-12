@@ -1,3 +1,6 @@
+## v1.269 — Calendar helper texts removed (2026-12-12) (cache v333)
+- Removed "Send lesson reminders" label, the "Tap the green button…" footer and "Tap a time to book it for 1 hour." Count ("N to send") and the empty-state "No full free hour" remain. Text only; no behaviour change. Not tested on a real iPhone.
+
 ## v1.268 — Calendar day strip count badge (2026-12-12) (cache v332)
 - Day view date strip: for days with 6+ lessons the count number was drawn as a second date circle (solid blue disc when selected, ring when today, number invisible). Now plain bold number. CSS only; no data change. Not tested on a real iPhone.
 
