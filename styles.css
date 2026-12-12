@@ -5057,3 +5057,7 @@ body{--ios-bg:#f2f2f7}
 @media(max-width:360px){#overview .nextcard .nextcar{width:54px;border-radius:14px}#overview .nextcard .nextcar svg{width:28px;height:28px}#overview .nextcard .nextcar b{font-size:8.5px;letter-spacing:.02em}#overview .nextcard .nexttime{font-size:21px!important}}
 #overview .nextcard .nextname{display:block;padding-right:86px;overflow-wrap:anywhere}
 @media(max-width:360px){#overview .nextcard .nextname{padding-right:62px}}
+/* v1.263: small-screen label fit + styled file picker */
+@media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type]{font-size:11px;letter-spacing:-.2px;overflow:visible;text-overflow:clip}}
+#students input[type="file"]{max-width:100%;font-size:14px;color:var(--u-mut)}
+#students input[type="file"]::file-selector-button{margin-right:10px;padding:10px 14px;border:0;border-radius:12px;background:#e8f1ff;color:#0b4fb3;font-weight:700;font-size:14px;font-family:inherit}

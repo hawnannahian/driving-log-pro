@@ -1,3 +1,6 @@
+## v1.263 — Small-screen fixes from a multi-state audit (2026-12-12) (cache v327)
+- Audited Overview (7 lessons, Bangla and long names, WhatsApp), Settings, New record, New expense, Student dialog, Reports (Fuel/Students/Data), Full-Time tab at 402 and 320 with synthetic data. Fixed: "Maintenance" truncated at 320 in New expense; native "Choose File" button on Full-Time import now styled. CSS only. Not tested on a real iPhone.
+
 ## v1.262 — Next lesson: long names no longer run under the car badge (2026-12-12) (cache v326)
 - Checked the Next lesson card with a WhatsApp button, a long student name and the timer start flow at 402 and 320. Fixed: long names overlapped the new Manual/Auto badge. CSS only. Not tested on a real iPhone.
 
