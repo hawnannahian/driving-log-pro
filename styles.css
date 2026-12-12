@@ -5055,3 +5055,5 @@ body{--ios-bg:#f2f2f7}
 #overview .nextcard .nextcar{top:0;padding:8px 0 7px;gap:3px}
 #overview .nextcard .nextcar svg{width:34px;height:34px}
 @media(max-width:360px){#overview .nextcard .nextcar{width:54px;border-radius:14px}#overview .nextcard .nextcar svg{width:28px;height:28px}#overview .nextcard .nextcar b{font-size:8.5px;letter-spacing:.02em}#overview .nextcard .nexttime{font-size:21px!important}}
+#overview .nextcard .nextname{display:block;padding-right:86px;overflow-wrap:anywhere}
+@media(max-width:360px){#overview .nextcard .nextname{padding-right:62px}}
