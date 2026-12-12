@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.267 (cache v331): Next Day list restyled to match Today, car-switch hint, summary line. UI only. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.266 (cache v330): Edit/Add student bottom sheet + profile lesson row fixes. UI only. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.265 (cache v329): profile tab bar redesigned with icons. CSS only. Tests run; real iPhone not tested.
