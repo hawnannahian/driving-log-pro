@@ -1,3 +1,6 @@
+## v1.278 — Log: "Today's performance" label removed (2026-12-12) (cache v342)
+- Removed the "TODAY'S PERFORMANCE" heading above the three numbers in the Log summary card (owner request). Display only. Not tested on a real iPhone.
+
 ## v1.277 — Student profile: past lessons are not "upcoming" (2026-12-12) (cache v341)
 - A past lesson that was not completed (marked not done, or never confirmed) was shown as the student's "Next" chip, the "Upcoming lesson" card and in "Upcoming lessons". Upcoming now means not done AND not in the past; past not-completed lessons are listed in their own "Not completed (N)" section on the Lessons tab, so nothing disappears. Display only; no data or accounting change. Not tested on a real iPhone.
 

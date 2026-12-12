@@ -5173,4 +5173,6 @@ body{--ios-bg:#f2f2f7}
 #log #logList>.loggroup:not(:first-child){border-top:.5px solid #e9edf4}
 #log #logList .record>.recordicon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
 #log #logList .record .recordmain small.cum{display:none}
-:root{--css-ver:277}
+#log .log-summary{padding-top:0}
+#log .log-summary-main{padding-top:14px}
+:root{--css-ver:278}
