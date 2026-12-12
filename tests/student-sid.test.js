@@ -19,3 +19,8 @@ test("v1.231: stuIs matches a course that has a name field by its student, not b
   assert.ok(!stuIs(course)({student:"Other",sid:"s2"}));
   assert.ok(stuIs({id:"s1",name:"Test Student"})(course));
 });
+
+test("v1.255: a delayed tap cannot pick a suggestion, and short phone prefixes do not suggest",()=>{
+  assert.match(app,/performance\.now\(\)-ev\.timeStamp>400/);
+  assert.match(app,/from==="phone"&&q\.replace\(\/\\D\/g,""\)\.length<6/);
+});
