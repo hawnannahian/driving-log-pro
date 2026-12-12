@@ -1,3 +1,7 @@
+## v1.256 — New lesson: native student list removed (2026-12-12)
+- Owner: the app hangs when the Student name field is tapped (happened twice). The field also carried a native `<datalist>` of every student (iOS builds and shows its own picker on focus, which is known to be slow with many options), on top of the app's own suggestion list. The datalist and its per-render rebuild are removed; the app's own suggestions (name or number) stay. Not reproduced in Chromium (no pause there); unproven on a real iPhone.
+- Files: index.html, app.js, sw.js (cache v320), this file.
+
 ## v1.255 — Student suggestions can no longer be picked by a delayed tap (2026-12-12)
 - Owner: after typing a number the app paused, then a student name (who has no number saved) appeared in the name field together with that student's usual 30 min / Auto / rate. Nothing in the code fills a name from a number that is not saved, so the likely path is the suggestion list: a tap queued during the pause landed on a suggestion once the list re-rendered. Suggestions picked from an event older than 0.4 s are now ignored, and the phone field only suggests from 6 typed digits (typing "+351" listed everybody). Not reproduced; unproven on a device.
 - Files: app.js, index.html, sw.js (cache v319), tests/student-sid.test.js, this file.
