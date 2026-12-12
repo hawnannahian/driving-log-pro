@@ -5133,10 +5133,13 @@ body{--ios-bg:#f2f2f7}
 #log .log-heading h2{margin:0;color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:800}
 #log .log-menu-wrap{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 #log .log-menu-toggle{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#fff;border:.5px solid #e3e8f1;box-shadow:none;font-size:22px;line-height:1}
-#log .log-plus{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer}
+#log .log-plus-unused{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer}
 #log .log-chips{gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 #log .log-chips button{min-height:38px;padding:0 13px;font-size:15px}
 #log:has(#logChips [data-lf="today"].active) .cum{display:none}
 #log .recordvalue small{display:block;margin:2px 0 0;padding:0;border-radius:0;background:none;text-align:right}
 #log .record .recordicon:not(.exp):not(.pkg){display:none}
-:root{--css-ver:272}
+
+#log .log-action-row{display:block;margin:0 0 12px}
+#log .log-add{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;box-sizing:border-box}
+:root{--css-ver:273}
