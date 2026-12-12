@@ -1,3 +1,6 @@
+## v1.276 — Log list polish (2026-12-12) (cache v340)
+- Checked the v1.275 Log with paid, unpaid, fuel and parking rows under the "All" filter and the expanded payment totals. Fixed: date group headers (TODAY · SAT, 12 DEC) had no padding; expense icon tiles were not the same size as the lesson car tiles; the repeated "Student total: N h" line is now hidden in the Log list. Display only. Not tested on a real iPhone.
+
 ## v1.275 — Log: car tile first, grouped list, light performance card (2026-12-12) (cache v339)
 - Lesson rows in the Log now start with the car tile (Manual/Auto icon) instead of the letter avatar and the icon after the name (`recordHTML` markup change: letter avatar span removed, `carTag` moved to the front). Rows sit in one grouped rounded list with hairlines; "Mark paid" is a small pill under the amount. The dark navy "Today's performance" box is now a light card with dark numbers and the value in blue. Display only; no data or accounting change. Not tested on a real iPhone.
 

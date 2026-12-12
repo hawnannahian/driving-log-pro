@@ -5168,4 +5168,9 @@ body{--ios-bg:#f2f2f7}
 #log #logList .payrow .record{min-height:0;padding-bottom:4px}
 #log #logList .payrow .markpaid{margin:0 16px 12px auto}
 @media(max-width:380px){#log .log-kpi b{font-size:18px}}
-:root{--css-ver:275}
+/* v1.276: Log list polish — group headers, aligned icon tiles, no repeated student totals */
+#log #logList .loggroup{display:block;margin:0;padding:14px 16px 6px;background:#fff;color:#6e7b91;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.2}
+#log #logList>.loggroup:not(:first-child){border-top:.5px solid #e9edf4}
+#log #logList .record>.recordicon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+#log #logList .record .recordmain small.cum{display:none}
+:root{--css-ver:276}
