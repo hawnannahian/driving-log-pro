@@ -3,7 +3,8 @@ let state = { entries: [], students: [], lessonRecovery: [], lessonAudit: [] };
 let lessonAuditExpanded=false;
 let multiSessions = [];
 const $ = id => document.getElementById(id);
-const euro = n => new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const _eurFmt = new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR"});
+const euro = n => _eurFmt.format(Number(n)||0);
 const dateISO = d => { const x=new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; };
 const parseDate = s => { if(!s)return null; let m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if(m)return new Date(+m[1],+m[2]-1,+m[3]); m=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); m=String(s).trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); const d=new Date(s); return isNaN(d)?null:d; };
 const num = s => { let t=String(s??"").replace(/[€\s]/g,""); if(t.includes(",")&&t.includes(".")) t=t.lastIndexOf(",")>t.lastIndexOf(".")?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,""); else t=t.replace(",","."); return Number(t)||0; };
@@ -51,10 +52,11 @@ const sidOf=name=>{const n=(name||"").trim().toLowerCase(),h=n&&state.students.f
 // v1.214 step 2 — match by student id when both sides have one, by name otherwise. `who` is a student record, a lesson/course/package record, or a plain name.
 const skey=e=>e.sid||(e.student||"").trim().toLowerCase();
 const nameCount=n=>state.students.filter(x=>sameName(x.name,n)).length;
-const stuIs=who=>{const w=who&&typeof who==="object"?who:null,rec=!!w&&w.student!==undefined,nm=w?(rec?w.student:w.name):who,id=w?(rec?w.sid:w.id):undefined;return r=>!!r&&(id&&r.sid?r.sid===id:sameName(r.student,nm)&&(!id||nameCount(nm)<2));};
+const stuIs=who=>{const w=who&&typeof who==="object"?who:null,rec=!!w&&w.student!==undefined,nm=w?(rec?w.student:w.name):who,id=w?(rec?w.sid:w.id):undefined;let amb;return r=>{if(!r)return false;if(id&&r.sid)return r.sid===id;if(!sameName(r.student,nm))return false;if(!id)return true;if(amb===undefined)amb=nameCount(nm)>1;return !amb;};};
 const stuOf=e=>{const byId=e&&e.sid&&state.students.find(x=>x.id===e.sid);if(byId)return byId;const m=state.students.filter(x=>sameName(x.name,e&&e.student));return m.length===1?m[0]:undefined;};
 const stuRef=n=>state.students.find(x=>sameName(x.name,n))||n;
-const sameName=(a,b)=>(a||"").trim().toLowerCase()===(b||"").trim().toLowerCase();
+const _nm=new Map(),normName=s=>{let v=_nm.get(s);if(v===undefined){v=(s||"").trim().toLowerCase();if(_nm.size>8000)_nm.clear();_nm.set(s,v);}return v;};
+const sameName=(a,b)=>a===b||normName(a)===normName(b);
 // WhatsApp copy may wrap phone numbers in invisible bidi/zero-width formatting marks.
 const cleanPhone=s=>String(s??"").replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").trim();
 /* iOS-safe copy: use the native Clipboard API; if iOS denies it, select the
@@ -885,7 +887,8 @@ const studentCard=(s,st)=>{const tel=String(s.phone||(isPhone(s.name)?s.name:"")
 const weekStart=iso=>weekDays(iso)[0];
 const inSel=(date,p,v)=>p==="all"||(p==="week"?date>=v&&date<=weekDays(v)[6]:String(date||"").startsWith(v));
 function periodChoices(p){const el=$("periodValue");el.classList.toggle("hidden",p==="all");if(p==="all")return"";const len=p==="month"?7:4,key=d=>p==="week"?weekStart(d||""):String(d||"").slice(0,len),cur=key(dateISO(new Date())),list=[...new Set([cur,...state.entries.map(e=>key(e.date))])].sort().reverse(),sig=p+list.join();if(el.dataset.sig!==sig){const keep=el.dataset.mode===p?el.value:cur;el.innerHTML=list.map(v=>`<option value="${esc(v)}">${esc(p==="month"?new Date(+v.slice(0,4),+v.slice(5,7)-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):p==="week"?"Week of "+new Date(v+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):v)}</option>`).join("");el.value=list.includes(keep)?keep:cur;el.dataset.sig=sig;el.dataset.mode=p;}return el.value;}
-const fmtDate=iso=>new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const _fd=new Map();
+const fmtDate=iso=>{let v=_fd.get(iso);if(v===undefined){v=new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});if(_fd.size>5000)_fd.clear();_fd.set(iso,v);}return v;};
 const lessonRate=e=>hours(e)?income(e)/hours(e):rateOf(e);
 const logDayLabel=(iso,today)=>{const d=new Date(iso+"T12:00:00"),t=new Date(today+"T12:00:00"),diff=Math.round((d-t)/864e5),txt=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});return diff===0?"Today · "+txt:diff===-1?"Yesterday · "+txt:diff===1?"Tomorrow · "+txt:txt+(d.getFullYear()!==t.getFullYear()?" "+d.getFullYear():"");};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#logChips [data-lf]");if(!b)return;$("logFilter").value=b.dataset.lf;render();});
