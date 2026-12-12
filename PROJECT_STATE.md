@@ -1,3 +1,8 @@
+## v1.254 — A typed phone number is no longer attached to a name silently (2026-12-12)
+- Owner: typing a new number in New lesson filled in the name of a saved student that the number did not belong to. The lookup is exact (last 9 digits), so that student already had this number saved. The old and current rule attached a typed number to a saved student who had none whenever the typed name matched, without asking, so a number could end up on the wrong student. Now the app asks first ("Save <number> as the phone number of <name>?"); Cancel stops the save.
+- Existing data is not changed or checked by this release. The owner should look at the Students tab for the student whose name appeared and compare the number.
+- Files: app.js, index.html, sw.js (cache v318), this file.
+
 ## v1.253 — Faster full render (2026-12-12)
 - Owner: the app paused for seconds while booking. Measured in Chromium with synthetic data (4000 entries, 200 students, 150 courses): one full `render()` took about 1.2 s (about 4–7 s on a phone), and it runs after every cloud sync merge, restore or save. Cached date and euro formatting, normalised-name lookups and the per-call student-name ambiguity check; render is now about 0.65 s on the same data. Behaviour is identical. Not the whole fix: `courseLessons`/`lessonsOf` still scan all entries per course/student. Unproven on a real iPhone that this was the owner's pause.
 - Files: app.js, index.html, sw.js (cache v317), tests/student-match.test.js, this file.
