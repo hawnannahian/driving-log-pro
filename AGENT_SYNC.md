@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.264 (cache v328): student profile tab bar pinned to bottom on short tabs. CSS only. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.263 (cache v327): small-screen audit fixes (expense category label, file picker). CSS only. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.262 (cache v326): Next lesson long-name overlap fix. CSS only. Tests run; real iPhone not tested.

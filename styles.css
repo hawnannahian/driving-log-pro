@@ -5061,3 +5061,9 @@ body{--ios-bg:#f2f2f7}
 @media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type]{font-size:11px;letter-spacing:-.2px;overflow:visible;text-overflow:clip}}
 #students input[type="file"]{max-width:100%;font-size:14px;color:var(--u-mut)}
 #students input[type="file"]::file-selector-button{margin-right:10px;padding:10px 14px;border:0;border-radius:12px;background:#e8f1ff;color:#0b4fb3;font-weight:700;font-size:14px;font-family:inherit}
+/* v1.264: student profile — tab bar always at the bottom, even when the tab content is short */
+#profileDialog .dialogbody{display:flex;flex-direction:column}
+#profileDialog .dialogbody>*{flex:none}
+#profileDialog .dialogbody>.ptabs{margin-top:auto}
+#profileDialog[open]{display:flex;flex-direction:column}
+#profileDialog[open]>.dialogbody{flex:1 1 auto;min-height:0}
