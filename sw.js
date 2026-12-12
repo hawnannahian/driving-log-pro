@@ -1,4 +1,4 @@
-const CACHE="nahians-schedule-cache-v334";
+const CACHE="nahians-schedule-cache-v335";
 // The app shell (pages, scripts, styles, icons) is versioned: bump CACHE on every release.
 const FILES=["./", "./index.html", "./push-config.js", "./styles.css", "./app.js", "./reports-dashboard.js", "./islamic-content.js", "./islamic.js", "./full-time-students.js", "./lesson-recovery.js", "./prayer-times.js", "./mawaqit-times.js", "./manifest.webmanifest", "./icon.svg", "./brand-car.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 // The Islamic audio files never change between releases, so they live in their own cache that survives version bumps
@@ -80,7 +80,8 @@ self.addEventListener("fetch",event=>{
 
   // Shell and audio files: cache first (any cache). Other same-origin files: network, falling back to the cache offline.
   event.respondWith((async()=>{
-    const hit=await caches.match(request,{ignoreSearch:true});
+    // v1.271: the current release's cache first, so a not-yet-deleted older cache can never give a new page an old stylesheet/script.
+    const hit=(await (await caches.open(CACHE)).match(request,{ignoreSearch:true}))||(await caches.match(request,{ignoreSearch:true}));
     if(hit)return hit;
     try{
       const response=await fetch(request);

@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.271 (cache v335): sw.js prefers current cache for shell files (stale-CSS mix after v1.270). Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.270 (cache v334): Log tab header/rows restyle. UI only. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.269 (cache v333): Calendar helper texts removed. Tests run; real iPhone not tested.
