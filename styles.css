@@ -5079,3 +5079,30 @@ body{--ios-bg:#f2f2f7}
 #calendar .cal-students-heading h3,#calendar h3.caltitle{font-size:18px;font-weight:700;color:#14213d}
 #calendar .todayrow,#calendar #upcomingList .record{border:0.5px solid #e3e8f1;border-radius:14px;box-shadow:none}
 #calendar .cal-students-count{background:#e8f1ff;color:#0b4fb3}
+/* v1.251 — calendar lesson lists: one card per day, fixed columns (time | car | name | value), small Mark paid */
+#calendar #upcomingList,#calendar #calDayList{padding:4px 0}
+#calendar #upcomingList .record,#calendar #calDayList .record{display:grid;grid-template-columns:46px 28px minmax(0,1fr) auto;align-items:center;column-gap:10px;width:100%;box-sizing:border-box;padding:11px 12px;border:0;border-top:0.5px solid #e3e8f1;border-radius:0;background:transparent;box-shadow:none;text-align:left}
+#calendar #upcomingList .uphead+.record,#calendar #upcomingList .uphead+.payrow .record,#calendar #calDayList>.record:first-child{border-top:0}
+#calendar #upcomingList .recordicon.booktime,#calendar #calDayList .recordicon.booktime{width:auto;min-width:0;height:auto;padding:0;background:none;color:#14213d;font-size:14px;font-weight:600;border-radius:0;font-variant-numeric:tabular-nums;justify-content:flex-start}
+#calendar #upcomingList .cartag,#calendar #calDayList .cartag{width:28px;height:28px;border-radius:8px}
+#calendar #upcomingList .recordmain,#calendar #calDayList .recordmain{min-width:0}
+#calendar #upcomingList .recordmain b,#calendar #calDayList .recordmain b{display:block;font-size:15px;font-weight:600;color:#14213d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calendar #upcomingList .recordmain small,#calendar #calDayList .recordmain small{display:block;font-size:12px;color:#6c7690}
+#calendar #upcomingList .recordvalue,#calendar #calDayList .recordvalue{text-align:right;font-size:14px;font-weight:600;color:#14213d}
+#calendar #upcomingList .recordvalue small.course,#calendar #calDayList .recordvalue small.course{display:none}
+#calendar #upcomingList .recordvalue small,#calendar #calDayList .recordvalue small{margin:2px 0 0 auto;padding:0;background:none;font-size:11px;font-weight:600}
+#calendar #upcomingList .recordvalue small.unpaid,#calendar #calDayList .recordvalue small.unpaid{color:#b45f06}
+#calendar .payrow{position:relative;display:block}
+#calendar .payrow .record{padding-bottom:30px}
+#calendar .payrow .markpaid{position:absolute;right:12px;bottom:8px;width:auto;min-width:0;height:auto;padding:3px 9px;border:0;border-radius:8px;background:#e4f4ea;color:#1f7a44;font-size:11px;font-weight:600}
+#calendar #upcomingList .uphead{margin:12px 12px 2px;font-size:12px;font-weight:600;letter-spacing:.4px;color:#007aff}
+#calendar #upcomingList .record,#calendar #calDayList .record{min-height:0!important;margin:0!important}
+#calendar .payrow .record{padding:10px 12px 34px!important}
+#calendar #upcomingList .payrow{margin:0}
+#calendar #upcomingList .record::before,#calendar #upcomingList .record::after,#calendar #calDayList .record::before,#calendar #calDayList .record::after{display:none}
+#calendar #upcomingList .record,#calendar #calDayList .record{height:auto!important;align-content:center;grid-auto-rows:auto;grid-template-rows:auto}
+#calendar #upcomingList .record,#calendar #calDayList .record{display:flex!important;align-items:center;gap:8px}
+#calendar #upcomingList .record .recordicon,#calendar #calDayList .record .recordicon{flex:0 0 46px}
+#calendar #upcomingList .record .cartag,#calendar #calDayList .record .cartag{flex:0 0 28px}
+#calendar #upcomingList .record .recordmain,#calendar #calDayList .record .recordmain{flex:1 1 0;min-width:0}
+#calendar #upcomingList .record .recordvalue,#calendar #calDayList .record .recordvalue{flex:none}
