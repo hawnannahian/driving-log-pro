@@ -1,3 +1,6 @@
+## v1.270 — Log tab header and rows cleaned up (2026-12-12) (cache v334)
+- Log tab now matches Calendar/Students: large "Log" title with round ⋮ and + (the + keeps id `addRecordBtn`); eyebrow, helper text and the wide "Add expense" button removed. Filter chips fade at the right edge to show they scroll. Lesson rows: initial-letter avatar hidden (car icon stays), status is plain coloured text instead of a pill, "Student total" line hidden in the Today filter only. Display only; no data or accounting change. Not tested on a real iPhone.
+
 ## v1.269 — Calendar helper texts removed (2026-12-12) (cache v333)
 - Removed "Send lesson reminders" label, the "Tap the green button…" footer and "Tap a time to book it for 1 hour." Count ("N to send") and the empty-state "No full free hour" remain. Text only; no behaviour change. Not tested on a real iPhone.
 
