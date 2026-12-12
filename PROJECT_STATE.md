@@ -1,3 +1,6 @@
+## v1.277 — Student profile: past lessons are not "upcoming" (2026-12-12) (cache v341)
+- A past lesson that was not completed (marked not done, or never confirmed) was shown as the student's "Next" chip, the "Upcoming lesson" card and in "Upcoming lessons". Upcoming now means not done AND not in the past; past not-completed lessons are listed in their own "Not completed (N)" section on the Lessons tab, so nothing disappears. Display only; no data or accounting change. Not tested on a real iPhone.
+
 ## v1.276 — Log list polish (2026-12-12) (cache v340)
 - Checked the v1.275 Log with paid, unpaid, fuel and parking rows under the "All" filter and the expanded payment totals. Fixed: date group headers (TODAY · SAT, 12 DEC) had no padding; expense icon tiles were not the same size as the lesson car tiles; the repeated "Student total: N h" line is now hidden in the Log list. Display only. Not tested on a real iPhone.
 

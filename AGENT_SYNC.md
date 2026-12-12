@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.277 (cache v341): profile 'next/upcoming' excludes past lessons; new 'Not completed' section; css-ver 277. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.276 (cache v340): Log list polish (group headers, icon tiles, hide student total); css-ver 276. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.275 (cache v339): Log rows restyle (car tile first), light performance card; css-ver 275. Tests run; real iPhone not tested.
