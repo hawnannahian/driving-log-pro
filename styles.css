@@ -5110,3 +5110,8 @@ body{--ios-bg:#f2f2f7}
 #log .payrow{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 #log .payrow .record{flex:none;width:100%;box-sizing:border-box}
 #log .payrow .markpaid{flex:none;width:100%!important;height:42px;min-height:42px;max-height:42px;align-self:stretch}
+/* v1.258: car icon always visible (Next lesson card, past timeline rows) */
+.nextname .cartag svg{display:block!important;width:16px;height:16px;stroke:#fff!important}
+.nextname .cartag{color:#fff}
+#calendar .tlles .cartag,#calendar .tlles.past .cartag,#calendar .tlles.done .cartag{color:#fff}
+#calendar .tlles .cartag svg{stroke:#fff!important}

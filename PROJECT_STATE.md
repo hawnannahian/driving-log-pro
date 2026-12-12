@@ -1,3 +1,6 @@
+## v1.258 — Car icon visible everywhere (2026-12-12) (cache v322)
+- All-screens audit (390/320, synthetic data): no page overflow. Fixed the empty blue car badge on the Overview "Next lesson" card and the grey icon on past Calendar timeline rows. CSS only; no data change. Not tested on a real iPhone. Students/Reports still use the older grey style (not changed).
+
 ## v1.257 — Log list: row layout hardened (2026-12-12) (cache v321)
 - Log rows with a "Mark paid" button no longer depend on the 420px media query for their column layout; the button has a fixed height so it cannot grow into a huge box (owner screenshot showed a broken Today row). CSS only; no data change. Cause not reproduced in WebKit; not tested on a real iPhone.
 
