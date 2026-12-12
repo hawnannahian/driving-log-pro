@@ -1,3 +1,6 @@
+## v1.273 — Log: wide Add expense button restored (2026-12-12) (cache v337)
+- Owner prefers the original wide blue "Add expense" button under the Log title; restored it (same `id="addRecordBtn"`). The large "Log" title, ⋮, fading chips and compact rows from v1.270 stay. No data change. Not tested on a real iPhone.
+
 ## v1.272 — Stale-stylesheet self-heal (2026-12-12) (cache v336)
 - styles.css now ends with `:root{--css-ver:NNN}` (must equal the footer release number; checked by tests/version-parity.test.js, so bump it every release). At start-up app.js compares it with the footer; on a mismatch (new page, old CSS, as on the owner's iPhone after v1.270) it clears the caches, unregisters the service worker, re-fetches styles.css/app.js and reloads once per release. No data change. Not tested on a real iPhone.
 
