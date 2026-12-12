@@ -1,3 +1,7 @@
+## v1.255 — Student suggestions can no longer be picked by a delayed tap (2026-12-12)
+- Owner: after typing a number the app paused, then a student name (who has no number saved) appeared in the name field together with that student's usual 30 min / Auto / rate. Nothing in the code fills a name from a number that is not saved, so the likely path is the suggestion list: a tap queued during the pause landed on a suggestion once the list re-rendered. Suggestions picked from an event older than 0.4 s are now ignored, and the phone field only suggests from 6 typed digits (typing "+351" listed everybody). Not reproduced; unproven on a device.
+- Files: app.js, index.html, sw.js (cache v319), tests/student-sid.test.js, this file.
+
 ## v1.254 — A typed phone number is no longer attached to a name silently (2026-12-12)
 - Owner: typing a new number in New lesson filled in the name of a saved student that the number did not belong to. The lookup is exact (last 9 digits), so that student already had this number saved. The old and current rule attached a typed number to a saved student who had none whenever the typed name matched, without asking, so a number could end up on the wrong student. Now the app asks first ("Save <number> as the phone number of <name>?"); Cancel stops the save.
 - Existing data is not changed or checked by this release. The owner should look at the Students tab for the student whose name appeared and compare the number.
