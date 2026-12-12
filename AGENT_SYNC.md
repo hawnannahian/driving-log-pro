@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.276 (cache v340): Log list polish (group headers, icon tiles, hide student total); css-ver 276. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.275 (cache v339): Log rows restyle (car tile first), light performance card; css-ver 275. Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.274 (cache v338): Log title row removed; css-ver 274. Tests run; real iPhone not tested.
