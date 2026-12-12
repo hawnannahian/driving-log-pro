@@ -1,3 +1,6 @@
+## v1.262 — Next lesson: long names no longer run under the car badge (2026-12-12) (cache v326)
+- Checked the Next lesson card with a WhatsApp button, a long student name and the timer start flow at 402 and 320. Fixed: long names overlapped the new Manual/Auto badge. CSS only. Not tested on a real iPhone.
+
 ## v1.261 — Overview: car type first in rows, big badge on Next lesson (2026-12-12) (cache v325)
 - Today's lessons list: the Manual/Automatic icon now sits at the start of each row (after the status dot) instead of after the name. Next lesson card: a large Manual/Auto badge (icon + label) fills the empty space on the right so the next car type is clear at a glance. Markup change in two templates in app.js plus scoped CSS; no data, schema or accounting change. Not tested on a real iPhone.
 
