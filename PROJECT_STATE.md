@@ -1,3 +1,7 @@
+## v1.253 — Faster full render (2026-12-12)
+- Owner: the app paused for seconds while booking. Measured in Chromium with synthetic data (4000 entries, 200 students, 150 courses): one full `render()` took about 1.2 s (about 4–7 s on a phone), and it runs after every cloud sync merge, restore or save. Cached date and euro formatting, normalised-name lookups and the per-call student-name ambiguity check; render is now about 0.65 s on the same data. Behaviour is identical. Not the whole fix: `courseLessons`/`lessonsOf` still scan all entries per course/student. Unproven on a real iPhone that this was the owner's pause.
+- Files: app.js, index.html, sw.js (cache v317), tests/student-match.test.js, this file.
+
 ## v1.252 — Booking phone field: no iOS contact AutoFill (2026-12-12)
 - Owner on iPhone: after typing a phone number in New lesson and tapping the name field the app paused for a couple of seconds, then the name of the saved student with that number appeared. The name fill itself is by design (the phone identifies the saved student). The pause was not reproducible in Chromium (a keystroke takes ~4 ms with 4000 lessons and 200 students). Most likely iOS: the phone field had autocomplete="tel", which makes Safari look up Contacts AutoFill. It is now autocomplete="off". Unproven on a device.
 - Files: index.html, sw.js (cache v316), this file.
