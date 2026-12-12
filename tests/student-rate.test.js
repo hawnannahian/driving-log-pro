@@ -9,5 +9,5 @@ test("v1.196: a student's rate pre-fills only NEW lessons and only until the own
   assert.match(app,/prefillStudentRate\(\);updateCourseField\(\);\}/);
 });
 test("v1.196: the student form explains the rate is for new lessons only",()=>{
-  assert.ok(html.includes("Starting rate for new lessons. Lessons and courses already saved keep their own rate."));
+  assert.ok(html.includes("Applies to new lessons only."));
 });

@@ -1,3 +1,6 @@
+## v1.266 — Edit/Add student sheet and profile lesson rows (2026-12-12) (cache v330)
+- Edit/Add student: on phones the dialog was mis-positioned (top cut under the status bar, gap below, opened scrolled past the name field). It is now a bottom sheet with a sticky header and sticky Cancel/Save bar; section labels in blue caps; helper texts removed (kept "Applies to new lessons only."); Delete student is a plain red text action inside the scroll area. Student profile lesson rows: full date/time visible and "Mark paid" is a slim full-width action. Only text removed from index.html; no ids, handlers, data or accounting change. Not tested on a real iPhone.
+
 ## v1.265 — Student profile: icon tab bar (2026-12-12) (cache v329)
 - The profile's Overview / Lessons / Courses / Payments tabs were plain text buttons with a pill. Now an iOS-style tab bar: icon above label, grey inactive, blue active with a light tint, solid white, thin top border. CSS only (icons are CSS masks); buttons, IDs and handlers unchanged; no data change. Not tested on a real iPhone.
 
