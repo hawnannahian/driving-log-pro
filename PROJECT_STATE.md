@@ -1,3 +1,6 @@
+## v1.264 — Student profile: tab bar stays at the bottom (2026-12-12) (cache v328)
+- On short tabs (Lessons, Courses, Payments with little content) the Overview/Lessons/Courses/Payments tab bar floated in the middle of the profile with a large blank area below it. The profile dialog is now a flex column so the tab bar is always pinned to the bottom. CSS only (`#profileDialog[open]` display:flex; closed dialog stays hidden). No data change. Not tested on a real iPhone.
+
 ## v1.263 — Small-screen fixes from a multi-state audit (2026-12-12) (cache v327)
 - Audited Overview (7 lessons, Bangla and long names, WhatsApp), Settings, New record, New expense, Student dialog, Reports (Fuel/Students/Data), Full-Time tab at 402 and 320 with synthetic data. Fixed: "Maintenance" truncated at 320 in New expense; native "Choose File" button on Full-Time import now styled. CSS only. Not tested on a real iPhone.
 
