@@ -5143,4 +5143,29 @@ body{--ios-bg:#f2f2f7}
 #log .log-action-row{display:block;margin:0 0 12px}
 #log .log-add{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;box-sizing:border-box}
 #log #logRecordsPanel>.log-action-row{margin-top:4px}
-:root{--css-ver:274}
+/* v1.275: Log — car tile first, one grouped list, light performance card */
+#log .log-summary{margin:0 0 16px;padding:14px 0 0;border:.5px solid #e3e8f1;border-radius:20px;background:#fff;box-shadow:none;overflow:hidden}
+#log .log-summary-title{margin:0 0 6px;padding:0 16px;color:#6e7b91;font-size:12px;font-weight:700;letter-spacing:.06em}
+#log .log-summary-main{padding:0 0 14px}
+#log .log-kpi+.log-kpi{border-left:.5px solid #e3e8f1}
+#log .log-kpi b{color:#10294a;font-size:22px;font-weight:800;letter-spacing:-.02em}
+#log .log-kpi:last-child b{color:#2f5fe3}
+#log .log-kpi small{color:#6e7b91;font-size:12px;font-weight:600}
+#log .log-payment-details{border-top:.5px solid #e3e8f1;background:#f7f9fc}
+#log .log-payment-details summary{color:#10294a;font-size:14px;font-weight:600}
+#log .log-payment-details .log-payment-summary{background:none}
+#log #logList{background:#fff;border:.5px solid #e3e8f1;border-radius:18px;overflow:hidden;padding:0}
+#log #logList .payrow{display:block;margin:0;background:#fff}
+#log #logList .payrow+.payrow,#log #logList>.record+.record,#log #logList>.record+.payrow,#log #logList>.payrow+.record{border-top:.5px solid #e9edf4}
+#log #logList .record{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin:0;padding:12px 16px;border:0;border-radius:0;background:#fff;box-shadow:none;text-align:left}
+#log #logList .record .recordmain{flex:1;min-width:0}
+#log #logList .record .recordmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#10294a;font-size:16px;font-weight:700}
+#log #logList .record .recordmain small{display:block;margin-top:2px;color:#6e7b91;font-size:13px;font-weight:500}
+#log #logList .record>.cartag{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+#log #logList .record>.cartag svg{width:22px;height:22px}
+#log #logList .record .recordvalue{flex:none;text-align:right;font-size:16px;color:#10294a}
+#log #logList .payrow .markpaid{display:block;width:auto!important;min-width:0;height:30px;min-height:30px;max-height:30px;margin:-4px 16px 10px auto;padding:0 14px;border:0;border-radius:999px;background:#e6f5ec;color:#1f7a44;font-size:13px;font-weight:700}
+#log #logList .payrow .record{min-height:0;padding-bottom:4px}
+#log #logList .payrow .markpaid{margin:0 16px 12px auto}
+@media(max-width:380px){#log .log-kpi b{font-size:18px}}
+:root{--css-ver:275}

@@ -1,3 +1,6 @@
+## v1.275 — Log: car tile first, grouped list, light performance card (2026-12-12) (cache v339)
+- Lesson rows in the Log now start with the car tile (Manual/Auto icon) instead of the letter avatar and the icon after the name (`recordHTML` markup change: letter avatar span removed, `carTag` moved to the front). Rows sit in one grouped rounded list with hairlines; "Mark paid" is a small pill under the amount. The dark navy "Today's performance" box is now a light card with dark numbers and the value in blue. Display only; no data or accounting change. Not tested on a real iPhone.
+
 ## v1.274 — Log: title row removed (2026-12-12) (cache v338)
 - Removed the "Log" title and ⋮ button row at the top of the Log tab (owner request). Settings stay reachable from the gear in the app header; `#logMenuToggle` is kept as a hidden element so existing code keeps working. No data change. Not tested on a real iPhone.
 
