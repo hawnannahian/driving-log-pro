@@ -11,3 +11,7 @@ test("v1.123: the learning-activity chart label uses the singular for one lesson
   assert.match(app,/\$\{m\.count\} lesson\$\{m\.count===1\?"":"s"\}/);
   assert.doesNotMatch(app,/\$\{m\.count\} lessons`/);
 });
+test("v1.272: styles.css --css-ver equals the footer release number (stale-CSS self-heal)",()=>{
+  const css=read("styles.css"),v=html.match(/<footer>.*?· v1\.(\d+)<\/span><\/footer>/)[1],m=[...css.matchAll(/--css-ver:(\d+)/g)];
+  assert.equal(m.length,1);assert.equal(m[0][1],v);
+});

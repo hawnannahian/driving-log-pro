@@ -1,3 +1,9 @@
+// v1.272 self-heal: styles.css carries --css-ver = the release number shown in the footer. If they differ, this phone is running a new page with an old stylesheet (stale cache): clear the caches once and reload.
+(async()=>{try{const f=document.querySelector("footer"),m=f&&/v1\.(\d+)/.exec(f.textContent),css=getComputedStyle(document.documentElement).getPropertyValue("--css-ver").trim();
+if(!m||css===m[1]||sessionStorage.getItem("dlp-selfheal")===m[1])return;sessionStorage.setItem("dlp-selfheal",m[1]);
+if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)));
+if(navigator.serviceWorker)await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r=>r.unregister()));
+await Promise.all(["styles.css","app.js"].map(u=>fetch(u,{cache:"reload"}).catch(()=>0)));location.reload();}catch{}})();
 const DB_KEY = "driving-log-pro-v1";
 let state = { entries: [], students: [], lessonRecovery: [], lessonAudit: [] };
 let lessonAuditExpanded=false;
