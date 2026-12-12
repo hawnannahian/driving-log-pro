@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-12 — v1.260 (cache v324): dead CSS removed (19 unused classes); computed-style diff before/after identical. Tests run; real iPhone not tested.
+
 - 2026-12-12 — v1.259 (cache v323): Students + Reports restyled (CSS only). Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.258 (cache v322): car icon fixes after all-screens audit. CSS only; tests run; real iPhone not tested.

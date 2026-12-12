@@ -178,7 +178,6 @@ body.timing footer{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 .timerbtn{flex:none;min-width:40px;padding:0 7px;border:0;font:inherit;font-weight:600;cursor:pointer}
 .agendalesson{display:grid;gap:6px}
 .lessontimer{min-height:42px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.formhint{grid-column:1/-1;margin:-6px 0 0;color:var(--muted);font-size:12px}
 .formgrid label{min-width:0}
 @media(max-width:720px){.topbar{height:calc(56px + env(safe-area-inset-top))}
 .formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
@@ -235,7 +234,6 @@ body.timing footer{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 .av3{background:#8a3fd1}
 .av4{background:#c23b5a}
 .av5{background:#0f7f94}
-.studentacts{display:flex;gap:6px;flex:none}
 .actbtn{width:40px;height:40px;border-radius:var(--radius-md);display:grid;place-items:center;background:#edf1ff;color:var(--blue)}
 .actbtn.wa{background:#e6f7ec;color:var(--ok)}
 .studentgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -250,8 +248,6 @@ body.timing footer{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 .calday{position:relative;min-height:54px;gap:2px}
 .calday b{width:30px;height:30px}
 .calcount{font-weight:800}
-.callegend{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11px;color:#93a1ba;flex-wrap:wrap}
-.callegend span{display:flex;align-items:center;gap:5px}
 .lg{width:9px;height:9px;border-radius:3px}
 .lg.heat{background:#315ee8c2}
 .lg.due{background:#ff8a4c;border-radius:50%}
@@ -380,7 +376,6 @@ b.pkg{color:var(--royal)}
 .chip{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:var(--radius-sm)}
 .chip.pkg{background:var(--soft);color:var(--royal)}
 .chip.owed{background:#fdecec;color:var(--red)}
-.studentacts .actbtn:last-child{font-size:22px;font-weight:600}
 /* profile */
 dialog.widedialog{width:min(640px,calc(100% - 20px))}
 .profileactions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -521,8 +516,6 @@ input,textarea,[contenteditable="true"]{-webkit-tap-highlight-color:transparent}
 #log .log-heading .muted{font-size:13px}
 #log .log-action-row{display:flex;gap:10px;margin-bottom:15px}
 #log .log-add{font-size:14px}
-#log .log-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(145px,.42fr) minmax(145px,.42fr);margin:0 0 16px}
-#log .log-toolbar input,#log .log-toolbar select{width:100%;min-width:0;min-height:46px;border-radius:13px;border-color:#dfe6f0;padding:11px 13px;font-size:13px}
 #log .log-summary{margin:0 0 21px;border:1px solid #e5ebf6}
 #log .log-summary-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #log .log-kpi{display:flex;align-items:center;gap:10px;min-width:0;border-right:1px solid #dce4f2}
@@ -555,8 +548,6 @@ input,textarea,[contenteditable="true"]{-webkit-tap-highlight-color:transparent}
 #log .log-heading h2{font-size:25px}
 #log .log-action-row{display:grid;grid-template-columns:1fr auto}
 #log .log-add{min-width:0}
-#log .log-toolbar{grid-template-columns:1fr 1fr}
-#log .log-toolbar input{grid-column:1/-1}
 #log .log-summary{margin-bottom:18px}
 #log .log-kpi{flex-direction:column;gap:5px}
 #log .log-kpi-icon{font-size:19px}
@@ -792,7 +783,6 @@ body.is-mini-on .timermini{bottom:calc(160px + env(safe-area-inset-bottom))}
 @media print{.finbody{grid-template-rows:1fr!important;visibility:visible!important}
 .finhead{display:none}}
 /* Simplified Log and lesson flows — preserve all existing controls and calculations. */
-#log .log-toolbar{grid-template-columns:minmax(0,1fr) minmax(140px,.48fr) auto}
 #log .log-extra-filter{position:relative}
 #log .log-extra-filter summary,#log .log-payment-details summary{list-style:none;cursor:pointer;color:var(--blue);font-size:12px;font-weight:700;padding:12px 4px;white-space:nowrap}
 #log .log-extra-filter summary::-webkit-details-marker,#log .log-payment-details summary::-webkit-details-marker,.qbooking summary::-webkit-details-marker{display:none}
@@ -808,7 +798,7 @@ body.is-mini-on .timermini{bottom:calc(160px + env(safe-area-inset-bottom))}
 #quickDialog .qdetails{margin-bottom:12px}
 #quickDialog .qactions{margin-top:14px}
 #recordDialog .typechips button.hidden{display:none}
-@media(max-width:720px){#log .log-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:720px){
 #log .log-extra-filter{grid-column:1/-1}
 #log .log-payment-summary{margin-top:8px}}
 /* Courses (new) and the Legacy Archive */
@@ -871,13 +861,11 @@ b.course{color:var(--royal)}
 #recordDialog .formgrid>.typechips{display:none}
 #recordDialog[data-editing-lesson="true"] .formgrid>.typechips{display:none!important}
 #recordDialog .record-student-grid,#recordDialog .record-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#recordDialog .record-panel-title{margin-bottom:12px}
 #recordDialog .formgrid label{display:grid;min-width:0;color:#53627a;font-weight:750}
 #recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{width:100%;min-width:0;min-height:50px;border:1px solid #dfe6f1;border-radius:var(--radius-lg);background:var(--white);padding:12px 14px;color:#17233a;font:inherit;font-size:16px;font-weight:650;box-shadow:inset 0 1px 2px #12213b05}
 #recordDialog .formgrid input:focus,#recordDialog .formgrid textarea:focus,#recordDialog .formgrid select:focus{outline:3px solid #315ee81c;border-color:#7797f4}
 #recordDialog .record-date-panel>label{font-size:13px}
 #recordDialog #fDate{min-height:58px;text-align:center;font-size:19px;font-weight:800}
-#recordDialog .record-student-panel .formhint{color:#8290a5;font-weight:500}
 #recordDialog .record-time-grid label input{text-align:center;font-size:19px;font-weight:800}
 #recordDialog .durchips{flex-wrap:nowrap;overflow-x:auto;padding:0 0 2px}
 #recordDialog .durchips button{flex:1 0 auto;font:inherit}
@@ -946,7 +934,6 @@ body.timing footer{padding-bottom:130px}
 .timerbar{bottom:calc(70px + env(safe-area-inset-bottom));padding:12px 13px;border-radius:17px;gap:9px}
 .timermini{bottom:calc(72px + env(safe-area-inset-bottom));font-size:12px;padding:9px 13px}}
 @media(max-width:720px){#recordDialog .dialoghead{margin-bottom:8px;padding-bottom:7px}
-#recordDialog .record-panel-title{margin-bottom:7px}
 #recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{min-height:40px;padding:8px 9px;border-radius:var(--radius-sm);font-size:15px}
 #recordDialog #fDate{min-height:43px;font-size:16px}
 #recordDialog .record-time-grid label input{font-size:16px}
@@ -1117,7 +1104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  outline:3px solid #315ee855;
  outline-offset:2px;
 }
-.panel,.stat,.report,.data-card,.record,.backupbanner,.student-card{
+.panel,.stat,.report,.data-card,.record,.backupbanner{
  border-color:var(--line);
  box-shadow:var(--card-shadow);
 }
@@ -1317,7 +1304,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 .toolbar>*{min-width:0;max-width:100%}
 .toolbar input{flex:1 1 180px}
 .toolbar select{flex:1 1 150px}
-.record,.payrow,.student,.studentmain,.studentacts,.sectionhead{min-width:0}
+.record,.payrow,.student,.studentmain,.sectionhead{min-width:0}
 .recordvalue{flex:none;max-width:42%;overflow-wrap:anywhere}
 .recordmain,.studenttext{min-width:0;overflow-wrap:anywhere}
 .reportgrid,.studentgrid,.dataactions{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -1571,7 +1558,6 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 .payment-heading,.payment-history-head,.payment-course-head,.payment-cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .payment-heading h3,.payment-history-head h3{margin:0;font-size:17px;font-weight:850;letter-spacing:-.02em}
 .payment-heading p,.payment-history-head small{margin:3px 0 0;color:var(--muted);font-size:12px}
-.payment-add{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:var(--radius-md);background:var(--royal);color:var(--white);font:inherit;font-size:12px;font-weight:800;box-shadow:0 5px 14px #315fe52b}
 .payment-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .payment-metrics .metric{min-width:0;display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:15px;border:1px solid transparent}
 .payment-metrics .metric span{font-size:11px;font-weight:700;color:var(--muted)}
@@ -1623,17 +1609,15 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 .payment-metrics .metric{padding:10px 8px}
 .payment-course{padding:11px}
 .payment-filters button{padding:6px 7px}
-.payment-heading h3{font-size:16px}
-.payment-add{padding:0 10px}}
-@media(prefers-reduced-motion:no-preference){.payment-card,.payment-add,.payment-edit{transition:box-shadow .18s ease,transform .18s ease}
-.payment-edit:active,.payment-add:active{transform:scale(.98)}}
+.payment-heading h3{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.payment-card,.payment-edit{transition:box-shadow .18s ease,transform .18s ease}
+.payment-edit:active{transform:scale(.98)}}
 /* Payments tab refinement — presentation only; existing payment actions and calculations are unchanged. */
 #profileDialog #ptab-payments{min-width:0;max-width:100%;overflow-x:clip}
 #profileDialog .payment-dashboard{gap:18px}
 #profileDialog .payment-heading{align-items:center;padding:2px 0 4px}
 #profileDialog .payment-heading h3{font-size:20px;letter-spacing:-.04em}
 #profileDialog .payment-heading p{font-size:12px;line-height:1.45}
-#profileDialog .payment-add{min-height:44px;padding:0 15px;border-radius:13px;font-size:12px;white-space:nowrap;box-shadow:0 7px 18px #315fe52b}
 #profileDialog .payment-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #profileDialog .payment-metrics .metric{min-height:82px;justify-content:center;padding:13px 14px;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:0 4px 14px #172b4d08}
 #profileDialog .payment-metrics .metric span{font-size:11px;letter-spacing:.01em}
@@ -1674,10 +1658,9 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 #profileDialog .payment-more .paytoggle{min-height:40px;font-size:11px}
 #profileDialog .payment-more[open] summary{border-radius:10px 10px 0 0}
 #profileDialog .payment-more .paytoggle{border-radius:0 0 10px 10px}
-#profileDialog .payment-edit:focus-visible,#profileDialog .payment-more summary:focus-visible,#profileDialog .payment-filters button:focus-visible,#profileDialog .payment-add:focus-visible{outline:3px solid #7da2ff;outline-offset:2px}
+#profileDialog .payment-edit:focus-visible,#profileDialog .payment-more summary:focus-visible,#profileDialog .payment-filters button:focus-visible{outline:3px solid #7da2ff;outline-offset:2px}
 @media(max-width:390px){#profileDialog .payment-heading{align-items:flex-start}
 #profileDialog .payment-heading h3{font-size:18px}
-#profileDialog .payment-add{min-height:42px;padding-inline:11px;font-size:11px}
 #profileDialog .payment-metrics{gap:7px}
 #profileDialog .payment-metrics .metric{min-height:76px;padding:11px}
 #profileDialog .payment-metrics .metric b{font-size:17px}
@@ -1688,7 +1671,6 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 #profileDialog .payment-card{padding:11px}
 #profileDialog .payment-amount{font-size:14px}}
 @media(max-width:340px){#profileDialog .payment-heading{flex-wrap:wrap}
-#profileDialog .payment-add{width:100%}
 #profileDialog .payment-metrics .metric{padding:9px}
 #profileDialog .payment-course-head{flex-wrap:wrap}
 #profileDialog .payment-course-foot{flex-wrap:wrap}
@@ -1757,11 +1739,6 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 #recordDialog .record-date-panel{margin-bottom:0}
 #recordDialog .record-time-panel{
   border-color:#d7e3ff;
-}
-#recordDialog .record-panel-title{font-weight:850;
-}
-#recordDialog .record-panel-title:before{place-items:center;
-  background:var(--white);color:var(--blue);font-size:16px;
 }
 #recordDialog .record-time-grid label{gap:5px}
 #recordDialog .record-time-grid input{
@@ -2016,9 +1993,6 @@ dialog.course-dialog{height:fit-content;max-height:min(90dvh,760px)}
 /* Overview: comfortable tap area for the Travel Dua "Open in Islamic tab" link */
 #overview #duaOpen{display:inline-flex;align-items:center;min-height:44px}
 /* New Record: quick date actions and a clear recent-completions cue. */
-#recordDialog .record-date-shortcuts{display:flex}
-#recordDialog .record-date-shortcuts button{border:1px solid #dce5f6;border-radius:999px;background:#f7f9ff;color:#3156b5;font:inherit;font-weight:800}
-#recordDialog .record-date-shortcuts button:active{background:#eaf1ff;border-color:#a9bdf2}
 #recordDialog .recent-students-label{color:#718096;font-size:11px;font-weight:800;letter-spacing:.02em}
 #recordDialog .recent-students-label.hidden{display:none!important}
 @media(max-width:390px){#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{font-size:16px}}
@@ -2373,15 +2347,8 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
   background:var(--white);
   box-shadow:0 3px 12px #172b4d08;
 }
-#recordDialog .record-panel-title{align-items:center;gap:8px;letter-spacing:-.1px;
-}
-#recordDialog .record-panel-title:before{
-  content:"";width:4px;height:17px;flex:0 0 4px;
-  border-radius:99px;background:var(--blue);
-}
 #recordDialog .record-subtitle{margin-top:11px}
 #recordDialog .record-duration-summary{border:1px solid #dce7ff}
-#recordDialog .record-date-shortcuts{margin-top:0}
 #recordDialog .record-date-panel label,
 #recordDialog .record-student-panel label,
 #recordDialog .record-time-panel label,
@@ -2497,7 +2464,6 @@ body.timing main{padding-bottom:calc(245px + env(safe-area-inset-bottom))}}
 }
 #recordDialog .record-time-panel{grid-column:1/-1;background:transparent}
 #recordDialog .record-rate-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-#recordDialog .record-panel-title{padding:0;color:#244bd0}
 #recordDialog .record-student-panel{display:grid}
 #recordDialog .dialoghead{position:sticky;z-index:6;background:var(--white)}
 #recordDialog .dialogactions{position:sticky;bottom:-1px;z-index:7}
@@ -2549,17 +2515,13 @@ body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
 #recordDialog .booking-mode-option{min-height:34px;border-radius:9px;font-size:13px}
 /* 2. date and Today/Tomorrow on ONE line */
 #recordDialog .record-date-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 8px;padding:0 0 8px}
-#recordDialog .record-date-shortcuts{margin:0;gap:6px;flex-wrap:nowrap}
-#recordDialog .record-date-shortcuts button{min-height:40px;padding:0 11px;font-size:12px}
 /* 3. student: recent chips + name + phone, hint one small line */
 #recordDialog .recent-students-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
 #recordDialog .record-student-panel{gap:6px;padding:0 0 8px}
 #recordDialog .record-student-panel .chiprow{gap:6px}
 #recordDialog .record-student-panel .chiprow button{min-height:32px;padding:0 12px;font-size:13px}
 #recordDialog .record-student-grid,#recordDialog .record-time-grid{gap:8px}
-#recordDialog .record-student-panel .formhint{margin:0;font-size:11px;line-height:1.3}
 /* 4. lesson time + duration */
-#recordDialog .record-panel-title{margin:0 0 6px;font-size:14px}
 #recordDialog .record-subtitle{margin:6px 0 4px;font-size:11px}
 #recordDialog .durchips{gap:5px}
 #recordDialog .durchips button{min-height:36px;font-size:13px}
@@ -2576,21 +2538,14 @@ body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
 #recordDialog .dialogactions{padding-top:8px}
 /* 320px: keep two columns (name|phone, start|end) instead of stacking, date chips below the date */
 @media(max-width:360px){#recordDialog form{padding-left:12px;padding-right:12px}
-#recordDialog .record-student-grid,#recordDialog .record-time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#recordDialog .record-date-shortcuts{gap:5px}
-#recordDialog .record-date-shortcuts button{padding:0 9px;font-size:12px}}
+#recordDialog .record-student-grid,#recordDialog .record-time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* v1.54 follow-up: date + shortcuts on one line (the .wide class made the label span both columns), slim headings, slim inputs and suggestion rows */
 #recordDialog .record-date-panel>label{grid-column:1}
-#recordDialog .record-date-shortcuts{grid-column:2;grid-row:1}
-@media(max-width:300px){#recordDialog .record-date-panel>label{grid-column:1}
-#recordDialog .record-date-shortcuts{grid-column:1;grid-row:2}}
-#recordDialog .record-panel-title{display:block;background:transparent;border-radius:0}
+@media(max-width:300px){#recordDialog .record-date-panel>label{grid-column:1}}
 #recordDialog .student-suggestions{padding:4px;gap:2px}
 #recordDialog .student-suggestions button{min-height:44px;padding:6px 12px}
 #recordDialog .formgrid .record-date-panel>label.wide{grid-column:1;grid-row:1}
-#recordDialog .formgrid .record-date-panel .record-date-shortcuts{grid-column:2;grid-row:1}
-@media(max-width:300px){#recordDialog .formgrid .record-date-panel .record-date-shortcuts{grid-column:1;grid-row:2}}
-#recordDialog .record-panel-title:before,#recordDialog .record-panel-title:after{display:none}
+@media(max-width:300px){}
 /* (!important only where an older, more specific rule pins a taller minimum height) */
 #recordDialog #fRate{min-height:40px!important;height:40px!important}
 #recordDialog .record-duration-summary{min-height:0!important;padding:5px 10px;margin-top:5px}
@@ -2664,11 +2619,10 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #calendar .cal-students-heading .caltitle{font-size:15px}
 #calendar .cal-student-list{gap:6px}}
 /* v1.63 — Smart lesson time with manual End-time override. */
-#recordDialog .lesson-time-help{margin:7px 0 0;color:#77859a;font-size:11px;line-height:1.4}
 #recordDialog .lesson-time-error{margin:7px 0 0;padding:8px 10px;border:1px solid #f2caca;border-radius:var(--radius-sm);background:#fff3f3;color:#b83d3d;font-size:12px;font-weight:650;line-height:1.4}
 #recordDialog .lesson-time-error.hidden{display:none}
 #recordDialog .durchips button.active{border-color:#315de8;background:#315de8;color:var(--white);box-shadow:0 2px 8px #315de82b}
-@media(max-width:420px){#recordDialog .lesson-time-help{font-size:11px}
+@media(max-width:420px){
 #recordDialog .lesson-time-error{font-size:11px;padding:7px 9px}}
 /* v1.64: clearer course financial and lesson-progress grouping in the student profile. */
 #profileDialog .pkgmetric-group{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -2683,8 +2637,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .brand b{color:#102653}
 .brand small{color:#18345f;opacity:.9}
 /* v1.66 — Log page compact controls and clearer iPhone hierarchy (no Log search field). */
-#log .log-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;margin-bottom:18px}
-#log .log-toolbar select{min-height:50px;border-radius:var(--radius-lg);background:var(--white);font-size:14px;font-weight:650;color:#1c2a43}
 #log .log-extra-filter{min-width:0}
 #log .log-extra-filter summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;border:1px solid #dfe6f0;border-radius:var(--radius-lg);background:var(--white);color:#1c2a43;font-size:14px;font-weight:650}
 #log .log-extra-filter summary:after{content:"⌄";font-size:18px;line-height:1;color:#42516b}
@@ -2703,15 +2655,14 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #log .recordvalue{flex:none;text-align:right;font-variant-numeric:tabular-nums}
 #log .payrow{align-items:center}
 #log .markpaid{min-height:44px;font-weight:750}
-@media(max-width:720px){#log .log-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-#log .log-toolbar select{min-height:48px;padding:10px;font-size:13px}
+@media(max-width:720px){
 #log .log-extra-filter summary{min-height:48px;padding:0 10px;font-size:13px}
 #log .log-extra-filter[open] select{position:static;margin-top:6px}
 #log .log-summary-title{font-size:14px;margin-bottom:9px}
 #log .log-kpi{padding:7px 4px}
 #log .log-kpi-icon{width:34px;height:34px}
 #log .log-add{min-height:50px}}
-@media(max-width:380px){#log .log-toolbar select,#log .log-extra-filter summary{font-size:12px;padding-inline:8px}
+@media(max-width:380px){#log .log-extra-filter summary{font-size:12px;padding-inline:8px}
 #log .log-kpi small{font-size:11px;line-height:1.25}
 #log .record{padding:9px;gap:7px}
 #log .recordicon{width:34px;height:34px}
@@ -2747,9 +2698,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #students .studentmetrics i{font-style:normal;color:#a1aabd;padding:0 2px}
 #students .stchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 #students .chip{font-size:11px;line-height:1.35;padding:3px 7px}
-#students .studentacts{gap:5px}
-#students .studentacts .actbtn{width:36px;height:38px;min-width:36px;border-radius:11px}
-#students .studentacts .profile-open{font-size:21px}
 #students .listhead{margin:8px 0 0}
 @media(max-width:720px){#students .studentgrid{grid-template-columns:minmax(0,1fr);gap:8px}
 #students .student{padding:12px 11px}
@@ -2762,7 +2710,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #students .student-summary-item span{font-size:11px}
 #students .student{gap:6px;padding:10px 9px}
 #students .studentmain{gap:8px}
-#students .studentacts .actbtn{width:34px;height:36px;min-width:34px}
 #students .studenttext b{font-size:13px}}
 /* v1.72 — Minimal White bottom navigation: full-width white iOS-style bar with a slim blue active indicator. Existing navigation markup and behaviour are unchanged. */
 .tabbar{
@@ -3179,12 +3126,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #calendar .stripday.hol.selected b{color:var(--white)}
 #calendar .stripday .calcount{display:block;min-height:14px}
 #calendar .stripday .calcount:empty{display:block;visibility:hidden}
-#calendar .callegend{display:none;flex-wrap:wrap;align-items:center;color:var(--muted);font-weight:650}
-#calendar[data-calview="month"] .callegend,#calendar[data-calview="day"] .callegend{display:flex}
-#calendar .callegend .lg{display:inline-block;width:16px;height:10px;border-radius:3px;margin-right:-6px}
-#calendar .callegend .lg.course{background:#cfdcff}
-#calendar .callegend .lg.hol{background:#f7c9c9}
-#calendar .callegend .lgnum{font-weight:800;color:var(--orange);margin-right:-6px}
 #calendar[data-calview="day"]:not(.hidden){display:flex;flex-direction:column}
 #calendar[data-calview="day"]>.calviews{order:0}
 #calendar[data-calview="day"]>#calBoard{order:1}
@@ -3222,7 +3163,6 @@ body{background:var(--pc-bg)}
 #calendar .stripday b{width:30px;height:30px;font-size:16px;color:var(--pc-navy)}
 #calendar .stripday.selected b{background:var(--pc-blue);color:var(--white)}
 #calendar .stripday.past b{color:#aab4c3}
-#calendar .callegend{margin:6px 2px 0;font-size:11px;gap:4px 10px}
 /* Add lesson: one consistent primary button */
 #calendar .sectionhead.caltitle{margin:12px 0 10px}
 #calendar #calAddBtn{min-height:46px;padding:0 18px;border-radius:var(--radius-lg);background:var(--pc-blue);font-size:15px;font-weight:800;box-shadow:0 6px 16px #315ceb33}
@@ -3307,10 +3247,7 @@ body{background:var(--pc-bg)}
 #cloudRepo,#cloudToken{min-height:44px}
 #duaSeek,.isseek{height:44px;margin-top:-4px;margin-bottom:-12px}
 /* Student card actions: wider gap so the three enlarged hit areas never overlap (34px buttons + 10px gaps = 44px pitch; 32px + 12px on narrow phones, so the row stays about as wide as before). */
-#students .studentacts{gap:10px}
-#students .studentacts .actbtn{width:34px;min-width:34px}
-@media(max-width:380px){#students .studentacts{gap:12px}
-#students .studentacts .actbtn{width:32px;min-width:32px}}
+@media(max-width:380px){}
 .tztargets{row-gap:8px}
 /* v1.115 — Premium dashboard polish. Presentation-only additions; existing records and workflows stay unchanged. */
 #overview.overview-panel{padding:clamp(14px,2.4vw,24px);border-radius:22px}
@@ -3462,13 +3399,12 @@ body{background:#f3f6fb}
 #overview .prayercard{border-radius:20px;box-shadow:var(--premium-card-shadow)}
 #overview .todayhead{margin-top:24px}
 #overview .record{border-radius:15px;box-shadow:var(--premium-card-shadow)}
-#students .student-summary-item,.student,.student-card{
+#students .student-summary-item,.student{
  border-radius:17px;
 }
 #students .student-summary-item{box-shadow:var(--premium-card-shadow)}
 #students .student{border-color:#e6ebf3;box-shadow:var(--premium-card-shadow);padding:15px}
-#reports .report,#reports .chartbox,#reports .attendance-insights,
-#reports .student-performance{border-radius:17px;box-shadow:var(--premium-card-shadow)}
+#reports .report,#reports .chartbox,#reports .attendance-insights{border-radius:17px;box-shadow:var(--premium-card-shadow)}
 #reports .report{padding:17px}
 #reports .report strong{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.04em}
 #reports .toolbar select{border-radius:13px;font-weight:650}
@@ -3876,15 +3812,7 @@ body.timing #overview #nextCard{display:none}
   transition:transform .16s ease,box-shadow .16s ease;
 }
 #log .log-add:active{transform:translateY(1px);box-shadow:0 2px 7px rgba(255,194,26,.18)}
-#log .log-toolbar{gap:10px;margin-bottom:18px}
-#log .log-toolbar input,#log .log-toolbar select{
-  min-height:46px;border:1px solid #e2e8f1;border-radius:14px;
-  background-color:#fff;color:#263247;font-weight:650;
-  box-shadow:0 2px 7px rgba(24,35,56,.025);
-}
-#log .log-toolbar input:focus-visible,#log .log-toolbar select:focus-visible,
-#log .log-extra-filter summary:focus-visible,#log .log-payment-details summary:focus-visible,
-#log .log-add:focus-visible,#log .log-menu-toggle:focus-visible{
+#log .log-extra-filter summary:focus-visible,#log .log-payment-details summary:focus-visible,#log .log-add:focus-visible,#log .log-menu-toggle:focus-visible{
   outline:3px solid rgba(255,194,26,.42);outline-offset:2px;
 }
 #log .log-summary{
@@ -3937,8 +3865,6 @@ body.timing #overview #nextCard{display:none}
 #log .log-heading .muted{font-size:12px;line-height:1.45}
 #log .log-action-row{margin-bottom:12px}
 #log .log-add{min-height:43px;border-radius:13px}
-#log .log-toolbar{gap:8px;margin-bottom:15px}
-#log .log-toolbar input,#log .log-toolbar select{min-height:44px;border-radius:13px;font-size:16px}
 #log .log-summary{border-radius:17px;margin-bottom:16px}
 #log .log-summary-title{padding:14px 14px 10px;font-size:13px}
 #log .log-summary-main{padding:0 7px 9px}
@@ -3963,7 +3889,7 @@ body.timing #overview #nextCard{display:none}
 #log .log-extra-filter summary::marker,#log .log-payment-details summary::marker{content:"";font-size:0}
 #log .log-extra-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #log .log-extra-filter summary::after{position:static;margin-top:-5px}
-@media(max-width:380px){#log .log-toolbar #logFilter{grid-column:1/-1}}
+@media(max-width:380px){}
 /* v1.158 — Settings as a grouped list; each row opens its own screen */
 .sview-off{display:none!important}
 #logSettingsPanel .set-group{margin:18px 6px 6px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6b778c}
@@ -4163,7 +4089,6 @@ body{--ios-bg:#f2f2f7}
 #calendar .calboard,#calendar .remindbox,#calendar .cal-free-slots,#calendar .timeline,#calendar .cal-students-panel{border:0;border-radius:18px;background:#fff;box-shadow:0 1px 2px #1018280a}
 #calendar .remindbox{background:#fff}
 #calendar .remindbox>b{color:#1c1c1e}
-#calendar .callegend{margin:6px 4px 0;font-size:12px}
 /* ===== v1.166 — Reports and Islamic tabs, iOS style ===== */
 #reports.panel,#islamic.panel{padding:0;border:0;background:transparent;box-shadow:none}
 #reports .rep-head{margin:0 0 8px;padding:2px 2px 0}
@@ -4287,8 +4212,6 @@ body{--ios-bg:#f2f2f7}
 #reports .dashmini .report:nth-child(n+5) span{display:block;min-height:2.4em;line-height:1.2}
 #reports .dashmini .report:nth-child(n+5) strong{display:block;margin-top:auto;line-height:1.1}
 /* v1.172 — odometer: why the distance tile is empty, and the list of saved readings */
-#reports .rep-hint{display:block;margin-top:4px;color:#6e6e73;font-size:11px;font-weight:500;line-height:1.25}
-#reports .rep-hint:empty{display:none}
 #kmList .kmrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:.5px solid #e5e5ea}
 #kmList .kmrow:first-child{border-top:0}
 #kmList .kmrow b{display:block;font-weight:600}
@@ -4389,7 +4312,6 @@ body{--ios-bg:#f2f2f7}
 #profileDialog .ptabs button{background:transparent;border-color:transparent}
 #profileDialog .ptabs button.active{background:#dfe8ff;border-color:#c5d5fb}
 /* v1.191 — polish found in QA: Log filter full width (text was clipped), tab bar labels fit at 320px */
-#log .log-toolbar #logFilter{grid-column:1/-1;font-size:16px;text-overflow:ellipsis}
 @media(max-width:340px){.tabbar .tab{font-size:10px;letter-spacing:-.2px}
 .tabbar{padding-inline:2px}}
 /* v1.192 — Edit/Add student: bottom sheet on phones, avatar, "WhatsApp same as phone" switch, rate help, delete separate, actions pinned */
@@ -4412,20 +4334,11 @@ body{--ios-bg:#f2f2f7}
 #profileDialog .psheet{position:absolute;inset:0;z-index:20}
 #profileDialog .psheet-box{margin:8px 8px calc(8px + env(safe-area-inset-bottom))}
 /* v1.198 — Reports "Fuel" card (replaces seven loose tiles) and a calmer Fuel form */
-#reports .fuelcard{margin:0 0 16px;padding:16px;border-radius:22px;background:var(--white);box-shadow:0 1px 3px rgba(20,30,60,.06)}
-#reports .fuelhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-#reports .fuelhead h3{margin:0;font-size:18px}
-#reports .fuelhead span{color:#6e6e73;font-size:13px}
-#reports .fuelbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
-#reports .fuelbig>div{padding:14px;border-radius:16px;background:#f3f6fd}
-#reports .fuelbig span{display:block;color:#53627a;font-size:12.5px;font-weight:700}
-#reports .fuelbig strong{display:block;margin-top:4px;font-size:22px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #reports .fuelrows>div{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:1px solid #eef0f5}
 #reports .fuelrows>div:last-child{border-bottom:0}
 #reports .fuelrows span{color:#53627a;font-size:14.5px}
 #reports .fuelrows b{font-size:16px;font-variant-numeric:tabular-nums}
-#reports .fuelcard .rep-hint{margin:6px 2px 0}
-@media(max-width:340px){#reports .fuelbig{grid-template-columns:1fr}}
+@media(max-width:340px){}
 #recordDialog #fLitres,#recordDialog #fCost,#recordDialog #fKm{-moz-appearance:textfield;appearance:textfield}
 #recordDialog #fLitres::-webkit-outer-spin-button,#recordDialog #fLitres::-webkit-inner-spin-button,#recordDialog #fCost::-webkit-outer-spin-button,#recordDialog #fCost::-webkit-inner-spin-button,#recordDialog #fKm::-webkit-outer-spin-button,#recordDialog #fKm::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #reports .dashmini .rep-wide{grid-column:1/-1}
@@ -4433,7 +4346,6 @@ body{--ios-bg:#f2f2f7}
 #reports>*:not(.dashhero):not(.toolbar):not(.dashactions){content-visibility:auto;contain-intrinsic-size:auto 420px}
 .tabbar .tab{touch-action:manipulation}
 #reports .dashmini .report.rep-wide:nth-child(n+5){grid-column:1/-1}
-#reports .fuelcard{margin-top:12px}
 /* v1.200 — Data safety summary card (Reports → Data) */
 #reports .datasafe{margin:0 0 14px;padding:16px;border-radius:22px;background:var(--white);box-shadow:0 1px 3px rgba(20,30,60,.06)}
 #reports .ds-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -4450,7 +4362,7 @@ body{--ios-bg:#f2f2f7}
 #reports .datasafe{margin-top:12px}
 /* v1.203 — Reports: one card system. Tokens below are used by every Reports card so spacing, radius, shadow and type stay consistent. */
 #reports{--rc-radius:20px;--rc-pad:16px;--rc-gap:12px;--rc-shadow:0 1px 3px rgba(20,30,60,.06);--rc-ink:#111827;--rc-sub:#53627a}
-#reports .fuelcard,#reports .datasafe,#reports .student-report,#reports .dashmini .report.rep-wide{border:0;border-radius:var(--rc-radius);background:#fff;box-shadow:var(--rc-shadow);padding:var(--rc-pad);margin:var(--rc-gap) 0 0}
+#reports .datasafe,#reports .student-report,#reports .dashmini .report.rep-wide{border:0;border-radius:var(--rc-radius);background:#fff;box-shadow:var(--rc-shadow);padding:var(--rc-pad);margin:var(--rc-gap) 0 0}
 /* Prepaid balance: one compact row (label left, value right) instead of a tall mostly-empty tile */
 #reports .dashmini .report.rep-wide:nth-child(n+5){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px var(--rc-pad)}
 #reports .dashmini .report.rep-wide span{font-size:14.5px;color:var(--rc-sub);font-weight:600}
@@ -4523,7 +4435,6 @@ body{--ios-bg:#f2f2f7}
 .veh-copy{display:grid;gap:2px;min-width:0;flex:1}
 .veh-copy b{font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .veh-copy small{font-size:13px;color:var(--muted);line-height:1.35}
-.veh-chev{flex:none;color:var(--blue);font-size:22px;font-weight:700}
 .veh-card select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
 .veh-card:focus-within{outline:3px solid #315ee826}
 .veh-list{display:grid;gap:14px;margin:0 20px}
@@ -4575,7 +4486,6 @@ body{--ios-bg:#f2f2f7}
 #log .log-chips::-webkit-scrollbar{display:none}
 #log .log-chips button{flex:none;min-height:40px;padding:0 16px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer}
 #log .log-chips button.active{background:var(--blue);border-color:var(--blue);color:var(--white);box-shadow:0 4px 10px #315ee830}
-#log .log-toolbar{margin:0 0 10px;display:flex;justify-content:flex-end}
 #log .log-extra-filter summary{padding:6px 4px}
 #log .log-summary{margin:0 0 16px;padding:12px 8px 6px}
 #log .log-summary-title{margin:0 0 6px 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
