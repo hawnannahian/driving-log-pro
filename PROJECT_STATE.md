@@ -1,3 +1,7 @@
+## v1.252 — Booking phone field: no iOS contact AutoFill (2026-12-12)
+- Owner on iPhone: after typing a phone number in New lesson and tapping the name field the app paused for a couple of seconds, then the name of the saved student with that number appeared. The name fill itself is by design (the phone identifies the saved student). The pause was not reproducible in Chromium (a keystroke takes ~4 ms with 4000 lessons and 200 students). Most likely iOS: the phone field had autocomplete="tel", which makes Safari look up Contacts AutoFill. It is now autocomplete="off". Unproven on a device.
+- Files: index.html, sw.js (cache v316), this file.
+
 ## v1.251 — Upcoming lessons list redesigned (2026-12-12) (cache v315)
 - Calendar "Upcoming lessons" / Today's students: flat rows in one card per day with fixed columns (time | car icon | name | amount). Car icon is now its own column; "Course" moved to the detail line; "Mark paid" is a small pill. CSS scoped to `#calendar`; markup change only in `bookingHTML`. No data, schema or accounting change. Not tested on a real iPhone.
 
