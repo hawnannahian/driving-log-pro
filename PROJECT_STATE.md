@@ -1,3 +1,6 @@
+## v1.260 — Dead CSS removed (2026-12-12) (cache v324)
+- Removed 83 CSS rules and trimmed 99 selectors that only target 19 classes used nowhere in HTML/JS (callegend, dashhero, formhint, fuelbig, fuelcard, fuelhead, lesson-time-help, lgnum, log-toolbar, payment-add, profile-content, record-date-shortcuts, record-panel-title, remindchip, rep-hint, student-card, student-performance, studentacts, veh-chev). Selectors using :is/:where/:has/:not were never touched. styles.css 5136 → 5046 lines. Verified by comparing the computed style of every element on all 6 tabs at 402 and 320 before/after: identical except clock-driven items. No JS, markup or data change. Unused JS functions (agendaHTML, courseSummaryHTML, inPeriod, matchPhone, timerBeep, timerCancel) deliberately left. Not tested on a real iPhone.
+
 ## v1.259 — Students and Reports in the unified design (2026-12-12) (cache v323)
 - Students and Reports now match Calendar and the lesson screen: grey segmented controls with white selected pill, white bordered search/select fields, bordered cards, blue section labels. CSS only, scoped to `#students` and `#reports`; no markup, data or accounting change. Not tested on a real iPhone.
 
