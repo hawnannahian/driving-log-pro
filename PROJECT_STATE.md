@@ -1,3 +1,6 @@
+## v1.251 — Upcoming lessons list redesigned (2026-12-12) (cache v315)
+- Calendar "Upcoming lessons" / Today's students: flat rows in one card per day with fixed columns (time | car icon | name | amount). Car icon is now its own column; "Course" moved to the detail line; "Mark paid" is a small pill. CSS scoped to `#calendar`; markup change only in `bookingHTML`. No data, schema or accounting change. Not tested on a real iPhone.
+
 ## v1.250 — Lesson screen: rate helper text removed (2026-12-11) (cache v314)
 - Removed "Filled from your car rates in Settings. You can change it." under Hourly rate (owner request). The rate is still prefilled from Settings and editable. Files: index.html, sw.js, this file, AGENT_SYNC.md.
 
