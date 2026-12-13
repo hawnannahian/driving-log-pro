@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-13 — v1.285: Log page iOS redesign (owner approved demo). New Car expenses month group (carSummary). "Expenses today" now = carSummary(today) instead of totals().expenses, which counted lesson fees. Display only; no data change. Real iPhone not tested.
+
 - 2026-12-13 — v1.284: Next lesson card gear icon has no coloured tile (CSS only). Real iPhone not tested.
 
 - 2026-12-13 — v1.283: unified font weights (400/500/600) and removed 1,159 provably dead CSS declarations (identical-selector duplicates). Computed-style comparison before/after: 0 differences on 6 tabs x 2 widths. Real iPhone not tested.
