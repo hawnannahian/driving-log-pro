@@ -5228,4 +5228,23 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .carsum .cs-card b,#recordDialog[data-mode="expense"] .carsum .cs-t b{transition:opacity .2s}
 #recordDialog .typechips button{transition:transform .15s,background .2s}
 #recordDialog .typechips button:active{transform:scale(.96)}
-:root{--css-ver:281}
+#recordDialog[data-mode="expense"] #vehCard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;background:transparent;border:0;box-shadow:none}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:56px;padding:8px 12px;border:1.5px solid #e3e8f2;border-radius:14px;background:#fff;box-shadow:none;position:relative}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt:active{transform:scale(.98)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico:has(.gear-art){width:36px;height:36px;flex:none;border-radius:10px;box-shadow:none;background:#f1f4fa!important}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy{display:grid;gap:1px;min-width:0}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy b{font-size:15px;font-weight:500;color:#1b2b45}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small{display:none}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small:last-child{display:block;font-size:12px;font-weight:400;color:#7a869b}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{display:none}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt.on{border-color:#007aff;background:#eef5ff}
+#recordDialog[data-mode="expense"][data-car="automatic"] #vehCard .veh-opt.on{border-color:#8e4ec6;background:#f6effc}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt.on .veh-ico:has(.gear-art){box-shadow:none}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{text-align:left}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy{text-align:left;justify-items:start}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico{display:grid;place-items:center;overflow:hidden}
+#recordDialog[data-mode="expense"] #amountHero label.costfield input{font-size:42px!important;font-weight:600}
+#recordDialog[data-mode="expense"] label.costfield{letter-spacing:.8px;font-weight:500}
+#recordDialog .cs-range button{white-space:nowrap}
+@media(max-width:380px){#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-full{display:none}#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-short{display:inline}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#recordDialog[data-mode="expense"] #vehCard .veh-opt{padding:8px 10px;gap:8px}}
+:root{--css-ver:282}
