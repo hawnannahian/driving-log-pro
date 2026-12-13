@@ -810,13 +810,12 @@ function render(){recomputeAlloc();doneByName={};state.entries.forEach(e=>{if(is
  const logRevenue=logToday.reduce((sum,e)=>sum+income(e),0);
  const logCollected=logCompleted.reduce((sum,e)=>sum+(lessonStatus(e)==="paid"?income(e):0),0);
  const logOutstanding=logCompleted.reduce((sum,e)=>sum+unpaidAmt(e),0);
- if($("logTodayDate"))$("logTodayDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+ if($("logTodayDate"))$("logTodayDate").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).replace(",","").replace(" "," · ");
  $("logRecordsToday").textContent=unitsOf(logCompleted);$("logExpensesToday").textContent=euro(carSummary(state.entries,"",dateISO(new Date())).total.cents/100);
  $("logHoursToday").textContent=fmtH(logToday.reduce((sum,e)=>sum+hours(e),0))+" h";
  $("logRevenueToday").textContent=euro(logRevenue);
  $("logCollectedToday").textContent=euro(logCollected);
  $("logOutstandingToday").textContent=euro(logOutstanding);
- {const tot=logCollected+logOutstanding,pc=tot>0?Math.min(100,Math.max(0,logCollected/tot*100)):0;$("logRoadFill").style.width=pc+"%";$("logRoadCar").style.left=pc+"%";}
  const todayISO=dateISO(new Date()),todays=lessonsOn(todayISO);
  const completedToday=todays.filter(isDone).length;
  const upcomingToday=todays.filter(e=>!isDone(e)&&(e.date>todayISO||(e.date===todayISO&&e.end&&toMin(e.end)>nowMin()))).length;
@@ -1233,6 +1232,7 @@ const openSettings=()=>{if(settingsOpen()){showLogRecords();const back=settingsF
 $("logSettingsBack").onclick=()=>{showLogRecords();logMenuToggle.focus();};
 initWaTemplateSettings();$("addRecordBtn").onclick=newExpense;$("overviewAddLesson").onclick=()=>newRecord();$("ovTitleAdd").onclick=()=>newRecord();$("calAddBtn").onclick=addLessonOnSelectedDay;$("calTitleAdd").onclick=()=>$("calAddBtn").click();$("calPrev").onclick=()=>calMove(-1);$("calNext").onclick=()=>calMove(1);document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setCalView(b.dataset.view));$("addStudentBtn").onclick=newStudent;$("fType").onchange=toggleLessonFields;
 document.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{$("studentFilter").value=b.dataset.sf;$("studentFilter").dispatchEvent(new Event("input"));});
+$("logSearchBtn").addEventListener("click",()=>{const box=$("logSearchBox"),open=!box.classList.contains("open");box.classList.toggle("open",open||!!$("logSearch").value);$("logSearchBtn").setAttribute("aria-expanded",String(box.classList.contains("open")));if(open)$("logSearch").focus();});
 ["logFilter","logSort","logSearch","studentSearch","studentFilter","studentSort","period","periodValue"].forEach(id=>$(id).addEventListener("input",render));
 let installPrompt;$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null;}};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").classList.remove("hidden");});
