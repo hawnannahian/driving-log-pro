@@ -5,7 +5,7 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
-- 2026-12-13 — v1.285: Log page iOS redesign (owner approved demo). New Car expenses month group (carSummary). "Expenses today" now = carSummary(today) instead of totals().expenses, which counted lesson fees. Display only; no data change. Real iPhone not tested.
+- 2026-12-13 — v1.286: reverted the v1.285 Log redesign (owner preferred v1.284). Kept only the Expenses-today fix (carSummary, lesson fees no longer counted). Real iPhone not tested.
 
 - 2026-12-13 — v1.284: Next lesson card gear icon has no coloured tile (CSS only). Real iPhone not tested.
 

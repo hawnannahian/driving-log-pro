@@ -816,10 +816,7 @@ function render(){recomputeAlloc();doneByName={};state.entries.forEach(e=>{if(is
  $("logRevenueToday").textContent=euro(logRevenue);
  $("logCollectedToday").textContent=euro(logCollected);
  $("logOutstandingToday").textContent=euro(logOutstanding);
- {const mo=dateISO(new Date()).slice(0,7),cs=carSummary(state.entries,"",mo),sub=c=>c.count?`${c.count} record${c.count===1?"":"s"}`:"No records";
-  $("logCarsTitle").textContent="Car expenses · "+new Date(mo+"-15T12:00:00").toLocaleDateString("en-GB",{month:"long"});
-  for(const [id,c] of [["logCarM",cs.manual],["logCarA",cs.automatic],["logCarT",cs.total]]){$(id).textContent=euro(c.cents/100);$(id+"Sub").textContent=sub(c);}
-  const t=cs.total.cents;$("logCarBarM").style.width=(t?cs.manual.cents/t*100:0)+"%";$("logCarBarA").style.width=(t?cs.automatic.cents/t*100:0)+"%";}
+ {const tot=logCollected+logOutstanding,pc=tot>0?Math.min(100,Math.max(0,logCollected/tot*100)):0;$("logRoadFill").style.width=pc+"%";$("logRoadCar").style.left=pc+"%";}
  const todayISO=dateISO(new Date()),todays=lessonsOn(todayISO);
  const completedToday=todays.filter(isDone).length;
  const upcomingToday=todays.filter(e=>!isDone(e)&&(e.date>todayISO||(e.date===todayISO&&e.end&&toMin(e.end)>nowMin()))).length;
