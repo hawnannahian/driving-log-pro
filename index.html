@@ -92,28 +92,23 @@
       <div id="logRecordsPanel">
       <button type="button" class="hidden" id="logMenuToggle" aria-label="Open Settings" aria-controls="logSettingsPanel" tabindex="-1">⋮</button>
       <div class="log-action-row">
-        <button type="button" class="btn primary log-add" id="addRecordBtn"><span aria-hidden="true">＋</span>Add expense</button>
+        <button type="button" class="btn primary log-add" id="addRecordBtn"><span aria-hidden="true">＋</span> Add expense</button>
       </div>
       <div class="log-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="logSearch" placeholder="Search student, note or date" aria-label="Search records" autocomplete="off" enterkeyhint="search"></div>
       <div class="log-chips" id="logChips" role="group" aria-label="Show"><button type="button" data-lf="today">Today</button><button type="button" data-lf="all">All</button><button type="button" data-lf="Lesson">Lessons</button><button type="button" data-lf="expense">Expenses</button><button type="button" data-lf="unpaid">Unpaid</button><button type="button" data-lf="paid">Paid</button><button type="button" data-lf="prepaid">Courses</button></div>
       <div class="hidden"><select id="logFilter" class="hidden" aria-label="Filter records"><option value="today">Today's lessons</option><option value="all">All records</option><option value="Lesson">Lessons</option><option value="expense">Expenses</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option><option value="prepaid">Courses</option></select></div>
-      <p class="log-sec">Today</p>
       <section class="log-summary" aria-label="Today's summary">
-        <div class="ls-top">
-          <div><b class="collected" id="logCollectedToday">€0,00</b><small>Collected</small></div>
-          <div><b class="outstanding" id="logOutstandingToday">€0,00</b><small>Still owed</small></div>
+        <div class="log-summary-main">
+          <article class="log-kpi"><span class="log-kpi-icon">▤</span><div><b id="logRecordsToday">0</b><small>Done today</small></div></article>
+          <article class="log-kpi"><span class="log-kpi-icon">◷</span><div><b id="logHoursToday">0 h</b><small>Hours</small></div></article>
+          <article class="log-kpi"><span class="log-kpi-icon">€</span><div><b id="logRevenueToday">€0,00</b><small>Value</small></div></article>
         </div>
-        <div class="ls-row"><span>Done today</span><b id="logRecordsToday">0</b></div>
-        <div class="ls-row"><span>Hours today</span><b id="logHoursToday">0 h</b></div>
-        <div class="ls-row"><span>Lesson value</span><b id="logRevenueToday">€0,00</b></div>
-        <div class="ls-row"><span>Expenses today</span><b id="logExpensesToday">€0,00</b></div>
-      </section>
-      <p class="log-sec" id="logCarsTitle">Car expenses</p>
-      <section class="log-cars" aria-labelledby="logCarsTitle">
-        <div class="lc-row"><span class="lc-ic manual" aria-hidden="true"></span><span class="lc-main"><b>Manual</b><small id="logCarMSub">No records</small></span><b class="lc-val" id="logCarM">€0,00</b></div>
-        <div class="lc-row"><span class="lc-ic automatic" aria-hidden="true"></span><span class="lc-main"><b>Automatic</b><small id="logCarASub">No records</small></span><b class="lc-val" id="logCarA">€0,00</b></div>
-        <div class="lc-row lc-total"><span class="lc-ic total" aria-hidden="true">Σ</span><span class="lc-main"><b>Combined</b><small id="logCarTSub">No records</small></span><b class="lc-val" id="logCarT">€0,00</b></div>
-        <div class="lc-bar" aria-hidden="true"><i class="manual" id="logCarBarM"></i><i class="automatic" id="logCarBarA"></i></div>
+        <div class="log-road" aria-hidden="true"><i id="logRoadFill"></i><span id="logRoadCar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M7.5 16v2M16.5 16v2"/></svg></span></div>
+        <details class="log-payment-details"><summary>Payment &amp; expense totals</summary><div class="log-payment-summary">
+          <div><span>Collected</span><b class="collected" id="logCollectedToday">€0,00</b></div>
+          <div><span>Outstanding</span><b class="outstanding" id="logOutstandingToday">€0,00</b></div>
+          <div><span>Expenses</span><b class="outstanding" id="logExpensesToday">€0,00</b></div>
+        </div></details>
       </section>
       <div class="log-list-heading"><h3 id="logListTitle">Records</h3><span id="logResultCount">0 records</span><details class="log-extra-filter"><summary>Sort</summary><select id="logSort" aria-label="Sort records"><option value="latest">Latest first</option><option value="oldest">Oldest first</option><option value="amount">Highest amount</option><option value="outstanding">Highest outstanding</option></select></details></div>
       <div id="logList" class="recordlist empty">No records yet.</div>
@@ -262,7 +257,7 @@
             <p class="pr-foot">Used every day instead of the mosque or calculated times. Friday uses the Jum’a time. A blank time falls back to the automatic time.</p>
           </div>
         </div>
-        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.285</p>
+        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.284</p>
         <p class="settings-note" data-spane="menu">These settings are saved with your app data and included in backup and sync. Lesson timer and completed-hour accounting are not affected.</p>
       </section>
     </section>
@@ -644,7 +639,7 @@
     <button type="button" class="tab" data-tab="islamic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6.5 20v-6.5c0-3 2.5-5 5.5-6.5 3 1.5 5.5 3.5 5.5 6.5V20"/><path d="M12 4.5v2.5"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/><path d="M3.5 20v-8M20.5 20v-8"/></svg><span>Islamic</span></button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer><span>Driving Log Pro</span><span>Personal business manager · v1.285</span></footer>
+  <footer><span>Driving Log Pro</span><span>Personal business manager · v1.284</span></footer>
   <script src="push-config.js"></script>
   <script src="prayer-times.js"></script>
   <script src="mawaqit-times.js"></script>
