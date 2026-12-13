@@ -5220,4 +5220,12 @@ body{--ios-bg:#f2f2f7}
 #log #logList .payrow .markpaid{font-weight:600}
 #log #logList .payrow .record .recordmain small{white-space:normal;overflow:visible;text-overflow:clip}
 @media (max-width:380px){#log .log-chips{gap:5px}#log .log-chips button{min-height:34px;padding:0 9px;font-size:13px}}
-:root{--css-ver:280}
+#recordDialog #recordTitle{font-weight:600;letter-spacing:-.2px}
+#recordDialog[data-mode="expense"] .carsum .cs-head h3{font-weight:600;color:#1b2b45;font-size:15px}
+#recordDialog[data-mode="expense"] .carsum .cs-card b,#recordDialog[data-mode="expense"] .carsum .cs-t b{font-weight:500}
+#recordDialog[data-mode="expense"] .carsum .cs-card span,#recordDialog[data-mode="expense"] .carsum .cs-t span{font-weight:500}
+#recordDialog[data-mode="expense"] .carsum .cs-card small,#recordDialog[data-mode="expense"] .carsum .cs-t small{font-weight:400;color:#7a869b}
+#recordDialog[data-mode="expense"] .carsum .cs-card b,#recordDialog[data-mode="expense"] .carsum .cs-t b{transition:opacity .2s}
+#recordDialog .typechips button{transition:transform .15s,background .2s}
+#recordDialog .typechips button:active{transform:scale(.96)}
+:root{--css-ver:281}
