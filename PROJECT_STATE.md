@@ -1,3 +1,7 @@
+## v1.284 — Next lesson card: transparent gear icon (cache v348)
+
+- The blue/purple tile behind the transmission icon on the Overview Next lesson card was removed: the gear icon and its MANUAL/AUTO label now sit directly on the card. Display only.
+
 ## v1.283 — Type weights unified and dead CSS removed (cache v347)
 
 - Font weights across the whole app collapsed to three steps (400 / 500 / 600; the old 650–900 values became 600), so headings and names no longer all look equally heavy.
