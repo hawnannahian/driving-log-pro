@@ -1,3 +1,12 @@
+## v1.288 — Log: calm, fresh look with smooth motion and swipe to mark paid (cache v353)
+
+- Owner-approved sample. Warm off-white page while the Log tab is open; softer tints, 24px radii, spring-style press feedback.
+- Greeting line under Add expense ("Good evening" + "N lessons still ahead" / "All lessons done" / "No lessons today").
+- Filters became a segmented track with a sliding white indicator; order Today, All, Unpaid, Expenses, Lessons, Paid, Courses (same data-lf values).
+- Summary card shows lesson value (counts up when it changes), Lessons done, Collected and Spent.
+- Swipe an unpaid lesson row left past ~80px to mark it paid: it programmatically clicks the existing Mark paid button (same markPaid path, no new accounting). A swipe never opens the record; a tap still does. Vertical scrolling is unaffected (touch-action: pan-y).
+- All motion is disabled under prefers-reduced-motion. No storage or data change.
+
 ## v1.287 — Log: light summary card, compact filter row (cache v352)
 
 - Owner-approved sample "A". Search field folds behind a round search button (tap to open; stays open while it has text); filters in one scrolling row next to it.
