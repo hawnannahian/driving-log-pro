@@ -1,3 +1,8 @@
+## v1.286 — Log page restored to v1.284 design (cache v350)
+
+- Owner preferred the previous Log design, so the v1.285 iOS redesign (PR #398) was reverted.
+- Kept from v1.285: "Expenses today" (inside Payment & expense totals) uses carSummary() for today; it previously counted completed lessons' fees as expenses. Regression test tests/log-expenses-today.test.js.
+
 ## v1.284 — Next lesson card: transparent gear icon (cache v348)
 
 - The blue/purple tile behind the transmission icon on the Overview Next lesson card was removed: the gear icon and its MANUAL/AUTO label now sit directly on the card. Display only.
