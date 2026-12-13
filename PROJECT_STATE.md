@@ -1,3 +1,7 @@
+## v1.282 — Expense sheet: compact car picker (cache v346)
+
+- In the expense sheet the two large gear-art tiles (84px) became a compact two-button row (36px icon, name, last odometer reading). Same buttons, same selection behaviour and data; smaller amount figure. Display only.
+
 ## v1.281 — Expense sheet: month summary follows the record's date (cache v345)
 
 - The "Expense · month" spending summary now uses the month of the record being edited (it always used today's month, so editing a November expense showed December). It refreshes when the date changes; the title says "Expense" like the category chip; amounts show two decimals; lighter type. Display only, no data change.
