@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-13 — v1.281: expense sheet summary month follows record date, two-decimal amount, lighter type. Display only. Tests run; real iPhone not tested.
+
 - 2026-12-13 — v1.280: Log chips fit two rows at ≤380px (CSS only). Tests run; real iPhone not tested.
 
 - 2026-12-12 — v1.279 (branch `claude/v1-279-log-demo`, not yet a PR): Log visual polish demo (road progress, navy button, inline Mark paid). Display only, no data change. Tests: unit tests run; real iPhone not tested.
