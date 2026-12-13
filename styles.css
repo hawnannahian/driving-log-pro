@@ -5219,4 +5219,5 @@ body{--ios-bg:#f2f2f7}
 #log .log-kpi small{font-weight:400;color:#7a869b}
 #log #logList .payrow .markpaid{font-weight:600}
 #log #logList .payrow .record .recordmain small{white-space:normal;overflow:visible;text-overflow:clip}
-:root{--css-ver:279}
+@media (max-width:380px){#log .log-chips{gap:5px}#log .log-chips button{min-height:34px;padding:0 9px;font-size:13px}}
+:root{--css-ver:280}
