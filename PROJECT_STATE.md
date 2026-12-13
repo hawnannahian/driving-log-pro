@@ -1,3 +1,11 @@
+## v1.285 — Log page iOS-style redesign (cache v349)
+
+- Full-width navy "Add expense" bar (58px, amber + tile) at the top; grey iOS search field; one horizontally scrolling filter row.
+- Today summary: Collected and Still owed as the two main figures; Done today, Hours today, Lesson value and Expenses today as plain rows. The road progress line and the "Payment & expense totals" disclosure were removed (their figures are now always visible).
+- New "Car expenses · <month>" group: Manual, Automatic and Combined spending for the current month with a split bar, using the existing carSummary() (same rule as the expense sheet's "All spending").
+- "Expenses today" now uses carSummary() for today. It previously summed the cost of every non-booking entry, which also counted completed lessons' fees as expenses.
+- Records list: lighter iOS rows, tinted 30px car tiles, smaller Mark paid pill. All IDs, filters, sort, search and Mark paid behaviour unchanged. No storage or data change.
+
 ## v1.284 — Next lesson card: transparent gear icon (cache v348)
 
 - The blue/purple tile behind the transmission icon on the Overview Next lesson card was removed: the gear icon and its MANUAL/AUTO label now sit directly on the card. Display only.
