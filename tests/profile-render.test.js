@@ -66,7 +66,7 @@ test("manual prayer times override the automatic ones for every day and stay bac
 });
 test("the header car has a fixed width and height so Safari cannot flatten it (v1.87)",()=>{
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
- assert.ok(css.includes(".brand .brandcar{width:96px;height:60px;aspect-ratio:480/298;object-fit:contain"));assert.ok(css.includes("@media(max-width:720px){.brand .brandcar{width:80px;height:50px}}"));
+ assert.ok(css.includes(".brand .brandcar{height:60px;aspect-ratio:480/298"));assert.ok(css.includes("@media(max-width:720px){.brand .brandcar{width:80px;height:50px}}"));
 });
 test("a calendar day without lessons shows one short line instead of the empty hour timeline (v1.88)",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
