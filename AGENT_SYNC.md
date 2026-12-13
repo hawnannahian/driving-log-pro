@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-13 — v1.283: unified font weights (400/500/600) and removed 1,159 provably dead CSS declarations (identical-selector duplicates). Computed-style comparison before/after: 0 differences on 6 tabs x 2 widths. Real iPhone not tested.
+
 - 2026-12-13 — v1.282: expense sheet car picker is a compact row instead of two big tiles (CSS only). Tests run; real iPhone not tested.
 
 - 2026-12-13 — v1.281: expense sheet summary month follows record date, two-decimal amount, lighter type. Display only. Tests run; real iPhone not tested.

@@ -1,3 +1,9 @@
+## v1.283 — Type weights unified and dead CSS removed (cache v347)
+
+- Font weights across the whole app collapsed to three steps (400 / 500 / 600; the old 650–900 values became 600), so headings and names no longer all look equally heavy.
+- 1,159 CSS declarations that a later rule with the identical selector always overrode were removed (styles.css 396 KB → ~370 KB). Rules using :is/:where/:has/:not, rules inside @media/@supports, fallback declarations and custom properties were left untouched. Verified: computed styles of 15,228 elements across all six tabs at 402 and 320 px were identical before and after the removal.
+- Display only; no JavaScript, storage or data change.
+
 ## v1.282 — Expense sheet: compact car picker (cache v346)
 
 - In the expense sheet the two large gear-art tiles (84px) became a compact two-button row (36px icon, name, last odometer reading). Same buttons, same selection behaviour and data; smaller amount figure. Display only.
