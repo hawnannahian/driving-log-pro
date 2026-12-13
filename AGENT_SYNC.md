@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-13 — v1.288: Log calm/fresh restyle, sliding filter indicator, counting figures, swipe-left to mark paid (reuses .markpaid click). Display/interaction only; no data change. Real iPhone not tested — swipe feel needs owner check.
+
 - 2026-12-13 — v1.287: Log summary is a light card (lesson value, lessons done, spent today); search behind a toggle button; single-row filters. Display only. Real iPhone not tested.
 
 - 2026-12-13 — v1.286: reverted the v1.285 Log redesign (owner preferred v1.284). Kept only the Expenses-today fix (carSummary, lesson fees no longer counted). Real iPhone not tested.
