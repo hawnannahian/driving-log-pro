@@ -1,3 +1,9 @@
+## v1.287 — Log: light summary card, compact filter row (cache v352)
+
+- Owner-approved sample "A". Search field folds behind a round search button (tap to open; stays open while it has text); filters in one scrolling row next to it.
+- Summary card: date, today's lesson value as the large figure, and two pills — lessons done and money spent today. Road progress line and the Payment & expense totals disclosure removed; Collected, Outstanding and Hours elements kept hidden for compatibility (still computed).
+- Schedule heading simplified (count hidden, Sort as a text button). Display only; no data change.
+
 ## v1.286 — Log page restored to v1.284 design (cache v350)
 
 - Owner preferred the previous Log design, so the v1.285 iOS redesign (PR #398) was reverted.

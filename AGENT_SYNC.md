@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-13 — v1.287: Log summary is a light card (lesson value, lessons done, spent today); search behind a toggle button; single-row filters. Display only. Real iPhone not tested.
+
 - 2026-12-13 — v1.286: reverted the v1.285 Log redesign (owner preferred v1.284). Kept only the Expenses-today fix (carSummary, lesson fees no longer counted). Real iPhone not tested.
 
 - 2026-12-13 — v1.284: Next lesson card gear icon has no coloured tile (CSS only). Real iPhone not tested.
