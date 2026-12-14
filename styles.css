@@ -5192,4 +5192,47 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-route .rt-stop.dn .rt-pin{background:#fff;border-color:#2c8a63}
 @media(max-width:380px){#log .log-route .rt-road,#log .log-route .rt-done{left:14px;width:12px}#log .log-route .rt-road:before{left:5px}#log .log-route .rt-car{left:4px;width:28px;height:28px;margin-top:-14px}#log .log-route .rt-pin{left:15px;width:10px;height:10px;margin-top:-5px}#log .log-route .rt-stop{padding-left:36px}#log .log-route .rt-tm{width:40px;font-size:14px}#log .log-route .rt-stop .record{padding-right:6px!important}#log .log-route .rt-stop .recordvalue{font-size:14px}#log .log-route .rt-stop .payrow .markpaid{padding:0 8px!important;font-size:12px!important;margin-right:10px}}
 @media(max-width:380px){#log #logList .log-route .rt-stop .payrow .markpaid{padding:0 8px!important;font-size:12px!important;margin-right:8px!important;height:28px!important;min-height:28px!important}#log #logList .log-route .rt-stop .payrow .record .recordvalue{font-size:14px;padding-right:6px}}
-:root{--css-ver:293}
+/* v1.294 Expense sheet: calm iOS form */
+#recordDialog .amt-quick,#recordDialog .car-mini{display:none}
+#recordDialog[data-mode="expense"]:not([data-view="history"]) .amt-quick{display:flex;justify-content:center;gap:6px;margin:-4px 0 4px}
+#recordDialog[data-mode="expense"]:not([data-view="history"]) .car-mini{display:block}
+#recordDialog[data-mode="expense"]:not([data-view="history"]) #carSum{display:none!important}
+#recordDialog[data-mode="expense"][open]{background:#f6f5f1}
+#recordDialog[data-mode="expense"] .dialoghead,#recordDialog[data-mode="expense"] form{background:#f6f5f1}
+#recordDialog[data-mode="expense"] #recordTitle{font-size:17px!important;font-weight:600!important;letter-spacing:0}
+#recordDialog[data-mode="expense"] #typeChips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:#ecebe5}
+#recordDialog[data-mode="expense"] #typeChips button{flex-direction:column;gap:3px;min-height:54px;height:auto;padding:6px 0!important;border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;color:#7a766a!important;font-size:12px!important;font-weight:400}
+#recordDialog[data-mode="expense"] #typeChips button .chip-ico{width:20px;height:20px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:currentColor!important;stroke:currentColor}
+#recordDialog[data-mode="expense"] #typeChips button.active,#recordDialog[data-mode="expense"] #typeChips button[aria-pressed="true"]{background:#fff!important;color:#14233b!important;font-weight:600}
+#recordDialog[data-mode="expense"] #amountHero{background:transparent!important;border:0!important;box-shadow:none!important;padding:14px 0 6px!important}
+#recordDialog[data-mode="expense"] #amountHero .costfield{color:#8a8577!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important}
+#recordDialog[data-mode="expense"] #amountHero .costfield input{color:#14233b!important;font-size:46px!important;font-weight:600!important;letter-spacing:-.03em;background:transparent!important;border:0!important;box-shadow:none!important}
+#recordDialog[data-mode="expense"] #amountHero:after,#recordDialog[data-mode="expense"] #amountHero .costfield:after{display:none!important}
+#recordDialog[data-mode="expense"] .amt-quick button{height:32px;min-height:32px;padding:0 14px;border:0;border-radius:16px;background:#ecebe5;color:#5d5a50;font-size:14px;font-weight:500;box-shadow:none}
+#recordDialog[data-mode="expense"] .amt-quick button:active{transform:scale(.95)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{min-height:58px;border:1.5px solid transparent!important;background:#fff!important;border-radius:14px}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt{width:36px!important;height:36px!important;border-radius:11px;display:grid;place-items:center;background:#e9f0fd!important;color:#2f63d6;box-shadow:none!important}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt.automatic{background:#f1ecfb!important;color:#7650c4}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt.on{border-color:#2f63d6!important;background:#fff!important}
+#recordDialog[data-mode="expense"][data-car="automatic"] #vehCard .veh-opt.on{border-color:#7650c4!important;background:#fff!important}
+#recordDialog[data-mode="expense"] .car-mini{border-radius:14px;background:#fff;padding:10px 14px 12px}
+#recordDialog[data-mode="expense"] .car-mini .cm-title{margin:0 0 8px;font-size:12px;color:#8a8577;text-transform:uppercase;letter-spacing:.03em}
+#recordDialog[data-mode="expense"] .car-mini .cm-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b5a52}
+#recordDialog[data-mode="expense"] .car-mini .cm-car{display:flex;align-items:center;gap:6px;flex:none}
+#recordDialog[data-mode="expense"] .car-mini .cm-car span:not(.cm-ico){display:grid;line-height:1.2}
+#recordDialog[data-mode="expense"] .car-mini .cm-car.automatic span:not(.cm-ico){text-align:right}
+#recordDialog[data-mode="expense"] .car-mini .cm-car b{font-size:14px;font-weight:600;color:#14233b;font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"] .car-mini .cm-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#e9f0fd;color:#2f63d6;flex:none}
+#recordDialog[data-mode="expense"] .car-mini .automatic .cm-ico{background:#f1ecfb;color:#7650c4}
+#recordDialog[data-mode="expense"] .car-mini .cm-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#recordDialog[data-mode="expense"] .car-mini .cm-bar{flex:1;min-width:30px;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ecebe5}
+#recordDialog[data-mode="expense"] .car-mini .cm-bar i{display:block;height:100%;transition:width .5s ease}
+#recordDialog[data-mode="expense"] .car-mini .cm-bar i.manual{background:#2f63d6}#recordDialog[data-mode="expense"] .car-mini .cm-bar i.automatic{background:#7650c4}
+#recordDialog[data-mode="expense"] .record-panel,#recordDialog[data-mode="expense"] .record-comment-field,#recordDialog[data-mode="expense"] .cat-fields{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+#recordDialog[data-mode="expense"] #saveRecord{background:#14233b!important;border-color:#14233b!important;color:#fff!important;border-radius:16px!important;box-shadow:none!important}
+#recordDialog[data-mode="expense"] #deleteRecord{background:transparent!important;border:0!important;box-shadow:none!important;color:#c2410c!important;font-weight:500}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt.on:has(.vt.automatic){border-color:#7650c4!important}
+#recordDialog[data-mode="expense"] .odo-live{background:#f6f5f1!important;border:0!important;box-shadow:none!important}
+@media(max-width:380px){#recordDialog[data-mode="expense"] #typeChips button{font-size:11px!important}}
+:root{--css-ver:294}

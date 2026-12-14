@@ -1,3 +1,8 @@
+## v1.294 — Expense sheet: calm iOS form (cache v359)
+
+- Owner-approved sample. Expense mode of the record sheet: cream background, segmented type picker, plain large amount (no tinted card), quick amount buttons 20/40/60 € (set the amount field and fire input/change), car picker uses the app's own Manual/Automatic car symbols (tagSvg) instead of the 3D gear images, a one-line "<type> · <month>" Manual vs Automatic summary with symbols, labels and split bar (the full summary card remains in History), navy Save and a red text Delete.
+- Same fields, IDs, calculations and saving; display only. No data change.
+
 ## v1.293 — Log Today as a route (cache v358)
 
 - Owner-approved sample. With the Today filter (and no search), today's lessons are drawn as stops on a road in start-time order: pins coloured by car (Manual blue, Automatic purple, done green), a green stretch over finished lessons, and a yellow car at the first lesson not yet done (green car when all are done). Each stop keeps the normal record row, so tap, Mark paid and swipe-to-pay work as before; the date is dropped from the row's detail line.
