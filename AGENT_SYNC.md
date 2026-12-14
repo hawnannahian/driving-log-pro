@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.296: expense History redesign (#expSum via fillExpSum, expHistoryHTML grouped rows with data-record). Display only. Real iPhone not tested.
+
 - 2026-12-14 — v1.295: fillVehMonth() puts per-car month spending in #vehCard buttons; #carMini is now a footer line + History link. Display only. Real iPhone not tested.
 
 - 2026-12-14 — v1.294: expense sheet restyle (quick amounts, tagSvg car icons in vehCard, #carMini one-line summary; #carSum only in History). Display only. Real iPhone not tested.

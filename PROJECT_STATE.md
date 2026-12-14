@@ -1,3 +1,9 @@
+## v1.296 — Expense history: category summary and grouped list (cache v361)
+
+- Owner-approved sample. History view of the expense sheet: a summary card (month / all-time switch reusing carSumRange) with the total of all categories, a category bar and rows (Fuel, Insurance, Maintenance, Other, Refund), and Manual vs Automatic totals with the app's car symbols. Same carSummary() numbers as before.
+- The list is grouped ("This week", "Earlier this month", then by month) in one card per group; each row shows the record's own title (detail title/provider/... or note, else the type), a car dot, day and fuel details, amount and a chevron. Tapping a row opens it (no separate Edit button). "More" still loads older records.
+- The old Manual/Automatic/Combined card is hidden in History. Display only; no data change.
+
 ## v1.295 — Expense sheet: month spending inside each car button (cache v360)
 
 - Owner-approved sample. The one-line car summary card was removed; each car button now shows "<type> · <month>" and that car's spending (carSummary filtered by vehicle), with a pop-in tick on the selected car. A footer line shows both cars' total and a "History ›" link (opens the existing History view with the full summary). Display only; no data change.

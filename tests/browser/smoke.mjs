@@ -35,8 +35,8 @@ for(const [w,h] of [[390,844],[320,568]]){
   await page.evaluate(()=>newRecord());await page.waitForTimeout(200);await overflow("new record");await page.evaluate(()=>document.getElementById("recordDialog").close());
   await page.waitForTimeout(300);await page.evaluate(()=>newExpense());await page.evaluate(()=>{const d=document.getElementById("recordDialog");if(!d.open)d.showModal();});await page.waitForTimeout(300);await overflow("new expense");
   await page.click("#expHistoryBtn");await page.waitForTimeout(200);await overflow("expense history");
-  if(!(await page.isVisible("#expenseHistoryList .record"))||await page.isVisible("#saveRecord"))failures.push(`[${w}] history view wrong`);
-  await page.click("#expenseHistoryList .record");await page.waitForTimeout(300);
+  if(!(await page.isVisible("#expenseHistoryList [data-record]"))||await page.isVisible("#saveRecord"))failures.push(`[${w}] history view wrong`);
+  await page.click("#expenseHistoryList [data-record]");await page.waitForTimeout(300);
   if((await page.textContent("#saveRecord"))!=="Save changes"||!(await page.isVisible("#fCost"))||(await page.getAttribute("#recordDialog","data-mode"))!=="expense")failures.push(`[${w}] Edit from history did not open the record`);
   await page.evaluate(()=>document.getElementById("recordDialog").close());
   await ctx.close();

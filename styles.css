@@ -4445,7 +4445,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .record-panel{border-radius:16px}
 #recordDialog[data-mode="expense"] .dialogactions{display:flex;gap:10px;background:#f3f5f9}
 #recordDialog[data-mode="expense"] #saveRecord{flex:1;min-height:54px;font-size:16px}
-#recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#carSum):not(#expenseHistory),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
+#recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#carSum):not(#expenseHistory):not(#expSum),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
 #recordDialog[data-mode="expense"][data-view="history"] .exp-history-btn{grid-column:1;justify-self:start}
 #recordDialog[data-mode="expense"][data-view="history"] #expenseHistory{display:block}
 #recordDialog[data-mode="expense"] #expenseHistoryList .record::after{content:"Edit";flex:none;align-self:center;padding-left:10px;color:var(--acc);font-weight:600}
@@ -5255,4 +5255,44 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo small{display:inline!important}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{top:6px;right:auto;left:38px;width:18px;height:18px;font-size:11px;box-shadow:0 0 0 2px #fff}
 @media(max-width:380px){#recordDialog[data-mode="expense"] #vehCard .veh-opt{padding:10px!important;column-gap:8px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt{width:32px!important;height:32px!important}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{left:32px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small{font-size:11px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo{flex-direction:column;align-items:flex-start;gap:1px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo b{font-size:16px}}
-:root{--css-ver:295}
+/* v1.296 Expense history: category summary + grouped list */
+#recordDialog .exp-sum{display:none}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-sum{display:block;background:#fff;border-radius:20px;padding:12px 16px 16px}
+#recordDialog[data-mode="expense"][data-view="history"] #carSum,#recordDialog[data-mode="expense"][data-view="history"] .expense-history-head{display:none!important}
+#recordDialog[data-mode="expense"][data-view="history"] .es-seg{display:grid;grid-template-columns:1fr 1fr;background:#ecebe5;border-radius:10px;padding:2px;margin-bottom:12px}
+#recordDialog[data-mode="expense"][data-view="history"] .es-seg button{min-height:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:#7a766a;font-size:13px;box-shadow:none}
+#recordDialog[data-mode="expense"][data-view="history"] .es-seg button[aria-pressed="true"]{background:#fff;color:#14233b;font-weight:600}
+#recordDialog[data-mode="expense"][data-view="history"] .es-lbl{margin:0;font-size:13px;color:#8a8577}
+#recordDialog[data-mode="expense"][data-view="history"] .es-total{display:block;margin:2px 0 12px;font-size:34px;font-weight:600;letter-spacing:-.02em;color:#14233b;font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"][data-view="history"] .es-bar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:10px;background:#ecebe5}
+#recordDialog[data-mode="expense"][data-view="history"] .es-bar i{display:block;height:100%;border-radius:2px}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cat{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cat em{width:10px;height:10px;border-radius:3px;flex:none}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cat span{flex:1;color:#5b5a52}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cat b{font-weight:600;color:#14233b;font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"][data-view="history"] .es-empty{margin:4px 0;font-size:14px;color:#8a8577}
+#recordDialog[data-mode="expense"][data-view="history"] .Fuel{--ec:#e0a10f;--eb:#fbf1dc}#recordDialog[data-mode="expense"][data-view="history"] .Insurance{--ec:#2c8a63;--eb:#e6f3ec}#recordDialog[data-mode="expense"][data-view="history"] .Repair{--ec:#b45309;--eb:#f8eadf}#recordDialog[data-mode="expense"][data-view="history"] .OtherExpense{--ec:#8a8577;--eb:#efeff4}#recordDialog[data-mode="expense"][data-view="history"] .Refund{--ec:#6d7891;--eb:#eef0f5}
+#recordDialog[data-mode="expense"][data-view="history"] .es-bar i,#recordDialog[data-mode="expense"][data-view="history"] .es-cat em{background:var(--ec,#a19c8e)}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cars{display:flex;gap:8px;margin-top:10px;padding-top:12px;border-top:.5px solid #eeece6}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cars>div{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#8a8577}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cars span:not(.es-ico){display:grid}
+#recordDialog[data-mode="expense"][data-view="history"] .es-cars b{font-size:15px;font-weight:600;color:#14233b;font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"][data-view="history"] .es-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:#e9f0fd;color:#2f63d6}
+#recordDialog[data-mode="expense"][data-view="history"] .automatic .es-ico{background:#f1ecfb;color:#7650c4}
+#recordDialog[data-mode="expense"][data-view="history"] .es-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#recordDialog[data-mode="expense"][data-view="history"] .expense-history{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#recordDialog[data-mode="expense"][data-view="history"] .er-day{margin:16px 6px 6px;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#8a8577}
+#recordDialog[data-mode="expense"][data-view="history"] .er-group{background:#fff;border-radius:18px;overflow:hidden}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:0;border-radius:0;background:#fff;text-align:left;box-shadow:none;color:#14233b;transition:background .2s}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-row:active{background:#faf9f6}
+#recordDialog[data-mode="expense"][data-view="history"] .exp-row+.exp-row:before{content:"";position:absolute;left:60px;right:0;top:0;border-top:.5px solid #eeece6}
+#recordDialog[data-mode="expense"][data-view="history"] .er-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--eb,#efeff4);color:var(--ec,#5b5a52)}
+#recordDialog[data-mode="expense"][data-view="history"] .er-ic svg{width:19px;height:19px}
+#recordDialog[data-mode="expense"][data-view="history"] .er-main{flex:1;min-width:0;display:grid}
+#recordDialog[data-mode="expense"][data-view="history"] .er-main b{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recordDialog[data-mode="expense"][data-view="history"] .er-main small{display:flex;align-items:center;gap:5px;font-size:12px;color:#a19c8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recordDialog[data-mode="expense"][data-view="history"] .er-dot{width:7px;height:7px;border-radius:4px;flex:none;background:#2f63d6}
+#recordDialog[data-mode="expense"][data-view="history"] .er-dot.automatic{background:#7650c4}
+#recordDialog[data-mode="expense"][data-view="history"] .er-v{flex:none;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+#recordDialog[data-mode="expense"][data-view="history"] .er-cv{flex:none;color:#c7c4ba;font-size:16px}
+:root{--css-ver:296}
