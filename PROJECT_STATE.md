@@ -1,3 +1,8 @@
+## v1.291 — Fuel report: lesson hours done per car (cache v356)
+
+- New row "Lesson hours done" above "Fuel cost per lesson hour" (the same hours that figure already divided by: completed lessons only, via totals()). With "All" selected and more than one car, a split bar and legend show hours per car (Manual blue, Automatic purple).
+- Display only; no calculation or data change.
+
 ## v1.290 — Fuel report: earlier odometer reading as start point (cache v355)
 
 - Owner-approved calculation change. When a car has exactly one odometer reading in the selected period, consumption, distance and fuel cost per km now use the last reading before the period as the start point, plus the fill-ups bought between that reading and the period (that fuel was driven in the period). Before, a car with only one reading inside the period showed "add 1 more odometer reading" even when older readings existed.

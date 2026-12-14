@@ -874,7 +874,10 @@ function renderFuel(rep){
  const put=(id,v)=>{$(id).textContent=v||"–";const row=$(id).closest("#fuelHero p");if(row)row.classList.toggle("hidden",!v);const fr=$(id).closest("#fuelRows>div");if(fr)fr.classList.toggle("fr-empty",!v);};
  $("fuelHeroLabel").textContent="Fuel cost · "+when;put("rFuelCost",euro(cost));$("fuelLitresLabel").textContent=missing.length?"Recorded litres":"Litres";
  put("rLitres",ls.some?num(ls.L,"L"):"");put("rPricePerL",ls.price?euro(ls.price)+"/L":"");put("rL100",ls.l100?num(ls.l100,"L/100 km"):"");$("rKmPerL").textContent=ls.kmL&&ls.l100?num(ls.kmL,"km per litre"):"";
- put("rKm",km?`${Math.round(km.dist).toLocaleString("pt-PT")} km`:"");put("rFuelKm",km?euro(km.perKm):"");put("rFuelHour",cost>0&&hrs>0?euro(cost/hrs):"");
+ put("rKm",km?`${Math.round(km.dist).toLocaleString("pt-PT")} km`:"");put("rFuelKm",km?euro(km.perKm):"");put("rFuelHour",cost>0&&hrs>0?euro(cost/hrs):"");put("rFuelHours",hrs>0?num(hrs,"h"):"");
+ {const split=fuelCar?[]:cars.map(v=>({v,h:totals(list.filter(e=>vehId(e)===v.id)).hours})).filter(x=>x.h>0),show=split.length>1;$("fuelHoursSplit").classList.toggle("hidden",!show);
+  const bar=$("fuelHoursBar"),leg=$("fuelHoursLegend");bar.replaceChildren();leg.replaceChildren();
+  if(show)for(const {v,h} of split){const t=/auto/i.test(v.transmission||"")?"automatic":"manual",i=document.createElement("i");i.className=t;i.style.width=(h/hrs*100)+"%";bar.append(i);const s=document.createElement("span");s.className=t;s.append(document.createElement("em"),v.name+" ");const b=document.createElement("b");b.textContent=num(h,"h");s.append(b);leg.append(s);}}
  const empty=!fills.length;["fuelHero","fuelRows"].forEach(id=>$(id).classList.toggle("hidden",empty));$("fuelEmpty").classList.toggle("hidden",!empty);
  $("fuelEmptyTitle").textContent=`No ${fuelCar?cars.find(v=>v.id===fuelCar).name+" ":""}fuel added · ${when}`;
  $("fuelTodo").classList.toggle("hidden",empty||!(todo.length||missing.length));$("fuelTodoList").innerHTML=todo.map(t=>`<li>${esc(t)}</li>`).join("");
