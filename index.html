@@ -312,12 +312,11 @@
       <section class="fuelview" data-rview="fuel" id="fuelCard" aria-label="Fuel">
         <div class="fuel-cars" id="fuelCars" role="group" aria-label="Car"></div>
         <div class="fuel-hero" id="fuelHero"><span id="fuelHeroLabel">Fuel cost</span><strong id="rFuelCost">–</strong><div><p><span id="fuelLitresLabel">Litres</span><b id="rLitres">–</b></p><p><span>Average price</span><b id="rPricePerL">–</b></p></div></div>
-        <div class="fuel-todo hidden" id="fuelTodo"><h3>Finish your fuel data</h3><ul id="fuelTodoList"></ul><h4 id="fuelMissingTitle"></h4><div id="fuelMissing"></div></div>
+        <div class="fuel-todo hidden" id="fuelTodo"><div class="ft-head" id="fuelTodoHead"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 3.5-5"/><circle cx="12" cy="16" r="1.2"/></svg><div><h3>Odometer reading needed</h3><ul id="fuelTodoList"></ul></div></div><h4 id="fuelMissingTitle"></h4><div id="fuelMissing"></div></div>
         <div class="fuelrows" id="fuelRows">
-          <div><span>Consumption</span><b id="rL100">–</b></div>
-          <div><span>Distance per litre</span><b id="rKmPerL">–</b></div>
+          <div><span>Consumption</span><b><span id="rL100">–</span><small id="rKmPerL"></small></b></div>
           <div><span>Distance (odometer)</span><b id="rKm">–</b></div>
-          <div><span>Fuel cost per km</span><b id="rFuelKm">–</b></div>
+          <div><span>Fuel cost per km<small>Fuel used between odometer readings</small></span><b id="rFuelKm">–</b></div>
           <div><span>Fuel cost per lesson hour</span><b id="rFuelHour">–</b></div>
         </div>
         <div class="fuel-empty hidden" id="fuelEmpty"><b id="fuelEmptyTitle"></b><p>Add a fill-up with litres and odometer to see your costs.</p></div>

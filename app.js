@@ -868,9 +868,9 @@ function renderFuel(rep){
  const list=fuelCar?rep.filter(e=>vehId(e)===fuelCar):rep,fills=list.filter(e=>e.type==="Fuel"),cost=fills.reduce((a,e)=>a+Number(e.cost||0),0),hrs=totals(list).hours,todo=fuelTodoFor(list),missing=fills.filter(e=>!(Number(e.litres)>0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  // In "All", combined distance and consumption would silently leave out a car with incomplete readings.
  const km=todo.length?null:kmStats(list),ls=litreStats(list,km),sel=$("periodValue"),when=$("period").value==="all"?"All time":sel.options[sel.selectedIndex]?.text||"",num=(n,u)=>n.toLocaleString("pt-PT",{maximumFractionDigits:1})+" "+u;
- const put=(id,v)=>{$(id).textContent=v||"–";const row=$(id).closest("#fuelRows>div,#fuelHero p");if(row)row.classList.toggle("hidden",!v);};
+ const put=(id,v)=>{$(id).textContent=v||"–";const row=$(id).closest("#fuelHero p");if(row)row.classList.toggle("hidden",!v);const fr=$(id).closest("#fuelRows>div");if(fr)fr.classList.toggle("fr-empty",!v);};
  $("fuelHeroLabel").textContent="Fuel cost · "+when;put("rFuelCost",euro(cost));$("fuelLitresLabel").textContent=missing.length?"Recorded litres":"Litres";
- put("rLitres",ls.some?num(ls.L,"L"):"");put("rPricePerL",ls.price?euro(ls.price)+"/L":"");put("rL100",ls.l100?num(ls.l100,"L/100 km"):"");put("rKmPerL",ls.kmL?num(ls.kmL,"km/L"):"");
+ put("rLitres",ls.some?num(ls.L,"L"):"");put("rPricePerL",ls.price?euro(ls.price)+"/L":"");put("rL100",ls.l100?num(ls.l100,"L/100 km"):"");$("rKmPerL").textContent=ls.kmL&&ls.l100?num(ls.kmL,"km per litre"):"";
  put("rKm",km?`${Math.round(km.dist).toLocaleString("pt-PT")} km`:"");put("rFuelKm",km?euro(km.perKm):"");put("rFuelHour",cost>0&&hrs>0?euro(cost/hrs):"");
  const empty=!fills.length;["fuelHero","fuelRows"].forEach(id=>$(id).classList.toggle("hidden",empty));$("fuelEmpty").classList.toggle("hidden",!empty);
  $("fuelEmptyTitle").textContent=`No ${fuelCar?cars.find(v=>v.id===fuelCar).name+" ":""}fuel added · ${when}`;
