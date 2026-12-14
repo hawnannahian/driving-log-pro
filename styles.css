@@ -5137,4 +5137,16 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #fuelCard .fuelrows>div>b small:empty{display:none}
 #fuelCard .fuelrows>div>b{text-align:right}
 #fuelCard .fuelrows>div>b>span{color:inherit;font:inherit}
-:root{--css-ver:290}
+/* v1.291 Fuel report: lesson hours per car */
+#fuelCard .fuelrows>.fh-split{display:block;padding:0 0 13px;min-height:0}
+#fuelCard .fuelrows>div:has(+.fh-split:not(.hidden)){border-bottom:0}
+#fuelCard .fuelrows>.fh-split.hidden{display:none}
+#fuelCard .fh-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#edf0f5}
+#fuelCard .fh-bar i{display:block;height:100%}
+#fuelCard .fh-bar i.manual,#fuelCard .fh-legend .manual em{background:#2f63d6}
+#fuelCard .fh-bar i.automatic,#fuelCard .fh-legend .automatic em{background:#7650c4}
+#fuelCard .fh-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:8px;font-size:13px;color:#5b6478}
+#fuelCard .fh-legend span{display:flex;align-items:center;gap:6px}
+#fuelCard .fh-legend em{width:8px;height:8px;border-radius:4px;display:block}
+#fuelCard .fh-legend b{color:#14233b;font-weight:600}
+:root{--css-ver:291}

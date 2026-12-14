@@ -15,3 +15,8 @@ test("a car that already has two readings in the period is unchanged",()=>{
   const {withKmAnchors,kmStats}=make(entries),rep=[a1,a3];
   assert.equal(kmStats(withKmAnchors(rep,new Set(rep))).dist,466);
 });
+test("Fuel report shows lesson hours done and a per-car split",()=>{
+  const html=fs.readFileSync(__dirname+"/../index.html","utf8");
+  for(const id of ["rFuelHours","fuelHoursSplit","fuelHoursBar","fuelHoursLegend"])assert.ok(html.includes(`id="${id}"`),id);
+  assert.match(app,/put\("rFuelHours",hrs>0\?num\(hrs,"h"\):""\)/);
+});

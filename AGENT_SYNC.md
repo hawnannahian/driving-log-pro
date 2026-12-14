@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.291: Fuel report shows Lesson hours done (totals().hours, completed lessons) and a per-car split under All. Display only. Real iPhone not tested.
+
 - 2026-12-14 — v1.290: Fuel view kmStats uses withKmAnchors (last reading before the period + fills in between). Owner approved. Summary per-car table not changed. Real iPhone not tested.
 
 - 2026-12-13 — v1.289: Fuel report UI (steady rows, merged km/L, per-km hint, notice restyle). Display only. Open owner decision: let fuel consumption use the last odometer reading before the selected period as the start point. Real iPhone not tested.
