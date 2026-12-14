@@ -1,3 +1,7 @@
+## v1.297 — Log sort as one compact picker (cache v362)
+
+- Owner-approved sample. The "Sort" disclosure (summary + floating select, which looked broken when open) became a single blue native picker in the list heading showing the current order ("⇅ Latest first"). Same #logSort select and options. Hidden while the Today route is shown (always time-ordered); record count hidden at ≤380px. Display only.
+
 ## v1.296 — Expense history: category summary and grouped list (cache v361)
 
 - Owner-approved sample. History view of the expense sheet: a summary card (month / all-time switch reusing carSumRange) with the total of all categories, a category bar and rows (Fuel, Insurance, Maintenance, Other, Refund), and Manual vs Automatic totals with the app's car symbols. Same carSummary() numbers as before.
