@@ -1,3 +1,10 @@
+## v1.293 — Log Today as a route (cache v358)
+
+- Owner-approved sample. With the Today filter (and no search), today's lessons are drawn as stops on a road in start-time order: pins coloured by car (Manual blue, Automatic purple, done green), a green stretch over finished lessons, and a yellow car at the first lesson not yet done (green car when all are done). Each stop keeps the normal record row, so tap, Mark paid and swipe-to-pay work as before; the date is dropped from the row's detail line.
+- Today's expenses are listed under "Spent today" in the same card (new on the Today filter; other filters unchanged).
+- The small dashes beside the lessons ring are hidden (the route shows the same).
+- Display only; no data change.
+
 ## v1.292 — Log: lessons-today ring instead of greeting (cache v357)
 
 - Owner-approved sample B. The greeting ("Good morning" / "N lessons still ahead") was replaced by a progress ring (done/total of today's lessons), "N to go" / "All done" / "No lessons today", the next lesson's start time, and one small dash per lesson (up to 12). Display only.

@@ -5163,4 +5163,33 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-ring .lr-road i{width:14px;height:6px;border-radius:3px;background:#ecebe5}
 #log .log-ring .lr-road i.d{background:#2c8a63}
 @media (prefers-reduced-motion:reduce){#log .log-ring{animation:none}#log .log-ring .lr-fg{transition:none}}
-:root{--css-ver:292}
+/* v1.293 Log Today: lessons as stops on a road */
+#log .log-ring .lr-road{display:none}
+#log .log-route{position:relative;padding:6px 0}
+#log .log-route .rt-road{position:absolute;left:22px;top:18px;bottom:18px;width:16px;border-radius:8px;background:#2b3444}
+#log .log-route .rt-road:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;border-left:2px dashed #f5c04a}
+#log .log-route .rt-done{position:absolute;left:22px;top:18px;width:16px;height:0;border-radius:8px;background:#2c8a63;transition:height 1.1s var(--glide)}
+#log .log-route .rt-car{position:absolute;left:14px;top:18px;width:32px;height:32px;margin-top:-16px;border-radius:12px;background:#f5c04a;display:grid;place-items:center;z-index:3;transition:top 1.1s var(--glide)}
+#log .log-route .rt-car svg{width:18px;height:18px;fill:none;stroke:#14233b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#log .log-route .rt-car:after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid #f5c04a;opacity:0;animation:rtPing 2.2s ease-out 1.2s infinite}
+#log .log-route.alldone .rt-car{background:#2c8a63}#log .log-route.alldone .rt-car svg{stroke:#fff}#log .log-route.alldone .rt-car:after{display:none}
+@keyframes rtPing{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+#log .log-route .rt-stop{position:relative;display:flex;align-items:center;min-height:64px;padding-left:52px;animation:calmRise .55s var(--glide) backwards}
+#log .log-route .rt-stop+.rt-stop{border-top:.5px solid var(--calm-line)}
+#log .log-route .rt-stop+.rt-stop{border-image:linear-gradient(90deg,transparent 52px,var(--calm-line) 52px) 1}
+#log .log-route .rt-pin{position:absolute;left:24px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:6px;background:#fff;border:3px solid #2f63d6;z-index:2}
+#log .log-route .rt-stop.automatic .rt-pin{border-color:#7650c4}
+#log .log-route .rt-stop.dn .rt-pin{border-color:#2c8a63;background:#2c8a63}
+#log .log-route .rt-tm{flex:none;width:46px;font-size:15px;font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
+#log .log-route .rt-stop.dn .rt-tm{color:var(--calm-faint)}
+#log .log-route .rt-stop>.record,#log .log-route .rt-stop>.payrow{flex:1;min-width:0;border:0!important;background:transparent}
+#log .log-route .rt-stop .record{padding-left:4px!important;min-height:60px}
+#log .log-route .rt-stop .record .cartag{display:none!important}
+#log .log-route .rt-stop.dn .record .recordmain b{color:var(--calm-mute)}
+#log .rt-spent{border-top:.5px solid var(--calm-line);padding-top:4px}
+#log .rt-spent .rt-h{margin:8px 16px 0;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--calm-mute)}
+@media (prefers-reduced-motion:reduce){#log .log-route .rt-done,#log .log-route .rt-car{transition:none}#log .log-route .rt-car:after{animation:none}#log .log-route .rt-stop{animation:none}}
+#log .log-route .rt-stop.dn .rt-pin{background:#fff;border-color:#2c8a63}
+@media(max-width:380px){#log .log-route .rt-road,#log .log-route .rt-done{left:14px;width:12px}#log .log-route .rt-road:before{left:5px}#log .log-route .rt-car{left:4px;width:28px;height:28px;margin-top:-14px}#log .log-route .rt-pin{left:15px;width:10px;height:10px;margin-top:-5px}#log .log-route .rt-stop{padding-left:36px}#log .log-route .rt-tm{width:40px;font-size:14px}#log .log-route .rt-stop .record{padding-right:6px!important}#log .log-route .rt-stop .recordvalue{font-size:14px}#log .log-route .rt-stop .payrow .markpaid{padding:0 8px!important;font-size:12px!important;margin-right:10px}}
+@media(max-width:380px){#log #logList .log-route .rt-stop .payrow .markpaid{padding:0 8px!important;font-size:12px!important;margin-right:8px!important;height:28px!important;min-height:28px!important}#log #logList .log-route .rt-stop .payrow .record .recordvalue{font-size:14px;padding-right:6px}}
+:root{--css-ver:293}
