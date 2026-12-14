@@ -1,3 +1,7 @@
+## v1.298 — Fix: car month line leaked into the lesson sheet (cache v363)
+
+- Bug from v1.295: the "<type> · <month> amount" line inside each car button also rendered (unstyled, overlapping the car name) in the lesson "New record" sheet. It is now filled and shown only in expense mode. Regression test added.
+
 ## v1.297 — Log sort as one compact picker (cache v362)
 
 - Owner-approved sample. The "Sort" disclosure (summary + floating select, which looked broken when open) became a single blue native picker in the list heading showing the current order ("⇅ Latest first"). Same #logSort select and options. Hidden while the Today route is shown (always time-ordered); record count hidden at ≤380px. Display only.

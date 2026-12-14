@@ -5307,4 +5307,6 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-list-heading #logResultCount{text-overflow:clip}
 @media(max-width:380px){#log .log-list-heading #logResultCount{visibility:hidden}}
 #log .log-sort{margin-right:-4px}
-:root{--css-ver:297}
+/* v1.298: the per-car month line belongs to the expense sheet only */
+#recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
+:root{--css-ver:298}
