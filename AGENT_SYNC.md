@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.298: fix v1.295 regression — .veh-mo only in expense mode (fillVehMonth guard + CSS). Owner reported it from the lesson sheet.
+
 - 2026-12-14 — v1.297: Log sort is a compact native select (.log-sort label, #logSort unchanged). Display only. Real iPhone not tested.
 
 - 2026-12-14 — v1.296: expense History redesign (#expSum via fillExpSum, expHistoryHTML grouped rows with data-record). Display only. Real iPhone not tested.
