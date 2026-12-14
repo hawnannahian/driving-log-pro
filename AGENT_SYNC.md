@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.293: Log Today filter renders a route (placeLogRoute, ResizeObserver on #logList) plus "Spent today". Other filters unchanged. Display only. Real iPhone not tested.
+
 - 2026-12-14 — v1.292: Log greeting replaced by today-lessons ring (logToday, isDone). Display only. Real iPhone not tested.
 
 - 2026-12-14 — v1.291: Fuel report shows Lesson hours done (totals().hours, completed lessons) and a per-car split under All. Display only. Real iPhone not tested.
