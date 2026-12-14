@@ -3784,9 +3784,9 @@ body{--ios-bg:#f2f2f7}
 #logSettingsPanel .pr-t{flex:1;min-width:0}
 #logSettingsPanel .pr-t b{display:block;font-size:17px;font-weight:500}
 #logSettingsPanel .pr-t small{display:block;margin-top:1px;color:#6e6e73;font-size:13px;line-height:1.3}
-#logSettingsPanel .pr-row select,#logSettingsPanel .pr-row input[type=time],#logSettingsPanel .pr-row input[type=number]{width:auto;max-width:58%;min-height:36px;margin:0;padding:4px 10px;border:0;border-radius:8px;background:#f2f2f7;color:#1c1c1e;font:inherit;font-size:17px;font-weight:600;text-align:right;text-align-last:right;font-variant-numeric:tabular-nums}
+#logSettingsPanel .pr-row select,#logSettingsPanel .pr-row input[type=time],#logSettingsPanel .pr-row input[type=number],#logSettingsPanel .pr-row input[data-dec]{width:auto;max-width:58%;min-height:36px;margin:0;padding:4px 10px;border:0;border-radius:8px;background:#f2f2f7;color:#1c1c1e;font:inherit;font-size:17px;font-weight:600;text-align:right;text-align-last:right;font-variant-numeric:tabular-nums}
 #logSettingsPanel .pr-row select{color:#6e6e73;font-weight:500;background:transparent;padding-right:2px}
-#logSettingsPanel .pr-row input[type=number]{width:64px}
+#logSettingsPanel .pr-row input[type=number],#logSettingsPanel .pr-row input[data-dec]{width:64px}
 #logSettingsPanel .pr-in{display:flex;align-items:center;gap:6px;color:#6e6e73}
 #logSettingsPanel .pr-in em{font-style:normal;font-size:15px}
 #logSettingsPanel .pr-switch{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:51px;height:31px;margin:0;padding:0;border:0;border-radius:16px;background:#e5e5ea;transition:background .2s ease;cursor:pointer}
@@ -5123,4 +5123,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .payrow:active{background:#faf9f6}
 @media(max-width:380px){#log .log-hero{padding:16px!important}#log .log-hero .lh-stats{gap:6px}#log .log-hero .lh-stats>div{padding:9px 8px}#log .log-hero .lh-stats small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#log .log-hero .lh-stats b{font-size:15px;overflow:visible}#log .log-hero .lh-amt{font-size:38px}}
 @media(max-width:380px){#log .log-hero .lh-stats small{white-space:normal;overflow:visible;line-height:1.2}#log .log-hero .lh-stats>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}}
-:root{--css-ver:288}
+:root{--css-ver:289}

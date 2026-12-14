@@ -1,0 +1,22 @@
+// Decimal fields accept a comma and a dot (synthetic data). Run: node tests/browser/decimal-input.mjs
+import http from "node:http";import fs from "node:fs";import path from "node:path";import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);const {chromium}=require("playwright");
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"../..");
+const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".png":"image/png",".svg":"image/svg+xml"};
+const server=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return;}r.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(r);});
+await new Promise(r=>server.listen(0,r));const port=server.address().port;
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errs=[],fails=[];page.on("pageerror",e=>errs.push(e.message));page.on("dialog",d=>d.accept());
+await page.goto(`http://localhost:${port}/index.html`);await page.waitForTimeout(600);
+await page.evaluate(()=>{state.entries=[];state.students=[];state.courses=[];save();newExpense();});
+const type=async(id,text)=>{await page.fill("#"+id,"");await page.click("#"+id);await page.keyboard.type(text);return page.inputValue("#"+id);};
+const got={comma:await type("fLitres","33,62"),dot:await type("fLitres","33.62"),junk:await type("fLitres","1a2,3,4"),cost:await type("fCost","48,5"),km:await type("fKm","267103,5")};
+const exp={comma:"33.62",dot:"33.62",junk:"12.34",cost:"48.5",km:"267103.5"};
+for(const k of Object.keys(exp))if(got[k]!==exp[k])fails.push(`${k}: got ${got[k]} expected ${exp[k]}`);
+const types2=await page.evaluate(()=>["fCost","fRate","fLitres","fPPL","fKm","crManual","crAuto","receiveAmount","receiveRate","courseHours","coursePrice","courseFirstPayment","payAmount","sRate"].filter(i=>document.getElementById(i).type!=="text"));
+if(types2.length)fails.push("still type=number: "+types2.join(","));
+await page.evaluate(()=>{$("fCost").value="";$("fLitres").value="33.62";$("fType").value="Fuel";});await type("fCost","50,00");
+const saved=await page.evaluate(()=>{$("recordForm").dispatchEvent(new Event("submit",{cancelable:true}));const e=state.entries[state.entries.length-1];return e?{cost:e.cost,litres:e.litres}:null;});
+if(!saved||saved.cost!==50||saved.litres!==33.62)fails.push("saved "+JSON.stringify(saved));
+if(errs.length)fails.push("page errors: "+errs.join("|"));
+await browser.close();server.close();
+if(fails.length){console.error("DECIMAL INPUT FAIL\n"+fails.join("\n"));process.exit(1);}console.log("Decimal input OK: comma and dot accepted, junk dropped, saved as numbers.");

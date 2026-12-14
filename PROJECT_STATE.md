@@ -1,3 +1,8 @@
+## v1.289 — Decimal fields accept a comma (2026-12-14)
+- Owner on iPhone: could not type 33.62 in Litres — the keypad only offers a comma and `type="number"` fields drop it when the page language is not the phone's. The 14 money/decimal inputs (Amount, Litres, Price per litre, Odometer, Hourly rate, student rate, car default rates, receive amount/rate, course hours/price/first payment, course payment) are now `type="text"` with `inputmode="decimal"` and `data-dec`. A comma is turned into a dot as you type; other characters are dropped; one dot only. `num()` already read both. Course form and the Amount change handler now read through `num()`. Min/step attributes no longer apply; the save handlers already check amounts. Integer fields (minutes) unchanged. Settings rate rows keep their styling.
+- Not tested on a real iPhone.
+- Files: index.html, app.js, styles.css, sw.js (cache v354), tests, this file.
+
 ## v1.288 — Log: calm, fresh look with smooth motion and swipe to mark paid (cache v353)
 
 - Owner-approved sample. Warm off-white page while the Log tab is open; softer tints, 24px radii, spring-style press feedback.
