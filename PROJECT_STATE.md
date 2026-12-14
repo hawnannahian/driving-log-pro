@@ -1,3 +1,9 @@
+## v1.290 — Fuel report: earlier odometer reading as start point (cache v355)
+
+- Owner-approved calculation change. When a car has exactly one odometer reading in the selected period, consumption, distance and fuel cost per km now use the last reading before the period as the start point, plus the fill-ups bought between that reading and the period (that fuel was driven in the period). Before, a car with only one reading inside the period showed "add 1 more odometer reading" even when older readings existed.
+- Unchanged: cars with two or more readings in the period (same results as before); the hero fuel cost, litres and average price (period-only). Summary tab per-car table (carCostRows) unchanged.
+- New test tests/fuel-km-anchor.test.js. No stored data changed.
+
 ## v1.289 — Fuel report: steady rows and clearer missing-reading notice (cache v354)
 
 - Fuel rows no longer disappear when odometer data is missing; they show "–" in a muted colour, so the layout stays the same between cars.
