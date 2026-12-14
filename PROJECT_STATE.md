@@ -1,3 +1,7 @@
+## v1.292 — Log: lessons-today ring instead of greeting (cache v357)
+
+- Owner-approved sample B. The greeting ("Good morning" / "N lessons still ahead") was replaced by a progress ring (done/total of today's lessons), "N to go" / "All done" / "No lessons today", the next lesson's start time, and one small dash per lesson (up to 12). Display only.
+
 ## v1.291 — Fuel report: lesson hours done per car (cache v356)
 
 - New row "Lesson hours done" above "Fuel cost per lesson hour" (the same hours that figure already divided by: completed lessons only, via totals()). With "All" selected and more than one car, a split bar and legend show hours per car (Manual blue, Automatic purple).
