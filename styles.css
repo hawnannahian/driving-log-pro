@@ -5235,4 +5235,24 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt.on:has(.vt.automatic){border-color:#7650c4!important}
 #recordDialog[data-mode="expense"] .odo-live{background:#f6f5f1!important;border:0!important;box-shadow:none!important}
 @media(max-width:380px){#recordDialog[data-mode="expense"] #typeChips button{font-size:11px!important}}
-:root{--css-ver:294}
+/* v1.295 Expense sheet: month spending inside each car button */
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{position:relative;display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:10px;padding:12px!important;min-height:0!important;height:auto!important;transition:border-color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt:active{transform:scale(.97)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy b{font-weight:600!important}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding-top:9px;border-top:.5px solid #eeece6}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo small{font-size:12px;color:#8a8577;white-space:nowrap}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo b{font-size:17px;font-weight:600;color:#14233b;font-variant-numeric:tabular-nums;white-space:nowrap}
+#recordDialog[data-mode="expense"][data-view="history"] #vehCard .veh-opt .veh-mo{display:none}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{display:grid!important;position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:10px;place-items:center;background:#2f63d6;color:#fff;font-size:12px;line-height:1;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt:has(.vt.automatic) .veh-tick{background:#7650c4}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt.on .veh-tick{transform:scale(1)}
+#recordDialog[data-mode="expense"] .car-mini{display:flex!important;justify-content:space-between;align-items:center;background:transparent!important;padding:2px 4px!important}
+#recordDialog[data-mode="expense"][data-view="history"] .car-mini{display:none!important}
+#recordDialog[data-mode="expense"] .car-mini .cm-foot{margin:0;font-size:13px;color:#8a8577}
+#recordDialog[data-mode="expense"] .car-mini .cm-foot b{color:#14233b;font-weight:600}
+#recordDialog[data-mode="expense"] .car-mini .cm-hist{border:0;background:none;padding:6px 0;min-height:32px;color:#2f63d6;font-size:14px;box-shadow:none}
+@media (prefers-reduced-motion:reduce){#recordDialog[data-mode="expense"] #vehCard .veh-opt,#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{transition:none}}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo small{display:inline!important}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{top:6px;right:auto;left:38px;width:18px;height:18px;font-size:11px;box-shadow:0 0 0 2px #fff}
+@media(max-width:380px){#recordDialog[data-mode="expense"] #vehCard .veh-opt{padding:10px!important;column-gap:8px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt{width:32px!important;height:32px!important}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{left:32px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small{font-size:11px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo{flex-direction:column;align-items:flex-start;gap:1px}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo b{font-size:16px}}
+:root{--css-ver:295}

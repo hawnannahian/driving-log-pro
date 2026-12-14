@@ -1,3 +1,7 @@
+## v1.295 — Expense sheet: month spending inside each car button (cache v360)
+
+- Owner-approved sample. The one-line car summary card was removed; each car button now shows "<type> · <month>" and that car's spending (carSummary filtered by vehicle), with a pop-in tick on the selected car. A footer line shows both cars' total and a "History ›" link (opens the existing History view with the full summary). Display only; no data change.
+
 ## v1.294 — Expense sheet: calm iOS form (cache v359)
 
 - Owner-approved sample. Expense mode of the record sheet: cream background, segmented type picker, plain large amount (no tinted card), quick amount buttons 20/40/60 € (set the amount field and fire input/change), car picker uses the app's own Manual/Automatic car symbols (tagSvg) instead of the 3D gear images, a one-line "<type> · <month>" Manual vs Automatic summary with symbols, labels and split bar (the full summary card remains in History), navy Save and a red text Delete.
