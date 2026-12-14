@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.294: expense sheet restyle (quick amounts, tagSvg car icons in vehCard, #carMini one-line summary; #carSum only in History). Display only. Real iPhone not tested.
+
 - 2026-12-14 — v1.293: Log Today filter renders a route (placeLogRoute, ResizeObserver on #logList) plus "Spent today". Other filters unchanged. Display only. Real iPhone not tested.
 
 - 2026-12-14 — v1.292: Log greeting replaced by today-lessons ring (logToday, isDone). Display only. Real iPhone not tested.
