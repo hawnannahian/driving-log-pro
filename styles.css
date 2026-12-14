@@ -5123,4 +5123,18 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .payrow:active{background:#faf9f6}
 @media(max-width:380px){#log .log-hero{padding:16px!important}#log .log-hero .lh-stats{gap:6px}#log .log-hero .lh-stats>div{padding:9px 8px}#log .log-hero .lh-stats small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#log .log-hero .lh-stats b{font-size:15px;overflow:visible}#log .log-hero .lh-amt{font-size:38px}}
 @media(max-width:380px){#log .log-hero .lh-stats small{white-space:normal;overflow:visible;line-height:1.2}#log .log-hero .lh-stats>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}}
+/* v1.289 Fuel report: steady rows, clear missing-reading notice */
+#fuelCard .fuel-todo{border:0!important;border-left:0!important;border-radius:18px;background:#fff8e8;box-shadow:none;padding:14px 16px}
+#fuelCard .fuel-todo:before{display:none}
+#fuelCard .fuel-todo .ft-head{display:flex;gap:12px;align-items:flex-start}
+#fuelCard .fuel-todo .ft-head svg{flex:none;width:24px;height:24px;margin-top:1px;fill:none;stroke:#b7791f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fuelCard .fuel-todo h3{margin:0 0 2px;font-size:16px;font-weight:600;color:#4a3608}
+#fuelCard .fuel-todo ul{margin:0;padding:0;list-style:none}
+#fuelCard .fuel-todo li{margin:0;padding:0;font-size:14px;line-height:1.4;color:#6b4e12}
+#fuelCard .fuel-todo li:before{display:none}
+#fuelCard .fuelrows>div.fr-empty b{color:#a3abbb;font-weight:500}
+#fuelCard .fuelrows>div>b small,#fuelCard .fuelrows>div>span small{display:block;font-size:12px;font-weight:400;color:#8a93a6;margin-top:2px}
+#fuelCard .fuelrows>div>b small:empty{display:none}
+#fuelCard .fuelrows>div>b{text-align:right}
+#fuelCard .fuelrows>div>b>span{color:inherit;font:inherit}
 :root{--css-ver:289}

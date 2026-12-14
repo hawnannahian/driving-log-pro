@@ -1,3 +1,12 @@
+## v1.289 — Fuel report: steady rows and clearer missing-reading notice (cache v354)
+
+- Fuel rows no longer disappear when odometer data is missing; they show "–" in a muted colour, so the layout stays the same between cars.
+- "Distance per litre" row merged under Consumption as a small second line (same value).
+- "Fuel cost per km" has a hint: "Fuel used between odometer readings" (explains why it differs from the month's fuel cost).
+- "Finish your fuel data" became an "Odometer reading needed" notice with an icon; no bullet, no side stripe.
+- Known limitation (unchanged, owner decision pending): consumption/distance use only odometer readings inside the selected period, so a car with one reading this month shows "add 1 more" even if an earlier month has readings.
+- Display only; no calculation or data change.
+
 ## v1.289 — Decimal fields accept a comma (2026-12-14)
 - Owner on iPhone: could not type 33.62 in Litres — the keypad only offers a comma and `type="number"` fields drop it when the page language is not the phone's. The 14 money/decimal inputs (Amount, Litres, Price per litre, Odometer, Hourly rate, student rate, car default rates, receive amount/rate, course hours/price/first payment, course payment) are now `type="text"` with `inputmode="decimal"` and `data-dec`. A comma is turned into a dot as you type; other characters are dropped; one dot only. `num()` already read both. Course form and the Amount change handler now read through `num()`. Min/step attributes no longer apply; the save handlers already check amounts. Integer fields (minutes) unchanged. Settings rate rows keep their styling.
 - Not tested on a real iPhone.
