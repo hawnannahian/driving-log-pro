@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-14 — v1.290: Fuel view kmStats uses withKmAnchors (last reading before the period + fills in between). Owner approved. Summary per-car table not changed. Real iPhone not tested.
+
 - 2026-12-13 — v1.289: Fuel report UI (steady rows, merged km/L, per-km hint, notice restyle). Display only. Open owner decision: let fuel consumption use the last odometer reading before the selected period as the start point. Real iPhone not tested.
 
 - 2026-12-13 — v1.288: Log calm/fresh restyle, sliding filter indicator, counting figures, swipe-left to mark paid (reuses .markpaid click). Display/interaction only; no data change. Real iPhone not tested — swipe feel needs owner check.
