@@ -815,7 +815,11 @@ function render(){recomputeAlloc();doneByName={};state.entries.forEach(e=>{if(is
  $("logHoursToday").textContent=fmtH(logToday.reduce((sum,e)=>sum+hours(e),0))+" h";
  tweenEuro($("logRevenueToday"),logRevenue);
  tweenEuro($("logCollectedToday"),logCollected);
- {const h=new Date().getHours(),left=logToday.filter(e=>!isDone(e)).length;$("logGreet").textContent=h<12?"Good morning":h<18?"Good afternoon":"Good evening";$("logGreetSub").textContent=!logToday.length?"No lessons today":!left?"All lessons done. Well driven.":`${left} lesson${left===1?"":"s"} still ahead`;}
+ {const tot=logToday.length,done=logToday.filter(isDone).length,left=tot-done,C=2*Math.PI*19,nx=logToday.filter(e=>!isDone(e)).sort((x,y)=>String(x.start||"").localeCompare(String(y.start||"")))[0];
+  $("logRingArc").setAttribute("stroke-dasharray",`${tot?done/tot*C:0} ${C}`);$("logRingTxt").textContent=`${done}/${tot}`;
+  $("logRingLeft").textContent=!tot?"No lessons today":!left?"All done":`${left} to go`;$("logRingNext").textContent=nx&&nx.start?"Next "+nx.start:"";
+  const road=$("logRingRoad");road.replaceChildren();if(tot&&tot<=12)for(let k=0;k<tot;k++){const d=document.createElement("i");if(k<done)d.className="d";road.append(d);}
+  $("logRingLeft").closest(".log-ring").setAttribute("aria-label",`Today's lessons: ${done} of ${tot} done`);}
  $("logOutstandingToday").textContent=euro(logOutstanding);
  const todayISO=dateISO(new Date()),todays=lessonsOn(todayISO);
  const completedToday=todays.filter(isDone).length;

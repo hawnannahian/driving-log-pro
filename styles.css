@@ -5149,4 +5149,18 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #fuelCard .fh-legend span{display:flex;align-items:center;gap:6px}
 #fuelCard .fh-legend em{width:8px;height:8px;border-radius:4px;display:block}
 #fuelCard .fh-legend b{color:#14233b;font-weight:600}
-:root{--css-ver:291}
+/* v1.292 Log: today's lessons ring */
+#log .log-ring{display:flex;align-items:center;gap:14px;margin:16px 4px 14px;animation:calmRise .6s var(--glide) both}
+#log .log-ring svg{flex:none;width:46px;height:46px}
+#log .log-ring .lr-bg{fill:none;stroke:#ecebe5;stroke-width:5}
+#log .log-ring .lr-fg{fill:none;stroke:#2c8a63;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .8s var(--glide)}
+#log .log-ring text{font-size:13px;font-weight:600;fill:#14233b;font-family:inherit}
+#log .log-ring .lr-t{min-width:0}
+#log .log-ring .lr-t b{display:block;font-size:17px;font-weight:600;color:#14233b}
+#log .log-ring .lr-t span{font-size:13px;color:#8a8577}
+#log .log-ring .lr-t span:empty{display:none}
+#log .log-ring .lr-road{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto;max-width:45%}
+#log .log-ring .lr-road i{width:14px;height:6px;border-radius:3px;background:#ecebe5}
+#log .log-ring .lr-road i.d{background:#2c8a63}
+@media (prefers-reduced-motion:reduce){#log .log-ring{animation:none}#log .log-ring .lr-fg{transition:none}}
+:root{--css-ver:292}
