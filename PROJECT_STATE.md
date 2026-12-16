@@ -1,3 +1,12 @@
+## v1.299 — Startup performance (cache v364)
+
+- reports-dashboard.js, islamic-content.js and islamic.js are no longer loaded before the first screen. They load in order right after the page load event, or at once when Reports, Islamic or the Overview dua player is opened. The Reports dashboard is drawn the first time Reports is shown (render() already guards with typeof renderDashboard).
+- Layout reads during startup render (lesson progress centring, Log filter indicator, Log route) moved into requestAnimationFrame, so the browser no longer does an extra forced layout in the middle of rendering.
+- Header car image: decoding="async" and fetchpriority="low", so app.js gets the bandwidth first.
+- 173 dead CSS declarations removed (identical selector, always overridden later); computed styles of 15,594 elements on all six tabs at 402 and 320 px unchanged apart from sub-pixel mid-animation positions.
+- Measured with Chromium, 4x CPU slowdown, ~1.6 Mbps / 150 ms latency, 800 synthetic records: DOMContentLoaded ~3.5 s → ~2.85 s; first paint unchanged (~0.95 s); first long task ~480 ms → ~420 ms.
+- No data, accounting or visual change.
+
 ## v1.298 — Fix: car month line leaked into the lesson sheet (cache v363)
 
 - Bug from v1.295: the "<type> · <month> amount" line inside each car button also rendered (unstyled, overlapping the car name) in the lesson "New record" sheet. It is now filled and shown only in expense mode. Regression test added.

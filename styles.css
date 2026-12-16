@@ -515,7 +515,7 @@ input,textarea,[contenteditable="true"]{-webkit-tap-highlight-color:transparent}
 
 #log .log-heading .muted{font-size:13px}
 #log .log-action-row{gap:10px}
-#log .log-add{font-size:14px}
+
 
 
 #log .log-kpi{display:flex;min-width:0}
@@ -2498,7 +2498,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .brand small{opacity:.9}
 /* v1.66 — Log page compact controls and clearer iPhone hierarchy (no Log search field). */
 #log .log-extra-filter{min-width:0}
-#log .log-extra-filter summary{min-height:50px;border:1px solid #dfe6f0;border-radius:var(--radius-lg);background:var(--white);color:#1c2a43;font-size:14px;font-weight:600}
+#log .log-extra-filter summary{border-radius:var(--radius-lg)}
 #log .log-extra-filter summary:after{content:"⌄";font-size:18px;line-height:1;color:#42516b}
 #log .log-extra-filter[open] summary{border-color:#b9c9f5;background:var(--tint)}
 #log .log-extra-filter[open] select{top:54px;width:100%;min-height:48px;font-size:14px}
@@ -3605,8 +3605,7 @@ body.timing #overview #nextCard{display:none}
 #log .log-heading .muted{max-width:560px;line-height:1.55;color:#68758a}
 #log .log-menu-toggle{color:#243047}
 #log .log-action-row{margin-bottom:14px}
-#log .log-add{
-  min-height:44px;padding:11px 17px;letter-spacing:-.01em}
+#log .log-add{padding:11px 17px;letter-spacing:-.01em}
 #log .log-add:active{box-shadow:0 2px 7px rgba(255,194,26,.18)}
 #log .log-extra-filter summary:focus-visible,#log .log-payment-details summary:focus-visible,#log .log-add:focus-visible,#log .log-menu-toggle:focus-visible{
   outline:3px solid rgba(255,194,26,.42);outline-offset:2px}
@@ -4271,14 +4270,14 @@ body{--ios-bg:#f2f2f7}
 #log .log-chips::-webkit-scrollbar{display:none}
 #log .log-chips button{flex:none;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);cursor:pointer}
 
-#log .log-extra-filter summary{padding:6px 4px}
+
 
 #log .log-summary-title{text-transform:uppercase}
 #log .log-kpi{flex-direction:column;gap:2px}
 #log .log-kpi-icon{display:none}
 
 #log .log-kpi small{margin:0}
-#log .log-list-heading{margin:4px 0 8px}
+
 
 #log .loggroup{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px;color:var(--muted);font-size:13px}
 #log .loggroup b{font-size:13px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
@@ -4408,7 +4407,7 @@ body{--ios-bg:#f2f2f7}
 #log .log-summary-title{margin-bottom:2px}
 
 #log .log-list-heading h3{white-space:nowrap}
-#log .log-list-heading #logResultCount{white-space:nowrap;padding:5px 9px;font-size:11px}
+#log .log-list-heading #logResultCount{padding:5px 9px;font-size:11px}
 @media(max-width:420px){
 #log .payrow{flex-direction:column;gap:6px}
 #log .payrow .markpaid{min-height:42px;width:100%;border-radius:12px}
@@ -4419,7 +4418,7 @@ body{--ios-bg:#f2f2f7}
 /* v1.223 — clean expense sheet (owner-approved demo); last in the file so it wins over the earlier premium layer. */
 .exp-history-btn,.carsum{display:none}
 #recordDialog[data-mode="expense"]{--acc:#1a5fd0!important;--acc2:#1a5fd0!important;--acc-soft:#e8f0fc!important}
-#recordDialog[data-mode="expense"][open]{background:#f3f5f9}
+
 #recordDialog[data-mode="expense"] .dialoghead{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:4px;background:#f3f5f9;padding:14px 16px 10px}
 #recordDialog[data-mode="expense"] .rec-glyph,#recordDialog[data-mode="expense"] .rec-titles .eyebrow{display:none!important}
 #recordDialog[data-mode="expense"] .rec-titles{grid-column:2;grid-row:1;text-align:center}
@@ -4454,7 +4453,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .typechips button.hidden{display:none}
 #recordDialog[data-mode="expense"] .formgrid>.typechips{min-height:max-content}
 #recordDialog[data-mode="expense"] .expense-history-head{display:none}
-#recordDialog[data-mode="expense"][data-view="history"] .expense-history{border-top:0;margin:0;padding:0}
+#recordDialog[data-mode="expense"][data-view="history"] .expense-history{border-top:0;margin:0}
 #recordDialog[data-mode="expense"] .formgrid{grid-auto-rows:max-content}
 #recordDialog[data-mode="expense"] .formgrid>*{flex-shrink:0}
 #recordDialog[data-mode="expense"] .typechips button[data-type]:not(.active) .chip-ico{color:#14233a}
@@ -4496,9 +4495,9 @@ body{--ios-bg:#f2f2f7}
 #fuelCard .fuel-hero p{display:grid;gap:2px;margin:0}
 #fuelCard .fuel-hero p b{color:#fff;font-size:18px}
 #fuelCard .fuel-todo,#fuelCard .fuelrows,#fuelCard .fuel-empty{margin:0;padding:6px 16px;border-radius:16px;background:#fff;box-shadow:0 1px 3px #10294a14}
-#fuelCard .fuel-todo{padding:14px 16px;border-left:4px solid #e08a00}
-#fuelCard .fuel-todo h3{margin:0 0 6px;font-size:16px}
-#fuelCard .fuel-todo ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+
+
+#fuelCard .fuel-todo ul{padding-left:18px;font-size:15px;line-height:1.5}
 #fuelCard .fuel-todo h4{margin:10px 0 0;font-size:13px;color:#5b6678}
 #fuelCard .fuel-todo h4:empty,#fuelCard .fuel-todo ul:empty{display:none}
 #fuelCard #fuelMissing button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;width:100%;min-height:48px;padding:6px 0;border:0;border-top:1px solid #e7eaf0;background:none;color:#14233a;font:inherit;font-size:14px;text-align:left}
@@ -4576,7 +4575,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .date-quick button{border-color:#dfe5f1;background:#fff;color:var(--ink)}
 #recordDialog[data-mode="expense"] .record-comment-field textarea{box-shadow:none}
 #recordDialog[data-mode="expense"] .dialogactions{box-shadow:none;border-top:1px solid #e6ebf4}
-#recordDialog[data-mode="expense"] #saveRecord{box-shadow:none}
+
 #recordDialog[data-mode="expense"] .amount-hero{background:#fff;border:1px solid #e6ebf4}
 #recordDialog[data-mode="expense"] .amount-hero .costfield{color:#6b7a99}
 #recordDialog[data-mode="expense"] .amount-hero .costfield input{color:#14213d;caret-color:var(--acc)}
@@ -4605,8 +4604,8 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-list .muted{margin:0;font-size:13px}
 /* v1.236 — expense sheet: amount hero, collapsible car summary, car colours */
 #recordDialog[data-mode="expense"] #amountHero{justify-items:center;border-radius:22px}
-#recordDialog[data-mode="expense"] #amountHero .costfield{display:grid;justify-items:center;width:100%;gap:2px;font-size:12px;font-weight:600;letter-spacing:.8px;text-align:center}
-#recordDialog[data-mode="expense"] #amountHero .costfield input{width:100%!important;min-height:64px!important;border:0;background:none;box-shadow:none;text-align:center;font-weight:600;letter-spacing:-1.5px}
+#recordDialog[data-mode="expense"] #amountHero .costfield{display:grid;justify-items:center;width:100%;gap:2px;text-align:center}
+#recordDialog[data-mode="expense"] #amountHero .costfield input{width:100%!important;min-height:64px!important;text-align:center}
 
 #recordDialog[data-mode="expense"] #amountHero .costfield::after{display:block;width:44px;height:3px;border-radius:3px;content:"";transition:width 220ms cubic-bezier(.2,.9,.25,1)}
 #recordDialog[data-mode="expense"] #amountHero .costfield:focus-within::after{width:110px}
@@ -4635,7 +4634,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-card[aria-expanded="true"]{border-color:inherit;box-shadow:none}
 #recordDialog .cs-card[aria-expanded="true"].cs-t,#recordDialog .cs-card[aria-expanded="true"].cs-a{border-radius:12px}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button.active{background:#14213d;border-color:#14213d}
-#recordDialog[data-mode="expense"] #amountHero .costfield input{font-size:48px}
+
 #recordDialog[data-mode="expense"] .veh-opt .veh-copy{flex-direction:column}
 #recordDialog[data-mode="expense"] .veh-opt .veh-copy small:last-child{display:block;font-size:11px;font-weight:500;color:#7a869a}
 
@@ -4645,9 +4644,9 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type] .chip-ico{box-sizing:border-box;width:46px;height:46px;padding:11px;border-radius:13px;background:#fff;color:#6c6c72;box-shadow:inset 0 0 0 1px #e3e3e8}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type].active{background:none;color:#111118}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type].active .chip-ico{background:#007aff;color:#fff;box-shadow:none}
-#recordDialog[data-mode="expense"] #amountHero{border:1px solid #cfe0fb;background:linear-gradient(160deg,#f5f9ff,#dfeaff);box-shadow:none;padding:14px 16px 16px}
-#recordDialog[data-mode="expense"] #amountHero .costfield{color:#4a6fa8}
-#recordDialog[data-mode="expense"] #amountHero .costfield input{color:#0b4fb3;caret-color:#007aff}
+
+
+#recordDialog[data-mode="expense"] #amountHero .costfield input{caret-color:#007aff}
 #recordDialog[data-mode="expense"] #amountHero .costfield input::placeholder{color:#9db8e0}
 #recordDialog[data-mode="expense"] #amountHero .costfield::after{background:#007aff}
 #recordDialog[data-mode="expense"][data-car="automatic"] #amountHero{border-color:#dccaf2;background:linear-gradient(160deg,#faf5ff,#eee0fb)}
@@ -4659,7 +4658,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .veh-opt.on b{color:#007aff}
 #recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on{border-color:#8e4ec6;background:#f1e8fb}
 #recordDialog[data-mode="expense"][data-car="automatic"] .veh-opt.on b{color:#8e4ec6}
-#recordDialog[data-mode="expense"] #saveRecord{background:#007aff;border-radius:14px}
+
 #recordDialog .cs-cars{grid-template-columns:1fr}
 #recordDialog .cs-card{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"bd name val" "bd sub val";align-items:center;column-gap:12px;row-gap:0;min-height:56px;padding:6px 0;border:0;border-top:1px solid #e3e3e8;border-radius:0;background:none;box-shadow:none}
 #recordDialog .cs-m{border-top:0}
@@ -4834,8 +4833,8 @@ body{--ios-bg:#f2f2f7}
 #overview .todayrow .tfg>.cartag svg{width:18px;height:18px}
 #overview .nextcard .nextcar{position:absolute;right:0;width:76px;display:flex;flex-direction:column;align-items:center;border-radius:18px;color:#fff;background:linear-gradient(160deg,#2f8bff,#0a62e0)}
 #overview .nextcard .nextcar.automatic{background:linear-gradient(160deg,#9b6cf0,#6a3fc8)}
-#overview .nextcard .nextcar svg{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#overview .nextcard .nextcar b{font-size:11px;font-weight:600;letter-spacing:.06em;color:#fff}
+#overview .nextcard .nextcar svg{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#overview .nextcard .nextcar b{font-size:11px}
 @media(max-width:360px){#overview .nextcard .nextcar{width:64px}#overview .nextcard .nextcar svg{width:32px;height:32px}}
 #overview .nextcard .nextcar{top:0;padding:8px 0 7px;gap:3px}
 #overview .nextcard .nextcar svg{width:34px;height:34px}
@@ -4926,7 +4925,7 @@ body{--ios-bg:#f2f2f7}
 #log .record .recordicon:not(.exp):not(.pkg){display:none}
 
 #log .log-action-row{display:block;margin:0 0 12px}
-#log .log-add{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;box-sizing:border-box}
+#log .log-add{width:100%;box-sizing:border-box}
 #log #logRecordsPanel>.log-action-row{margin-top:4px}
 /* v1.275: Log — car tile first, one grouped list, light performance card */
 #log .log-summary{margin:0 0 16px;padding:14px 0 0;border:.5px solid #e3e8f1;border-radius:20px;background:#fff;box-shadow:none;overflow:hidden}
@@ -4939,17 +4938,17 @@ body{--ios-bg:#f2f2f7}
 #log .log-payment-details{border-top:.5px solid #e3e8f1;background:#f7f9fc}
 #log .log-payment-details summary{color:#10294a;font-size:14px;font-weight:600}
 #log .log-payment-details .log-payment-summary{background:none}
-#log #logList{background:#fff;border:.5px solid #e3e8f1;border-radius:18px;overflow:hidden;padding:0}
-#log #logList .payrow{margin:0;background:#fff}
+#log #logList{padding:0}
+#log #logList .payrow{margin:0}
 #log #logList .payrow+.payrow,#log #logList>.record+.record,#log #logList>.record+.payrow,#log #logList>.payrow+.record{border-top:.5px solid #e9edf4}
-#log #logList .record{display:flex;gap:12px;width:100%;margin:0;padding:12px 16px;border:0;border-radius:0;background:#fff;box-shadow:none;text-align:left}
+#log #logList .record{display:flex;gap:12px;width:100%;margin:0;padding:12px 16px;border:0;border-radius:0;box-shadow:none;text-align:left}
 #log #logList .record .recordmain{flex:1;min-width:0}
 #log #logList .record .recordmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #log #logList .record .recordmain small{display:block;margin-top:2px;font-size:13px}
 #log #logList .record>.cartag{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
 #log #logList .record>.cartag svg{width:22px;height:22px}
 #log #logList .record .recordvalue{flex:none;text-align:right;font-size:16px}
-#log #logList .payrow .markpaid{display:block;min-width:0;border:0;font-size:13px}
+#log #logList .payrow .markpaid{display:block;min-width:0;border:0}
 #log #logList .payrow .record{padding-bottom:4px}
 
 @media(max-width:380px){#log .log-kpi b{font-size:18px}}
@@ -4962,9 +4961,9 @@ body{--ios-bg:#f2f2f7}
 #log .log-summary-main{padding-top:14px}
 
 #log.logpanel.logpanel{background:transparent;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
-#log .log-add{background:#10294a;border-color:#10294a;height:50px;border-radius:14px;box-shadow:none;transition:transform .15s}
-#log .log-add:active{transform:scale(.98)}
-#log .log-add span{color:#f5b82e}
+#log .log-add{box-shadow:none}
+
+
 #log .log-chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 #log .log-chips button{min-height:36px;padding:0 14px;font-size:14px;transition:background .2s,color .2s,transform .15s}
 #log .log-chips button:active{transform:scale(.96)}
@@ -4973,37 +4972,37 @@ body{--ios-bg:#f2f2f7}
 #log .log-road:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed #cfd7e6}
 #log .log-road i{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:#f5b82e;width:0;transition:width .9s cubic-bezier(.3,.8,.3,1)}
 #log .log-road span{position:absolute;top:0;left:0;width:24px;height:24px;margin-left:-12px;border-radius:12px;background:#10294a;color:#f5b82e;display:grid;place-items:center;transition:left .9s cubic-bezier(.3,.8,.3,1)}
-#log .log-list-heading{display:flex;align-items:center;gap:10px}
-#log .log-list-heading h3{display:flex;align-items:center;gap:10px;flex:1;margin:0}
+
+#log .log-list-heading h3{display:flex;align-items:center;gap:10px;margin:0}
 #log .log-list-heading h3:after{content:"";flex:1;border-top:2px dashed #cfd7e6}
-#log #logList .record{align-items:center;min-height:64px;animation:dlpUp .35s cubic-bezier(.2,.8,.3,1) both;transition:background .15s,transform .15s}
-#log #logList .record:active{background:#f4f6fb;transform:scale(.99)}
+#log #logList .record{align-items:center;min-height:64px}
+
 #log #logList .record:nth-child(2){animation-delay:.05s}#log #logList .record:nth-child(3){animation-delay:.1s}#log #logList .record:nth-child(4){animation-delay:.15s}#log #logList .record:nth-child(5){animation-delay:.2s}#log #logList .record:nth-child(n+6){animation-delay:.25s}
 @keyframes dlpUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#log #logList .record{animation:none}#log .log-road i,#log .log-road span{transition:none}}
 #log #logList .payrow{display:flex;min-height:64px}
 #log #logList .payrow .record{flex:1;min-width:0;width:auto;min-height:64px;padding:8px 8px 8px 16px}
 #log #logList .payrow .record .recordvalue small{display:none}
-#log #logList .payrow .markpaid{margin:0 16px 0 0;height:32px;min-height:32px;max-height:32px;background:#fdf1d3;color:#8a5a00;transition:transform .15s}
-#log #logList .payrow .markpaid:active{transform:scale(.95)}
+#log #logList .payrow .markpaid{margin:0 16px 0 0}
+
 #log #logList .payrow{animation:dlpUp .35s cubic-bezier(.2,.8,.3,1) both}
 #log #logList .payrow .record{animation:none}
 #log #logList .payrow{flex-direction:row;gap:0;align-items:center}
-#log #logList .payrow .markpaid{width:auto!important;max-width:none!important;align-self:center;flex:none;padding:0 14px;border-radius:999px}
+#log #logList .payrow .markpaid{width:auto!important;max-width:none!important;align-self:center;flex:none}
 #log.logpanel.logpanel{border:0}
 #log #logList .payrow .record .recordmain small{font-size:12px}
-#log #logList .record .recordmain b{font-weight:600;color:#1b2b45;font-size:16px}
-#log #logList .record .recordmain small{color:#7a869b;font-weight:400}
-#log #logList .record .recordvalue{font-weight:500;color:#1b2b45}
+
+#log #logList .record .recordmain small{font-weight:400}
+
 #log #logList .record .recordvalue small{font-weight:500;font-size:12px}
-#log .log-list-heading h3{font-weight:600;color:#1b2b45;font-size:17px}
+
 #log .log-chips button{font-weight:500;color:#4a5875}
 #log .log-chips button.active{color:#fff}
-#log .log-add{font-weight:600}
+
 #log .log-kpi b{font-weight:600;color:#1b2b45}
 #log .log-kpi small{font-weight:400;color:#7a869b}
-#log #logList .payrow .markpaid{font-weight:600}
-#log #logList .payrow .record .recordmain small{white-space:normal;overflow:visible;text-overflow:clip}
+
+
 @media (max-width:380px){#log .log-chips{gap:5px}#log .log-chips button{min-height:34px;padding:0 9px;font-size:13px}}
 #recordDialog #recordTitle{font-weight:600;letter-spacing:-.2px}
 #recordDialog[data-mode="expense"] .carsum .cs-head h3{font-weight:600;color:#1b2b45;font-size:15px}
@@ -5014,16 +5013,16 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .typechips button{transition:transform .15s,background .2s}
 #recordDialog .typechips button:active{transform:scale(.96)}
 #recordDialog[data-mode="expense"] #vehCard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;background:transparent;border:0;box-shadow:none}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:56px;padding:8px 12px;border:1.5px solid #e3e8f2;border-radius:14px;background:#fff;box-shadow:none;position:relative}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt:active{transform:scale(.98)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{flex-direction:row;justify-content:flex-start;gap:10px;min-width:0;box-shadow:none}
+
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico:has(.gear-art){width:36px;height:36px;flex:none;border-radius:10px;box-shadow:none;background:#f1f4fa!important}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy{display:grid;gap:1px;min-width:0}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy b{font-size:15px;font-weight:500;color:#1b2b45}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy b{font-size:15px;color:#1b2b45}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small{display:none}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small:last-child{display:block;font-size:12px;font-weight:400;color:#7a869b}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{display:none}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt.on{border-color:#007aff;background:#eef5ff}
-#recordDialog[data-mode="expense"][data-car="automatic"] #vehCard .veh-opt.on{border-color:#8e4ec6;background:#f6effc}
+
+
+
 #recordDialog[data-mode="expense"] #vehCard .veh-opt.on .veh-ico:has(.gear-art){box-shadow:none}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt{text-align:left}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy{text-align:left;justify-items:start}
@@ -5038,28 +5037,28 @@ b,strong,th{font-weight:600}
 #overview .nextcard .nextcar b{font-weight:500;color:#ffffffb3;letter-spacing:.14em}
 /* v1.287 Log top: light hero card */
 #log .log-tools{display:flex;align-items:center;gap:8px;margin:0 0 14px}
-#log .log-search-btn{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:18px;border:.5px solid #e1e6ef;background:#fff;display:grid;place-items:center;box-shadow:none}
-#log .log-search-btn svg{width:18px;height:18px;fill:none;stroke:#4a5875;stroke-width:2;stroke-linecap:round}
-#log .log-search-btn[aria-expanded="true"]{background:#10294a;border-color:#10294a}
+#log .log-search-btn{flex:none;padding:0;border-radius:18px;display:grid;place-items:center;box-shadow:none}
+#log .log-search-btn svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round}
+#log .log-search-btn[aria-expanded="true"]{border-color:#10294a}
 #log .log-search-btn[aria-expanded="true"] svg{stroke:#fff}
 #log .log-search{display:none}
 #log .log-search.open{display:flex;margin:-4px 0 14px}
-#log .log-tools .log-chips{flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:4px;margin:0!important;padding:0!important;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+#log .log-tools .log-chips{flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0!important}
 #log .log-tools .log-chips::-webkit-scrollbar{display:none}
-#log .log-tools .log-chips button{flex:none;height:36px!important;min-height:36px!important;padding:0 14px!important;border:0!important;border-radius:18px;background:transparent!important;color:#6d7891!important;font-size:15px!important;font-weight:400!important;box-shadow:none!important}
-#log .log-tools .log-chips button.active{background:#10294a!important;color:#fff!important;font-weight:500!important}
-#log .log-hero{display:block!important;padding:18px!important;margin:0 0 18px;border:.5px solid #e1e6ef;border-radius:22px;background:#fff;box-shadow:none;animation:dlpHero .45s cubic-bezier(.2,.8,.3,1) both}
+#log .log-tools .log-chips button{flex:none;border:0!important;border-radius:18px;font-weight:400!important;box-shadow:none!important}
+
+#log .log-hero{display:block!important;padding:18px!important;margin:0 0 18px;background:#fff;box-shadow:none}
 @keyframes dlpHero{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#log .log-hero .lh-date{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#b07d12}
-#log .log-hero .lh-amt{display:block;margin:6px 0 2px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:#10294a;font-variant-numeric:tabular-nums}
-#log .log-hero .lh-lbl{margin:0;font-size:14px;color:#7a869b}
+#log .log-hero .lh-date{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+#log .log-hero .lh-amt{display:block;margin:6px 0 2px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+#log .log-hero .lh-lbl{margin:0;font-size:14px}
 #log .log-hero .lh-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #log .log-hero .lh-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#f5f7fb;font-size:15px;color:#4a5875}
 #log .log-hero .lh-pill svg{width:18px;height:18px;fill:none;stroke:#e0a10f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #log .log-hero .lh-pill b{font-weight:600;color:#10294a;font-variant-numeric:tabular-nums}
 #log .log-list-heading h3:after{display:none}
-#log #logResultCount{display:none}
-#log .log-extra-filter summary{border:0!important;background:transparent!important;box-shadow:none!important;color:#2f5fe3;font-weight:400;font-size:15px;min-height:32px;padding:0 2px}
+
+#log .log-extra-filter summary{border:0!important;background:transparent!important;box-shadow:none!important;font-weight:400;font-size:15px;min-height:32px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){#log .log-hero{animation:none}}
 /* v1.288 Log: calm, fresh, smooth */
 body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
@@ -5091,7 +5090,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 @keyframes calmRise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 #log .log-list-heading{margin:0 6px 8px}
 #log .log-list-heading h3{font-size:18px!important;font-weight:600!important;color:var(--calm-ink)!important}
-#log #logResultCount{display:inline;flex:1;margin-left:8px;background:transparent;padding:0;font-size:13px;color:var(--calm-faint)}
+#log #logResultCount{display:inline;margin-left:8px;background:transparent;padding:0;font-size:13px;color:var(--calm-faint)}
 #log .log-extra-filter summary{color:#2f63d6!important}
 #log #logList{border-radius:24px!important;background:#fff;border:0!important;box-shadow:none!important;overflow:hidden}
 #log #logList .record,#log #logList .payrow{min-height:64px}
@@ -5159,7 +5158,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-ring .lr-t b{display:block;font-size:17px;font-weight:600;color:#14233b}
 #log .log-ring .lr-t span{font-size:13px;color:#8a8577}
 #log .log-ring .lr-t span:empty{display:none}
-#log .log-ring .lr-road{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto;max-width:45%}
+#log .log-ring .lr-road{flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto;max-width:45%}
 #log .log-ring .lr-road i{width:14px;height:6px;border-radius:3px;background:#ecebe5}
 #log .log-ring .lr-road i.d{background:#2c8a63}
 @media (prefers-reduced-motion:reduce){#log .log-ring{animation:none}#log .log-ring .lr-fg{transition:none}}
@@ -5179,7 +5178,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-route .rt-stop+.rt-stop{border-image:linear-gradient(90deg,transparent 52px,var(--calm-line) 52px) 1}
 #log .log-route .rt-pin{position:absolute;left:24px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:6px;background:#fff;border:3px solid #2f63d6;z-index:2}
 #log .log-route .rt-stop.automatic .rt-pin{border-color:#7650c4}
-#log .log-route .rt-stop.dn .rt-pin{border-color:#2c8a63;background:#2c8a63}
+
 #log .log-route .rt-tm{flex:none;width:46px;font-size:15px;font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
 #log .log-route .rt-stop.dn .rt-tm{color:var(--calm-faint)}
 #log .log-route .rt-stop>.record,#log .log-route .rt-stop>.payrow{flex:1;min-width:0;border:0!important;background:transparent}
@@ -5210,13 +5209,13 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"] #amountHero:after,#recordDialog[data-mode="expense"] #amountHero .costfield:after{display:none!important}
 #recordDialog[data-mode="expense"] .amt-quick button{height:32px;min-height:32px;padding:0 14px;border:0;border-radius:16px;background:#ecebe5;color:#5d5a50;font-size:14px;font-weight:500;box-shadow:none}
 #recordDialog[data-mode="expense"] .amt-quick button:active{transform:scale(.95)}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt{min-height:58px;border:1.5px solid transparent!important;background:#fff!important;border-radius:14px}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt{border:1.5px solid transparent!important;background:#fff!important;border-radius:14px}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt{width:36px!important;height:36px!important;border-radius:11px;display:grid;place-items:center;background:#e9f0fd!important;color:#2f63d6;box-shadow:none!important}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt.automatic{background:#f1ecfb!important;color:#7650c4}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-ico.vt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt.on{border-color:#2f63d6!important;background:#fff!important}
 #recordDialog[data-mode="expense"][data-car="automatic"] #vehCard .veh-opt.on{border-color:#7650c4!important;background:#fff!important}
-#recordDialog[data-mode="expense"] .car-mini{border-radius:14px;background:#fff;padding:10px 14px 12px}
+#recordDialog[data-mode="expense"] .car-mini{border-radius:14px}
 #recordDialog[data-mode="expense"] .car-mini .cm-title{margin:0 0 8px;font-size:12px;color:#8a8577;text-transform:uppercase;letter-spacing:.03em}
 #recordDialog[data-mode="expense"] .car-mini .cm-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b5a52}
 #recordDialog[data-mode="expense"] .car-mini .cm-car{display:flex;align-items:center;gap:6px;flex:none}
@@ -5243,7 +5242,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo small{font-size:12px;color:#8a8577;white-space:nowrap}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-mo b{font-size:17px;font-weight:600;color:#14233b;font-variant-numeric:tabular-nums;white-space:nowrap}
 #recordDialog[data-mode="expense"][data-view="history"] #vehCard .veh-opt .veh-mo{display:none}
-#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{display:grid!important;position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:10px;place-items:center;background:#2f63d6;color:#fff;font-size:12px;line-height:1;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-tick{display:grid!important;position:absolute;border-radius:10px;place-items:center;background:#2f63d6;color:#fff;line-height:1;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt:has(.vt.automatic) .veh-tick{background:#7650c4}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt.on .veh-tick{transform:scale(1)}
 #recordDialog[data-mode="expense"] .car-mini{display:flex!important;justify-content:space-between;align-items:center;background:transparent!important;padding:2px 4px!important}
@@ -5303,10 +5302,10 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-sort select:focus-visible{outline:2px solid #2f63d6;outline-offset:2px;border-radius:6px}
 #log:has(#logRoute) .log-sort{display:none}
 #log .log-list-heading{width:100%}
-#log .log-list-heading #logResultCount{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .log-list-heading #logResultCount{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
 #log .log-list-heading #logResultCount{text-overflow:clip}
 @media(max-width:380px){#log .log-list-heading #logResultCount{visibility:hidden}}
 #log .log-sort{margin-right:-4px}
 /* v1.298: the per-car month line belongs to the expense sheet only */
 #recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
-:root{--css-ver:298}
+:root{--css-ver:299}
