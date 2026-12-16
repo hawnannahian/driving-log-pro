@@ -5308,4 +5308,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-sort{margin-right:-4px}
 /* v1.298: the per-car month line belongs to the expense sheet only */
 #recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
-:root{--css-ver:300}
+:root{--css-ver:301}
