@@ -1,3 +1,12 @@
+## v1.300 — Startup performance, part 2 (cache v365)
+
+- Builds on v1.299 (PR #413, scripts deferred in <head>). reports-dashboard.js, islamic-content.js and islamic.js are no longer in the startup script list: `loadLateJs()` adds them in order right after the page load event, or at once when Reports, Islamic or the Overview dua button is used; the Reports dashboard is drawn the first time Reports is shown. Still precached by the service worker.
+- Layout reads during the startup render (lesson-progress centring, Log filter indicator, Log route) moved into requestAnimationFrame (no forced layout in the middle of rendering).
+- Header image also gets fetchpriority="low" (app.js gets the bandwidth first).
+- 173 dead CSS declarations (always overridden by a later identical selector) removed; computed styles of 15,594 elements on six tabs at 402/320 px unchanged apart from sub-pixel mid-animation values.
+- Measured (Chromium, 4x CPU slowdown, ~1.6 Mbps/150 ms, 800 synthetic records, 3 runs): DOMContentLoaded v1.298 ~3.5 s → v1.299 ~2.1 s → v1.300 ~1.77 s. First paint of the empty shell ~0.94 s (v1.298) → ~1.41 s (v1.299) → ~1.30 s (v1.300); the lists appear only after app.js runs, so DOMContentLoaded is the number that matters.
+- No data, accounting or visual change.
+
 ## v1.299 — Load: scripts deferred in <head> (cache v364)
 
 - Performance audit (no behaviour change). The nine classic scripts moved from the end of `<body>` to `<head>` with `defer`: the browser now downloads them in parallel with the CSS/HTML and still runs them in the same order after parsing (before DOMContentLoaded), so shared globals keep working. Logo image gets `decoding="async"`.
