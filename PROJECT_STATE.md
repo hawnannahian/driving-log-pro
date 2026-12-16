@@ -1,3 +1,8 @@
+## v1.301 — Fix: timer audio no longer mixes with other audio (cache v366)
+
+- Owner heard several audios at once during a lesson. Cause found in source (not reproduced on a device): starting/resuming the session file did not stop the Dua/Islamic player, and a single fallback cue could play on top of a session file that was still playing (out of step / buffering).
+- Now: `sessionPlay` pauses all page `<audio>`; `playCue` pauses a playing (non-finishing) session file before the single cue. Data impact: none. Tests: node --check/--test, browser checks. Not tested on a real iPhone.
+
 ## v1.300 — Startup performance, part 2 (cache v365)
 
 - Builds on v1.299 (PR #413, scripts deferred in <head>). reports-dashboard.js, islamic-content.js and islamic.js are no longer in the startup script list: `loadLateJs()` adds them in order right after the page load event, or at once when Reports, Islamic or the Overview dua button is used; the Reports dashboard is drawn the first time Reports is shown. Still precached by the service worker.
