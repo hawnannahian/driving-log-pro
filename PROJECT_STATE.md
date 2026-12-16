@@ -1,3 +1,7 @@
+## v1.302 — Student card label: "Lessons (1 h each)" (cache v367)
+
+- The student profile stat "Completed lessons" counted 1-hour units (2h+2h+1h = 5) while the list below says "Completed lessons (3)" records. Label only changed to "Lessons (1 h each)"; no calculation, data or schema change.
+
 ## v1.301 — Fix: timer audio no longer mixes with other audio (cache v366)
 
 - Owner heard several audios at once during a lesson. Cause found in source (not reproduced on a device): starting/resuming the session file did not stop the Dua/Islamic player, and a single fallback cue could play on top of a session file that was still playing (out of step / buffering).
