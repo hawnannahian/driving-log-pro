@@ -1,3 +1,9 @@
+## v1.299 — Load: scripts deferred in <head> (cache v364)
+
+- Performance audit (no behaviour change). The nine classic scripts moved from the end of `<body>` to `<head>` with `defer`: the browser now downloads them in parallel with the CSS/HTML and still runs them in the same order after parsing (before DOMContentLoaded), so shared globals keep working. Logo image gets `decoding="async"`.
+- Audit findings NOT changed (risk/benefit): the app is already cache-first via the service worker (local FCP ~130 ms); styles.css is 405 KB raw / 78 KB gzip with ~16 KB of selectors that look unused by static scan (some are built dynamically, e.g. `.av0-5`), so no CSS was removed; the 3.2 MB audio is outside the shell and `preload="none"`; the real startup cost is `render()` on very large data (courseLessons/lessonsOf scans), which touches accounting and was left alone.
+- Data impact: none. Tests: node --check, node --test, browser checks.
+
 ## v1.298 — Fix: car month line leaked into the lesson sheet (cache v363)
 
 - Bug from v1.295: the "<type> · <month> amount" line inside each car button also rendered (unstyled, overlapping the car name) in the lesson "New record" sheet. It is now filled and shown only in expense mode. Regression test added.
