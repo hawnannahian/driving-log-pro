@@ -1,3 +1,9 @@
+## v1.303 — Faster render (cache v368)
+
+- Owner request. Synthetic benchmark (4000 entries / 200 students / 150 courses): `render()` 1109 ms -> ~270 ms.
+- (1) `courseLessons`/`lessonsOf` results are memoised only while `render()` runs (after `recomputeAlloc`, cleared in `finally`); callers that sort get a copy. (2) Odometer card: O(n²) "previous reading" search replaced by a running per-vehicle map; one shared `Intl.NumberFormat("pt-PT")`.
+- No calculation, data, storage or sync change. A differential check on synthetic data (old main vs new, all tabs' visible text) was identical. Not tested on a real iPhone.
+
 ## v1.302 — Student card label: "Lessons (1 h each)" (cache v367)
 
 - The student profile stat "Completed lessons" counted 1-hour units (2h+2h+1h = 5) while the list below says "Completed lessons (3)" records. Label only changed to "Lessons (1 h each)"; no calculation, data or schema change.
