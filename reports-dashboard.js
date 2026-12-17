@@ -42,7 +42,9 @@ function dashCount(el,val,fmt){if(!el)return;const from=Number(el.dataset.v),sho
  if(dashReduce||!shown||!isFinite(from)||from===val){el.textContent=fmt(val);return;}
  const t0=performance.now(),key=String(val),step=t=>{if(el.dataset.v!==key)return;const k=Math.min(1,(t-t0)/600),q=1-Math.pow(1-k,3);el.textContent=fmt(from+(val-from)*q);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 
-function renderDashboard(){
+// v1.304: same per-draw memo as render() (withRC in app.js); a no-op when render() already holds it.
+function renderDashboard(){return typeof withRC=="function"?withRC(drawDashboard):drawDashboard();}
+function drawDashboard(){
  const p=$("period")?.value||"month",v=$("periodValue")?.value||"",s=dashStats(p,v);
  dashCount($("rIncome"),s.rev,euro);dashCount($("rExpenses"),s.exp,euro);dashCount($("rProfit"),s.net,euro);dashCount($("rCashAfter"),dashRound(s.col-s.exp),euro);dashCount($("rCollected"),s.col,euro);dashCount($("rUnpaid"),s.out,euro);
  $("rProfit").classList.toggle("neg",s.net<0);
