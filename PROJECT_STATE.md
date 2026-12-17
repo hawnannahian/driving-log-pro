@@ -1,3 +1,8 @@
+## v1.304 — Faster Reports tab (cache v369)
+
+- Owner request. Opening Reports the first time ran a full `render()` again after the late script loaded, then the dashboard drew without the v1.303 memo. Now the late-load step only draws the dashboard, and `renderDashboard` runs inside the same per-draw memo (`withRC`). Synthetic benchmark (4000 entries / 200 students): opening Reports ~750 ms -> ~250 ms.
+- No calculation/data/storage/sync change. Old-vs-new visible text of Reports (all 4 sections) identical on synthetic data. Not tested on a real iPhone.
+
 ## v1.303 — Faster render (cache v368)
 
 - Owner request. Synthetic benchmark (4000 entries / 200 students / 150 courses): `render()` 1109 ms -> ~270 ms.
