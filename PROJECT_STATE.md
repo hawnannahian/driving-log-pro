@@ -1,3 +1,9 @@
+## v1.306 — Refund option removed (cache v371)
+
+- Owner asked to remove the Refund option completely. New Refunds were already impossible since v1.229/v1.231 (the tile only showed while editing an old Refund). Removed: the Refund tile, its Reason / "Related expense" fields, "Save Refund" label, its sheet colours and 5-tile grid rules; dashboard category renamed "Other".
+- Kept on purpose for compatibility with any old records: `Refund` in TYPES, the hidden `<option>Refund</option>` in `#fType` (so editing an old record never silently changes its type), its icon and the "−" sign in lists. `readCatDetail` keeps old detail fields (reason/related) when such a record is edited.
+- No data change: no record is deleted, retyped or recalculated. Old Refund records (if any) still count in expense totals as before. Not tested on a real iPhone.
+
 ## v1.305 — Dead CSS removed, risk-measured (cache v370)
 
 - Owner asked to measure the risk and remove dead CSS. Low risk: 119 declarations inside identical @media blocks that a later rule with the same selector always overrides. Medium risk: 17 rules whose class/id names exist nowhere in index.html or any .js file, not even as a built name (e.g. "av"+n); leftovers of replaced designs (.lh-pill*, .car-mini .cm-title/.cm-row, ...). styles.css 400,319 → 393,895 bytes.

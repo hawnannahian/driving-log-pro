@@ -9,7 +9,7 @@ test("category and month totals per car, in cents",()=>{
   assert.deepStrictEqual(get("Fuel","2026-12"),[1010,0,1010]);
   assert.deepStrictEqual(get("",""),[1010,12020,13030]);
 });
-test("the Refund tile is only shown for an existing Refund record",()=>assert.match(app,/b\.dataset\.type==="Refund"&&\$\("fType"\)\.value!=="Refund"/));
+test("v1.306: the Refund option is gone from the sheet; old Refund records still read and save as Refund",()=>{const html=fs.readFileSync(__dirname+"/../index.html","utf8");assert.ok(!/data-type="Refund"/.test(html));assert.ok(!/Related expense/.test(app));assert.ok(/<option>Refund<\/option>/.test(html),"hidden select keeps the value so an old record is not retyped");});
 test("each card's rows are exactly the records it adds up, and the total lists both cars",()=>{
   const s=c.carSummary(E,"Fuel","");
   assert.deepStrictEqual([s.manual.rows.length,s.automatic.rows.length,s.total.rows.length],[1,1,2]);
