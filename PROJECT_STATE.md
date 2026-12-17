@@ -1,3 +1,10 @@
+## v1.305 — Dead CSS removed, risk-measured (cache v370)
+
+- Owner asked to measure the risk and remove dead CSS. Low risk: 119 declarations inside identical @media blocks that a later rule with the same selector always overrides. Medium risk: 17 rules whose class/id names exist nowhere in index.html or any .js file, not even as a built name (e.g. "av"+n); leftovers of replaced designs (.lh-pill*, .car-mini .cm-title/.cm-row, ...). styles.css 400,319 → 393,895 bytes.
+- Not touched (high risk): ~200 KB of rules unused in the tested states; they may serve states not covered by tests (settings panes, timer, backup, errors).
+- Verified: computed style values of every visible element in 14 states (6 tabs, 4 Reports views, expense sheet + History, lesson sheet, student profile, Settings) at 320, 402 and 820 px identical before and after (105,650 element snapshots, 0 value differences; only the enumeration order of CSS custom properties changed).
+- No visual, data or behaviour change.
+
 ## v1.304 — Faster Reports tab (cache v369)
 
 - Owner request. Opening Reports the first time ran a full `render()` again after the late script loaded, then the dashboard drew without the v1.303 memo. Now the late-load step only draws the dashboard, and `renderDashboard` runs inside the same per-draw memo (`withRC`). Synthetic benchmark (4000 entries / 200 students): opening Reports ~750 ms -> ~250 ms.

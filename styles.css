@@ -71,11 +71,11 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 30px;display:flex;justify-
 .hidden{display:none!important}
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);background:var(--navy);color:white;padding:12px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:720px){.topbar{padding:0 15px;height:66px}
+@media(max-width:720px){.topbar{padding:0 15px}
 .studentgrid,.dataactions{grid-template-columns:1fr}
 .reportgrid{grid-template-columns:repeat(2,1fr)}
 .sectionhead.wrap{align-items:flex-start;flex-direction:column}
-.formgrid{grid-template-columns:1fr}
+
 .dialogactions{flex-wrap:wrap}
 .dialogactions span{display:none}
 .dialogactions .btn{flex:1}
@@ -85,7 +85,7 @@ footer{gap:12px;flex-wrap:wrap}}
 .formerror{color:var(--red);font-size:13px;margin:12px 0 0}
 .formerror:empty{display:none}
 .toolbar select{min-width:150px}
-@media(max-width:720px){.topbar{height:calc(66px + env(safe-area-inset-top))}
+@media(max-width:720px){
 .toolbar input,.toolbar select,.formgrid input,.formgrid select,.formgrid textarea{font-size:16px}
 .toolbar input,.toolbar select{min-width:0}
 .formgrid input,.formgrid select{min-height:44px}
@@ -179,8 +179,8 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .agendalesson{display:grid;gap:6px}
 .lessontimer{min-height:42px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .formgrid label{min-width:0}
-@media(max-width:720px){.topbar{height:calc(56px + env(safe-area-inset-top))}
-.formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+@media(max-width:720px){
+.formgrid{gap:11px}
 .formgrid .wide{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.tabpanel{animation:none}
 .navpill,.timerfill{transition:none}}
@@ -460,7 +460,7 @@ dialog.widedialog{width:min(640px,calc(100% - 20px))}
 .timerbtn{min-height:46px;border-radius:13px;background:#263754;color:var(--white);font-size:13px}
 .timerbtn.timerend{background:var(--blue);color:var(--white)}
 .timerbar .timerfill{height:3px;background:#5a8aff;opacity:.45;transition:transform .25s linear}
-@media(max-width:720px){.timerbar{bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}
+@media(max-width:720px){.timerbar{width:calc(100vw - 20px)}
 .timerring{width:164px;height:164px}
 .timerringinner b{font-size:32px}
 .timeractions .timerbtn{min-height:44px}}
@@ -543,25 +543,25 @@ input,textarea,[contenteditable="true"]{-webkit-tap-highlight-color:transparent}
 #log .payrow .record{min-width:0}
 #log .markpaid{width:auto;min-width:104px;padding:8px 12px;font-size:12px}
 #log .markpaid:hover{background:#dff4e9}
-@media(max-width:720px){#log.logpanel{padding:17px 14px 20px}
+@media(max-width:720px){
 #log .log-heading{align-items:flex-start}
-#log .log-heading h2{font-size:25px}
+
 #log .log-action-row{display:grid;grid-template-columns:1fr auto}
 #log .log-add{min-width:0}
-#log .log-summary{margin-bottom:18px}
-#log .log-kpi{flex-direction:column;gap:5px}
-#log .log-kpi-icon{font-size:19px}
-#log .log-kpi b{font-size:16px}
+
+#log .log-kpi{flex-direction:column}
+
+
 #log .log-payment-summary{justify-content:space-around;gap:8px}
 #log .log-payment-summary div{flex-direction:column;gap:2px}
 #log .log-payment-summary b{font-size:12px}
 #log .record{gap:9px}
-#log .recordicon{width:38px;height:38px;border-radius:var(--radius-md)}
+#log .recordicon{border-radius:var(--radius-md)}
 #log .recordmain b{font-size:13px}
 #log .recordmain small{font-size:11px}
 #log .recordvalue{font-size:12px}
 #log .markpaid{min-width:72px;max-width:78px;padding:7px 6px;font-size:11px}}
-@media(max-width:380px){#log .log-kpi b{font-size:14px}}
+
 #courseCard{display:grid;gap:8px;margin:0 0 12px}
 #courseCard:empty{display:none}
 .coursecard{padding:14px;border:1px solid #c9d6fb;border-radius:var(--radius-xl);background:#f5f8ff}
@@ -906,10 +906,10 @@ dialog form,.dialogbody{overscroll-behavior-y:contain;touch-action:pan-y;-webkit
 html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 #recordDialog form{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 /* Compact mobile layout: less chrome, less dead space, more usable content. */
-@media(max-width:720px){html,body{width:100%;min-height:100%;overflow-x:clip}
-.topbar{height:calc(50px + env(safe-area-inset-top))}
+@media(max-width:720px){html,body{width:100%;overflow-x:clip}
+
 main{padding:10px 10px 112px}
-body.timing main{padding-bottom:150px}
+
 .stat{padding:10px}
 .stat span,.report span{font-size:11px}
 .stat strong{font-size:19px;margin:5px 0 2px}
@@ -931,8 +931,8 @@ body.timing main{padding-bottom:150px}
 footer{padding:12px 10px 100px;font-size:11px}
 body.timing footer{padding-bottom:130px}
 .tabbar button{min-height:42px}
-.timerbar{bottom:calc(70px + env(safe-area-inset-bottom));padding:12px 13px;border-radius:17px;gap:9px}
-.timermini{bottom:calc(72px + env(safe-area-inset-bottom));font-size:12px;padding:9px 13px}}
+.timerbar{padding:12px 13px;border-radius:17px;gap:9px}
+.timermini{font-size:12px;padding:9px 13px}}
 @media(max-width:720px){#recordDialog .dialoghead{margin-bottom:8px;padding-bottom:7px}
 #recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{min-height:40px;padding:8px 9px;border-radius:var(--radius-sm);font-size:15px}
 #recordDialog #fDate{min-height:43px;font-size:16px}
@@ -948,13 +948,11 @@ body{
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  overscroll-behavior:none;
- }
+  overscroll-behavior:none}
 .topbar{
   position:relative;
   top:auto;
-  flex:0 0 calc(50px + env(safe-area-inset-top));
- }
+  flex:0 0 calc(50px + env(safe-area-inset-top))}
 main{
   flex:1 1 auto;
   min-height:0;
@@ -966,8 +964,7 @@ main{
   -webkit-overflow-scrolling:touch;
   touch-action:pan-y pinch-zoom;
   scroll-padding-top:10px;
-  scrollbar-gutter:stable;
- }
+  scrollbar-gutter:stable}
 body.timing main{min-height:0}
 footer{display:none}
 /* Keep horizontal controls independent from the page's vertical scroll. */
@@ -977,8 +974,7 @@ footer{display:none}
   overflow-y:hidden;
   overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-x pan-y;
- }
+  touch-action:pan-x pan-y}
 /* Every non-record dialog gets a bounded, independently scrollable surface. */
 dialog:not(#recordDialog){
   max-height:calc(100dvh - 16px);
@@ -998,18 +994,12 @@ dialog:not(#recordDialog) form,
  }}
 /* iOS safe-area fix: keep dialog close controls below the status-bar hit area. */
 @media(max-width:720px){dialog[open]{
-  top:calc(env(safe-area-inset-top) + 8px);
-  bottom:calc(env(safe-area-inset-bottom) + 8px);
-  margin-block:0;
- }
+  margin-block:0}
 #recordDialog{
-  max-height:none;
- }
+  max-height:none}
 #recordDialog form{
   height:100%;
-  max-height:none;
-  padding-top:14px;
- }
+  padding-top:14px}
 .dialoghead .iconbtn,
  #recordDialog .dialoghead .iconbtn{
   position:relative;
@@ -1021,8 +1011,7 @@ dialog:not(#recordDialog) form,
   min-height:48px;
   pointer-events:auto;
   touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
- }}
+  -webkit-tap-highlight-color:transparent}}
 /* iPhone dialog safety: reserve the status-bar and home-indicator areas.
    Keep the dialog content scrollable; do not force a fixed content height. */
 @media(max-width:720px){dialog[open]{
@@ -1039,14 +1028,12 @@ dialog:not(#recordDialog) form,
   overflow-y:auto;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
- }
+  touch-action:pan-y}
 #recordDialog{
   display:flex;
   flex-direction:column;
   height:auto;
-  min-height:0;
- }
+  min-height:0}
 #recordDialog form{
   flex:1 1 auto;
   width:100%;
@@ -1055,8 +1042,7 @@ dialog:not(#recordDialog) form,
   overflow-y:auto;
   overscroll-behavior-y:contain;
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
- }
+  touch-action:pan-y}
 dialog:not(#recordDialog) .dialoghead{
   position:sticky;
   top:0;
@@ -1073,8 +1059,7 @@ dialog[open] .dialoghead .iconbtn{
   min-height:48px;
   pointer-events:auto;
   touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
- }}
+  -webkit-tap-highlight-color:transparent}}
 /* ── Premium design foundation · shared across every tab and dialog ── */
 :root{
  --navy:#101a30;
@@ -1257,11 +1242,11 @@ dialog .dialogactions .btn{min-height:44px;border-radius:var(--radius-md)}
 #logSettingsPanel .settings-card .settings-card-head{gap:8px}
 #log .log-kpi{display:block;text-align:center}
 #log .log-kpi-icon{margin:0 auto 6px}
-#log .log-kpi small{font-size:11px}
-#students .studentgrid{grid-template-columns:1fr}
+
+
 #students .student{min-height:76px}
 #reports .reportgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#reports .report{min-height:82px;padding:12px}
+#reports .report{min-height:82px}
 #islamic .isbanner{height:150px}
 #islamic .isrow{padding:10px 6px}
 #profileDialog .ptabs{margin-inline:-3px}
@@ -1290,7 +1275,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 .calday small{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tabbar .tab{overflow:hidden}
 .tabbar .tab span,.tabbar .tab small{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-:where(.tabpanel,dialog,.profile-content,.dialogbody){overscroll-behavior:contain}
+:where(.tabpanel,dialog,.dialogbody){overscroll-behavior:contain}
 dialog{
   box-sizing:border-box;
   max-width:calc(100vw - 24px);
@@ -1322,16 +1307,14 @@ dialog{
     max-height:none;
     margin:0;
     border-radius:0;
-    padding:0;
-  }
+    padding:0}
 dialog form,dialog>.dialogbody{
     min-height:0;
     max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow-y:auto;
     overscroll-behavior:contain;
     -webkit-overflow-scrolling:touch;
-    padding:16px 14px max(16px,env(safe-area-inset-bottom));
-  }
+    padding:16px 14px max(16px,env(safe-area-inset-bottom))}
 dialog .dialoghead{top:-16px;padding-top:16px}
 dialog .dialogactions{bottom:-16px;margin-top:14px}}
 @media(max-width:390px){.calday b{width:27px;height:27px;font-size:12px}
@@ -1341,12 +1324,10 @@ dialog .dialogactions{bottom:-16px;margin-top:14px}}
 .nextbtn{min-width:0}}
 @media(orientation:landscape) and (max-height:500px){dialog{
     inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-    width:100%;max-width:none;height:auto;max-height:none;margin:0;border-radius:0;
-  }
+    width:100%;max-width:none;height:auto;max-height:none;margin:0;border-radius:0}
 dialog form,dialog>.dialogbody{
     max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y:auto;-webkit-overflow-scrolling:touch;
-  }}
+    overflow-y:auto;-webkit-overflow-scrolling:touch}}
 /* A closed dialog must never be shown: an ID rule such as #recordDialog{display:flex} would otherwise override the browser's dialog:not([open]){display:none}. */
 dialog:not([open]){display:none!important}
 /* Professional calendar refresh — focused, light, high-contrast, responsive */
@@ -1485,8 +1466,7 @@ dialog:not([open]){display:none!important}
 @media(max-width:520px){#profileDialog.widedialog{
     width:calc(100vw - 16px);max-width:calc(100vw - 16px);
     max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    border-radius:20px;
-  }
+    border-radius:20px}
 #profileDialog .coursecard{padding:12px;border-radius:15px}
 #profileDialog .courseline{font-size:12px;gap:7px 10px}
 #profileDialog .ptabs{margin-inline:0}
@@ -1960,7 +1940,7 @@ body:has(#recordDialog[open]){
   overscroll-behavior:none;
 }
 @media(max-width:720px){#recordDialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px)}
-#recordDialog form{padding:clamp(14px,4vw,20px)}
+
 #recordDialog .dialogactions{gap:7px}
 #recordDialog .dialogactions .btn{min-height:44px}}
 /* Multiple Booking — compact, mobile-first session cards */
@@ -2149,9 +2129,9 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 #overview .duamore{margin:8px 0 5px}
 #overview .dua-source{margin-top:8px}
 @media(max-width:720px){#overview.overview-panel{padding:12px;border-radius:17px}
-#overview .overview-intro{align-items:center;margin-bottom:10px}
-#overview .overview-intro h1{font-size:24px}
-#overview .overview-add{min-height:44px;padding:0 11px;font-size:12px}
+#overview .overview-intro{margin-bottom:10px}
+
+#overview .overview-add{padding:0 11px;font-size:12px}
 #overview .nextcard{padding:14px;border-radius:var(--radius-xl);margin-bottom:11px}
 #overview .todayrow{min-height:56px;padding:7px 8px}
 #overview .ovbox{padding:12px}}
@@ -2284,7 +2264,7 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 /* v1.48 — premium navy car brand header */
 
 
-@media(max-width:720px){.topbar{height:calc(76px + env(safe-area-inset-top));padding-left:15px;padding-right:15px}
+@media(max-width:720px){.topbar{padding-left:15px;padding-right:15px}
 .brand small{display:block}}
 /* v1.49 — Settings mobile hierarchy and fixed-navigation clearance */
 #log .log-settings{gap:18px}
@@ -2309,8 +2289,7 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 #log .wa-template-settings>summary{padding:16px 44px 16px 16px}}
 @media(max-width:360px){#log .log-settings-head{grid-template-columns:minmax(0,1fr)}
 #log .log-settings-back{justify-self:start}}
-@media(max-width:720px){main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
-body.timing main{padding-bottom:calc(245px + env(safe-area-inset-bottom))}}
+
 /* v1.50 — unified New Record sheet: one continuous form, clear section dividers */
 #recordDialog .record-panel,
 #recordDialog .donebox{
@@ -2331,10 +2310,9 @@ body.timing main{padding-bottom:calc(245px + env(safe-area-inset-bottom))}}
 @media(max-width:720px){#recordDialog[open]{max-height:calc(100dvh - env(safe-area-inset-top));height:min(100dvh,900px);margin:auto 0 0;border-radius:24px 24px 0 0}
 #recordDialog form{padding:18px 18px calc(12px + env(safe-area-inset-bottom))}
 #recordDialog .record-student-grid,#recordDialog .record-time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:360px){#recordDialog .record-student-grid,#recordDialog .record-time-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* v1.51 — iPhone navigation dock clearance and compact touch-safe layout */
-@media(max-width:720px){main{padding-bottom:calc(230px + env(safe-area-inset-bottom))}
-body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
+
 /* v1.52 — premium day summary, compact availability and clearer lesson timeline */
 #calendar .cal-day-stats{display:grid}
 #calendar .cal-stat{min-width:0}
@@ -2356,10 +2334,7 @@ body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
 #calendar .tlles:focus-visible{outline:3px solid #315ee84a;outline-offset:2px}
 @media(max-width:360px){#calendar .cal-day-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Mobile dock clearance — keep the last calendar slot and timeline actions reachable. */
-@media(max-width:720px){.tabbar{padding:5px}
-.navpill{bottom:5px}
-main{padding-bottom:calc(230px + env(safe-area-inset-bottom))}
-body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
+
 /* v1.54 — compact New Record: the top part (mode switch, date, student) is tight so the real work — time, duration, payment and Save — is visible without scrolling. CSS only; IDs, behaviour and 16px inputs unchanged. */
 #recordDialog form{padding:12px 14px calc(8px + env(safe-area-inset-bottom))}
 #recordDialog .dialoghead{top:-12px;align-items:center;padding:0 0 6px;margin:0 0 6px}
@@ -2405,7 +2380,7 @@ body.timing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}}
 #recordDialog .student-suggestions{padding:4px;gap:2px}
 #recordDialog .student-suggestions button{min-height:44px;padding:6px 12px}
 #recordDialog .formgrid .record-date-panel>label.wide{grid-column:1;grid-row:1}
-@media(max-width:300px){}
+
 /* (!important only where an older, more specific rule pins a taller minimum height) */
 #recordDialog #fRate{min-height:40px!important;height:40px!important}
 #recordDialog .record-duration-summary{min-height:0!important;padding:5px 10px;margin-top:5px}
@@ -2518,12 +2493,12 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 @media(max-width:720px){
 #log .log-extra-filter summary{min-height:48px;padding:0 10px;font-size:13px}
 #log .log-extra-filter[open] select{position:static;margin-top:6px}
-#log .log-summary-title{font-size:14px;margin-bottom:9px}
-#log .log-kpi{padding:7px 4px}
-#log .log-kpi-icon{width:34px;height:34px}
-#log .log-add{min-height:50px}}
+#log .log-summary-title{margin-bottom:9px}
+
+
+}
 @media(max-width:380px){#log .log-extra-filter summary{font-size:12px;padding-inline:8px}
-#log .log-kpi small{font-size:11px;line-height:1.25}
+#log .log-kpi small{line-height:1.25}
 #log .record{padding:9px;gap:7px}
 #log .recordicon{width:34px;height:34px}
 #log .recordmain b{font-size:12px}
@@ -2535,10 +2510,10 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .brand .brandcar{display:block;flex:none}
 .brand .branddiv{display:block;width:2px;height:38px;flex:none;border-radius:2px;background:#101c33;opacity:.6}
 .brand{gap:12px}
-@media(max-width:720px){.brand .brandcar{width:80px}
+@media(max-width:720px){
 .brand .branddiv{height:32px}
 .brand{gap:10px}}
-@media(max-width:360px){.brand .brandcar{width:66px}
+@media(max-width:360px){
 .brand .branddiv{height:28px}
 .brand{gap:8px}}
 /* v1.71 — Students directory: compact overview, readable student cards and practical filters. */
@@ -2599,9 +2574,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .tabbar .tab.active svg{transform:translateY(-1px)}
 @media(hover:hover) and (pointer:fine){.tabbar .tab:not(.active):hover{color:#34445f;background:#f6f8fc}}
 @media(max-width:720px){.tabbar{
-    width:100%;
-    padding:6px 4px calc(6px + var(--dock-safe, min(env(safe-area-inset-bottom),14px)));
-  }
+    width:100%}
 .navpill{bottom:calc(6px + var(--dock-safe, min(env(safe-area-inset-bottom),14px)))}
 .tabbar .tab{min-height:51px;font-size:9.5px;gap:3px}}
 @media(max-width:360px){.tabbar{padding-inline:2px}
@@ -2701,14 +2674,11 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
     width:calc(100% - 16px);
     max-height:calc(100dvh - 16px);
     margin:auto 8px;
-    border-radius:22px;
-  }
-#studentDialog form{padding:17px 15px}
+    border-radius:22px}
+
 #studentDialog .dialoghead{margin-bottom:14px}
-#studentDialog .dialogactions{
-    padding:11px 15px max(12px,env(safe-area-inset-bottom));
-  }}
-@media(max-width:380px){#studentDialog .formgrid{grid-template-columns:minmax(0,1fr)}}
+}
+
 @media(prefers-reduced-motion:reduce){#studentDialog *,#recordDialog *{scroll-behavior:auto!important;transition:none!important}}
 /* v1.73 follow-up — Student form mobile sheet: content-sized when idle, scrollable when space is limited, and footer stays in normal flow (never overlays an input). */
 #studentDialog{
@@ -2721,63 +2691,35 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
   flex:none}
 @media(max-width:720px){#studentDialog[open]{
     position:fixed;
-    top:50%;
-    bottom:auto;
-    left:8px;
-    right:8px;
-    transform:translateY(-50%);
-    width:auto;
     height:auto;
-    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
-    margin:0;
     padding:0;
     overflow-x:hidden;
     overflow-y:auto;
     overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-    border-radius:22px;
-  }
+    -webkit-overflow-scrolling:touch}
 #studentDialog form{
-    display:flex;
     flex-direction:column;
     min-height:0;
-    max-height:none;
-    overflow:visible;
-    padding:16px 15px max(12px,env(safe-area-inset-bottom));
-  }
+    overflow:visible}
 #studentDialog .dialoghead{
-    position:static;
-    flex:none;
-    margin:0 0 12px;
-    padding:0 0 11px;
-  }
+    flex:none}
 #studentDialog .formgrid{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px 9px;
     overflow:visible;
     flex:none;
-    padding:0 0 4px;
-  }
-#studentDialog .form-section-title{
-    margin-top:1px;
-    padding-top:8px;
-  }
-#studentDialog .form-section-title small{font-size:11px}
+    padding:0 0 4px}
+
+
 #studentDialog .formgrid label{gap:5px}
 #studentDialog .formgrid input{min-height:46px}
 #studentDialog .formerror{flex:none;margin:8px 0 0}
 #studentDialog .dialogactions{
-    position:static;
     display:flex;
     flex:none;
     flex-wrap:nowrap;
-    gap:8px;
-    margin:10px -15px -16px;
-    padding:10px 15px max(11px,env(safe-area-inset-bottom));
-    border-top:1px solid var(--line-2);
-    background:var(--white);
-  }
+    gap:8px}
 #studentDialog .dialogactions span{display:none}
 #studentDialog .dialogactions .btn{flex:1 1 0;min-width:0;min-height:46px}}
 @media(max-width:380px){#studentDialog[open]{top:calc(env(safe-area-inset-top) + 8px);bottom:calc(env(safe-area-inset-bottom) + 8px);transform:none}
@@ -2813,7 +2755,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #profileDialog .profile-overview-balance>small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
 @media(max-width:360px){#profileDialog .dialogbody{padding:14px}
 #profileDialog .profileactions{gap:6px}
-#profileDialog .profileactions .btn{font-size:11.5px;padding:8px 6px}}
+}
 /* v1.75: recoverable lesson deletion and retained activity history */
 #lessonAuditList{max-height:420px;overflow:auto;overscroll-behavior:contain}
 #lessonAuditList .recoveryrow{background:var(--white)}
@@ -2887,22 +2829,22 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #recordDialog[data-mode="expense"] .record-panel{padding:12px}
 #recordDialog[data-mode="expense"] .costfield input{min-height:52px}}
 /* v1.93 — New expense is a full-height iPhone-style page sheet: it always opens from the top (under the status area), keeps the same height for every expense type so nothing jumps, uses grouped white cards on a light grey page and list rows (label left, value right). */
-@media(max-width:720px){#recordDialog[open][data-mode="expense"]{height:calc(100dvh - env(safe-area-inset-top) - 10px);max-height:none;margin:auto 0 0;background:#f2f4f9;border-radius:22px 22px 0 0}
-#recordDialog[data-mode="expense"] form{height:100%;max-height:none;padding:0 16px calc(12px + env(safe-area-inset-bottom));background:#f2f4f9}
+@media(max-width:720px){#recordDialog[open][data-mode="expense"]{height:calc(100dvh - env(safe-area-inset-top) - 10px);max-height:none;margin:auto 0 0;border-radius:22px 22px 0 0}
+#recordDialog[data-mode="expense"] form{height:100%;max-height:none;padding:0 16px calc(12px + env(safe-area-inset-bottom))}
 #recordDialog[data-mode="expense"] .formgrid{flex:1 1 auto;align-content:start;row-gap:14px}
-#recordDialog[data-mode="expense"] .dialoghead{top:0;margin:0;padding:18px 0 12px;background:#f2f4f9}
-#recordDialog[data-mode="expense"] .dialoghead h2{font-size:28px;font-weight:600;letter-spacing:-.8px}
-#recordDialog[data-mode="expense"] .typechips button{background:var(--white);border-color:#e6ebf4}
-#recordDialog[data-mode="expense"] .typechips button.active{background:var(--blue);border-color:var(--blue)}
-#recordDialog[data-mode="expense"] .record-panel{padding:0 16px;border:0;border-radius:var(--radius-xl);box-shadow:0 1px 2px #172b4d0d}
+
+#recordDialog[data-mode="expense"] .dialoghead h2{font-weight:600}
+#recordDialog[data-mode="expense"] .typechips button{border-color:#e6ebf4}
+
+#recordDialog[data-mode="expense"] .record-panel{padding:0 16px}
 #recordDialog[data-mode="expense"] .record-date-panel label,#recordDialog[data-mode="expense"] .costfield,#recordDialog[data-mode="expense"] .kmfield{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:0}
 #recordDialog[data-mode="expense"] .record-date-panel input,#recordDialog[data-mode="expense"] .costfield input,#recordDialog[data-mode="expense"] .kmfield input{width:55%!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:right;font-size:17px;font-weight:600;color:var(--ink)}
 #recordDialog[data-mode="expense"] .record-date-panel input{width:auto!important;max-width:60%}
 #recordDialog[data-mode="expense"] .costfield input{font-size:22px;font-weight:600;color:var(--blue)}
 #recordDialog[data-mode="expense"] .record-rate-panel{display:block;padding:0 16px}
-#recordDialog[data-mode="expense"] .record-rate-panel:before{padding:14px 0 6px;margin:0;font-size:12px}
+#recordDialog[data-mode="expense"] .record-rate-panel:before{padding:14px 0 6px;margin:0}
 #recordDialog[data-mode="expense"] .costfield,#recordDialog[data-mode="expense"] .kmfield{border-top:1px solid #eceff5}
-#recordDialog[data-mode="expense"] .dialogactions{margin:0 -16px;padding:12px 16px calc(10px + env(safe-area-inset-bottom));background:#f2f4f9;border-top:1px solid #e3e8f2}}
+#recordDialog[data-mode="expense"] .dialogactions{margin:0 -16px;padding:12px 16px calc(10px + env(safe-area-inset-bottom))}}
 /* v1.94 — expense rows: Date label and value share one centred line on iPhone, no heavy focus box on list-row inputs, grey placeholder zero. */
 @media(max-width:720px){#recordDialog[data-mode="expense"] .record-date-panel input[type=date]{display:flex;align-items:center;justify-content:flex-end;height:44px;line-height:44px}
 #recordDialog[data-mode="expense"] .record-date-panel input[type=date]::-webkit-date-and-time-value{margin:0;min-height:0;text-align:right;line-height:44px}
@@ -3065,7 +3007,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #cloudRepo,#cloudToken{min-height:44px}
 #duaSeek,.isseek{height:44px;margin-top:-4px;margin-bottom:-12px}
 /* Student card actions: wider gap so the three enlarged hit areas never overlap (34px buttons + 10px gaps = 44px pitch; 32px + 12px on narrow phones, so the row stays about as wide as before). */
-@media(max-width:380px){}
+
 .tztargets{row-gap:8px}
 /* v1.115 — Premium dashboard polish. Presentation-only additions; existing records and workflows stay unchanged. */
 #overview.overview-panel{padding:clamp(14px,2.4vw,24px);border-radius:22px}
@@ -3308,7 +3250,7 @@ body{background:#f3f6fb}
 .topicon:focus-visible{outline:3px solid var(--ov-navy);outline-offset:2px}
 @media(max-width:360px){.topactions{gap:6px}
 .topicon{width:44px;height:44px}
-.topbar .brand small{display:none}}
+}
 /* flat page: no big white panel around the Overview content (compact sizes, v1.128) */
 main #overview.overview-panel{padding:0;border:0;background:transparent;box-shadow:none}
 @media(max-width:720px){.topbar{min-height:62px!important;height:calc(62px + env(safe-area-inset-top))!important}
@@ -3385,7 +3327,7 @@ main{padding-top:14px}}
 #overview #todayList .todayrow{gap:5px}
 #overview #todayList .todayrow::after{display:none}
 #overview #todayList .tnum{width:26px;height:26px;font-size:13px}
-#overview #todayList .tmain b{font-size:15px}
+
 #overview #todayList .tmain span{font-size:12px}
 #overview #todayList .tstat{padding:2px 7px;font-size:11.5px}
 #overview #todayList .actbtn.wa{width:34px;height:32px}
@@ -3663,7 +3605,7 @@ body.timing #overview #nextCard{display:none}
 #log .record{min-height:74px;border-radius:15px}
 #log .recordicon{width:38px;height:38px}}
 @media(max-width:380px){#log .log-kpi{padding:9px 4px}
-#log .log-kpi b{font-size:14px}
+
 #log .log-kpi small{font-size:11px}
 #log .log-payment-summary{gap:6px}
 #log .log-payment-summary b{font-size:11px}}
@@ -3673,7 +3615,7 @@ body.timing #overview #nextCard{display:none}
 #log .log-extra-filter summary::marker,#log .log-payment-details summary::marker{content:"";font-size:0}
 #log .log-extra-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #log .log-extra-filter summary::after{position:static;margin-top:-5px}
-@media(max-width:380px){}
+
 /* v1.158 — Settings as a grouped list; each row opens its own screen */
 .sview-off{display:none!important}
 #logSettingsPanel .set-group{margin:18px 6px 6px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#6b778c}
@@ -4108,7 +4050,7 @@ body{--ios-bg:#f2f2f7}
 #studentDialog .student-delete{align-self:stretch;margin-top:16px;min-height:50px;border-radius:14px;background:#fff;color:#d92d20;border:1px solid #f3c9c5;font-weight:600}
 #studentDialog .student-delete.hidden{display:none}
 #studentDialog .dialogactions{position:sticky;bottom:0;z-index:2;margin:14px -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eef0f5}
-@media(max-width:560px){#studentDialog[open]{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh}
+@media(max-width:560px){#studentDialog[open]{border-radius:24px 24px 0 0;max-height:92dvh}
 #studentDialog form{padding:16px}
 #studentDialog .dialogactions{margin:14px -16px -16px;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}}
 @media(max-width:560px){#studentDialog[open]{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;width:100%;max-width:100%;box-sizing:border-box;border-left:0;border-right:0;border-bottom:0}
@@ -4122,7 +4064,7 @@ body{--ios-bg:#f2f2f7}
 #reports .fuelrows>div:last-child{border-bottom:0}
 #reports .fuelrows span{color:#53627a;font-size:14.5px}
 #reports .fuelrows b{font-size:16px;font-variant-numeric:tabular-nums}
-@media(max-width:340px){}
+
 #recordDialog #fLitres,#recordDialog #fCost,#recordDialog #fKm{-moz-appearance:textfield;appearance:textfield}
 #recordDialog #fLitres::-webkit-outer-spin-button,#recordDialog #fLitres::-webkit-inner-spin-button,#recordDialog #fCost::-webkit-outer-spin-button,#recordDialog #fCost::-webkit-inner-spin-button,#recordDialog #fKm::-webkit-outer-spin-button,#recordDialog #fKm::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #reports .dashmini .rep-wide{grid-column:1/-1}
@@ -4232,14 +4174,14 @@ body{--ios-bg:#f2f2f7}
 @media(max-width:720px){
 #recordDialog[data-mode="expense"] form{padding-bottom:0;scrollbar-width:none}
 #recordDialog[data-mode="expense"] form::-webkit-scrollbar,#recordDialog[data-mode="expense"] .formgrid::-webkit-scrollbar{display:none}
-#recordDialog[data-mode="expense"] .formgrid>.typechips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none}
+#recordDialog[data-mode="expense"] .formgrid>.typechips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none}
 #recordDialog[data-mode="expense"] .formgrid>.typechips::-webkit-scrollbar{display:none}
 #recordDialog[data-mode="expense"] .typechips button{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;font-size:15px}
 #recordDialog[data-mode="expense"] .typechips button.hidden{display:none}
 #recordDialog[data-mode="expense"] .typechips .chip-ico{width:20px;height:20px}
 #recordDialog[data-mode="expense"] #expenseHistory{display:none}
 #recordDialog[data-mode="expense"] .date-quick{display:flex;gap:8px;padding:0 0 14px}
-#recordDialog[data-mode="expense"] .date-quick button{min-height:36px;padding:0 14px;border:1px solid #dfe6f0;border-radius:999px;background:var(--white);color:var(--blue);font-size:14px;font-weight:600}
+#recordDialog[data-mode="expense"] .date-quick button{min-height:36px;padding:0 14px;border:1px solid #dfe6f0;border-radius:999px;font-size:14px;font-weight:600}
 #recordDialog[data-mode="expense"] #saveRecord:disabled{opacity:.45;box-shadow:none}
 }
 @media(max-width:720px){#recordDialog[data-mode="expense"] .formgrid>.typechips{min-height:58px;align-self:start}#recordDialog[data-mode="expense"] .formgrid>.veh-card{align-self:start}}
@@ -4322,7 +4264,7 @@ body{--ios-bg:#f2f2f7}
 @media(max-width:720px){
 #recordDialog[open][data-mode="expense"]{background:radial-gradient(130% 42% at 50% 0,var(--acc-soft),#f4f6fb 72%) ,#f4f6fb;animation:sheetUp .38s cubic-bezier(.2,.9,.25,1)}
 #recordDialog[data-mode="expense"] form{background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
-#recordDialog[data-mode="expense"] .dialoghead{display:flex;align-items:center;gap:12px;background:transparent;padding:18px 0 10px}
+#recordDialog[data-mode="expense"] .dialoghead{display:flex;align-items:center;gap:12px}
 #recordDialog[data-mode="expense"] .rec-glyph{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--acc) 38%,transparent);transition:background .3s}
 #recordDialog[data-mode="expense"] .rec-glyph svg{width:24px;height:24px;stroke:currentColor;fill:none;animation:popIn .35s ease}
 #recordDialog[data-mode="expense"] .rec-titles{flex:1;min-width:0}
@@ -4330,14 +4272,14 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .dialoghead h2{font-size:30px;line-height:1.05;letter-spacing:-.9px}
 #recordDialog[data-mode="expense"] .dialoghead .iconbtn{background:#fff;border:1px solid #e6ebf4;box-shadow:var(--card-sh);color:var(--ink)}
 /* category pills */
-#recordDialog[data-mode="expense"] .typechips button{background:#fff;border:1px solid #e6ebf4;color:var(--ink-2);box-shadow:var(--card-sh);transition:transform .18s,background .25s,color .25s,box-shadow .25s}
+#recordDialog[data-mode="expense"] .typechips button{background:#fff;border:1px solid #e6ebf4;color:var(--ink-2);transition:transform .18s,background .25s,color .25s,box-shadow .25s}
 #recordDialog[data-mode="expense"] .typechips button:active{transform:scale(.95)}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Fuel"] .chip-ico{color:#2f6bff}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Other Expense"] .chip-ico{color:#7a5af8}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Insurance"] .chip-ico{color:#0e9f68}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Repair"] .chip-ico{color:#ee7f12}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Refund"] .chip-ico{color:#e03e78}
-#recordDialog[data-mode="expense"] .typechips button.active{background:linear-gradient(145deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 40%,transparent)}
+#recordDialog[data-mode="expense"] .typechips button.active{background:linear-gradient(145deg,var(--acc2),var(--acc));border-color:transparent;color:#fff}
 #recordDialog[data-mode="expense"] .typechips button.active .chip-ico{color:#fff}
 /* hero amount */
 #recordDialog[data-mode="expense"] .amount-hero{padding:6px 4px 2px;text-align:center}
@@ -4386,7 +4328,7 @@ body{--ios-bg:#f2f2f7}
 }
 @media(max-width:720px){
 
-#recordDialog[data-mode="expense"] .dialoghead{position:sticky;top:0;z-index:4;margin:0 -16px;padding:18px 16px 12px;background:#f1f4fb;}
+#recordDialog[data-mode="expense"] .dialoghead{position:sticky;top:0;z-index:4;margin:0 -16px;padding:18px 16px 12px;background:#f1f4fb}
 }
 @media(max-width:720px){
 #recordDialog[data-mode="expense"] .formgrid>.typechips{padding:12px 16px 22px;margin:-10px -16px -14px}
@@ -4394,7 +4336,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] #saveRecord{white-space:nowrap}
 }
 @media(max-width:360px){
-#recordDialog[data-mode="expense"] .dialoghead h2{font-size:25px;white-space:nowrap}
+#recordDialog[data-mode="expense"] .dialoghead h2{white-space:nowrap}
 #recordDialog[data-mode="expense"] .rec-glyph{width:40px;height:40px;border-radius:13px}
 #recordDialog[data-mode="expense"] #saveRecord{font-size:15px;padding:0 6px}
 #recordDialog[data-mode="expense"] .amount-hero .costfield input{font-size:46px}
@@ -4835,7 +4777,7 @@ body{--ios-bg:#f2f2f7}
 #overview .nextcard .nextcar.automatic{background:linear-gradient(160deg,#9b6cf0,#6a3fc8)}
 #overview .nextcard .nextcar svg{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #overview .nextcard .nextcar b{font-size:11px}
-@media(max-width:360px){#overview .nextcard .nextcar{width:64px}#overview .nextcard .nextcar svg{width:32px;height:32px}}
+
 #overview .nextcard .nextcar{top:0;padding:8px 0 7px;gap:3px}
 #overview .nextcard .nextcar svg{width:34px;height:34px}
 @media(max-width:360px){#overview .nextcard .nextcar{width:54px;border-radius:14px}#overview .nextcard .nextcar svg{width:28px;height:28px}#overview .nextcard .nextcar b{font-size:8.5px;letter-spacing:.02em}#overview .nextcard .nexttime{font-size:21px!important}}
@@ -5030,7 +4972,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] #amountHero label.costfield input{font-size:42px!important;font-weight:600}
 #recordDialog[data-mode="expense"] label.costfield{letter-spacing:.8px;font-weight:500}
 #recordDialog .cs-range button{white-space:nowrap}
-@media(max-width:380px){#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-full{display:none}#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-short{display:inline}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#recordDialog[data-mode="expense"] #vehCard .veh-opt{padding:8px 10px;gap:8px}}
+@media(max-width:380px){#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-full{display:none}#recordDialog[data-mode="expense"] #vehCard .veh-opt .vn-short{display:inline}#recordDialog[data-mode="expense"] #vehCard .veh-opt .veh-copy small:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#recordDialog[data-mode="expense"] #vehCard .veh-opt{gap:8px}}
 b,strong,th{font-weight:600}
 #overview .nextcard .nextcar,#overview .nextcard .nextcar.automatic{background:transparent;box-shadow:none;border-radius:0;padding:2px 0 0;gap:4px}
 #overview .nextcard .nextcar svg{stroke:#fff;opacity:.92}
@@ -5052,10 +4994,10 @@ b,strong,th{font-weight:600}
 #log .log-hero .lh-date{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 #log .log-hero .lh-amt{display:block;margin:6px 0 2px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 #log .log-hero .lh-lbl{margin:0;font-size:14px}
-#log .log-hero .lh-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-#log .log-hero .lh-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#f5f7fb;font-size:15px;color:#4a5875}
-#log .log-hero .lh-pill svg{width:18px;height:18px;fill:none;stroke:#e0a10f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#log .log-hero .lh-pill b{font-weight:600;color:#10294a;font-variant-numeric:tabular-nums}
+
+
+
+
 #log .log-list-heading h3:after{display:none}
 
 #log .log-extra-filter summary{border:0!important;background:transparent!important;box-shadow:none!important;font-weight:400;font-size:15px;min-height:32px;padding:0 2px}
@@ -5120,7 +5062,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList>*,#log #logList .payrow{animation-fill-mode:backwards!important}
 #log #logList .payrow>.record:active{background:#fff}
 #log #logList .payrow:active{background:#faf9f6}
-@media(max-width:380px){#log .log-hero{padding:16px!important}#log .log-hero .lh-stats{gap:6px}#log .log-hero .lh-stats>div{padding:9px 8px}#log .log-hero .lh-stats small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#log .log-hero .lh-stats b{font-size:15px;overflow:visible}#log .log-hero .lh-amt{font-size:38px}}
+@media(max-width:380px){#log .log-hero{padding:16px!important}#log .log-hero .lh-stats{gap:6px}#log .log-hero .lh-stats>div{padding:9px 8px}#log .log-hero .lh-stats small{font-size:11px;text-overflow:ellipsis}#log .log-hero .lh-stats b{font-size:15px;overflow:visible}#log .log-hero .lh-amt{font-size:38px}}
 @media(max-width:380px){#log .log-hero .lh-stats small{white-space:normal;overflow:visible;line-height:1.2}#log .log-hero .lh-stats>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}}
 /* v1.289 Fuel report: steady rows, clear missing-reading notice */
 #fuelCard .fuel-todo{border:0!important;border-left:0!important;border-radius:18px;background:#fff8e8;box-shadow:none;padding:14px 16px}
@@ -5216,18 +5158,18 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"] #vehCard .veh-opt.on{border-color:#2f63d6!important;background:#fff!important}
 #recordDialog[data-mode="expense"][data-car="automatic"] #vehCard .veh-opt.on{border-color:#7650c4!important;background:#fff!important}
 #recordDialog[data-mode="expense"] .car-mini{border-radius:14px}
-#recordDialog[data-mode="expense"] .car-mini .cm-title{margin:0 0 8px;font-size:12px;color:#8a8577;text-transform:uppercase;letter-spacing:.03em}
-#recordDialog[data-mode="expense"] .car-mini .cm-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b5a52}
-#recordDialog[data-mode="expense"] .car-mini .cm-car{display:flex;align-items:center;gap:6px;flex:none}
-#recordDialog[data-mode="expense"] .car-mini .cm-car span:not(.cm-ico){display:grid;line-height:1.2}
-#recordDialog[data-mode="expense"] .car-mini .cm-car.automatic span:not(.cm-ico){text-align:right}
-#recordDialog[data-mode="expense"] .car-mini .cm-car b{font-size:14px;font-weight:600;color:#14233b;font-variant-numeric:tabular-nums}
-#recordDialog[data-mode="expense"] .car-mini .cm-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#e9f0fd;color:#2f63d6;flex:none}
-#recordDialog[data-mode="expense"] .car-mini .automatic .cm-ico{background:#f1ecfb;color:#7650c4}
-#recordDialog[data-mode="expense"] .car-mini .cm-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#recordDialog[data-mode="expense"] .car-mini .cm-bar{flex:1;min-width:30px;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ecebe5}
-#recordDialog[data-mode="expense"] .car-mini .cm-bar i{display:block;height:100%;transition:width .5s ease}
-#recordDialog[data-mode="expense"] .car-mini .cm-bar i.manual{background:#2f63d6}#recordDialog[data-mode="expense"] .car-mini .cm-bar i.automatic{background:#7650c4}
+
+
+
+
+
+
+
+
+
+
+
+
 #recordDialog[data-mode="expense"] .record-panel,#recordDialog[data-mode="expense"] .record-comment-field,#recordDialog[data-mode="expense"] .cat-fields{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
 #recordDialog[data-mode="expense"] #saveRecord{background:#14233b!important;border-color:#14233b!important;color:#fff!important;border-radius:16px!important;box-shadow:none!important}
 #recordDialog[data-mode="expense"] #deleteRecord{background:transparent!important;border:0!important;box-shadow:none!important;color:#c2410c!important;font-weight:500}
@@ -5308,4 +5250,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-sort{margin-right:-4px}
 /* v1.298: the per-car month line belongs to the expense sheet only */
 #recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
-:root{--css-ver:304}
+:root{--css-ver:305}
