@@ -4,11 +4,11 @@
 // - Revenue (earned)  = value of completed lessons (totals().income). Advance payments are not revenue by themselves.
 // - Collected         = money received in the period: paid normal lessons (by lesson date) + retained individual-lesson receipts of lessons moved into a course (by receipt date) + course/package payments (by payment date).
 // - Outstanding       = completed lessons not paid yet + course/package amounts still due (packages bought in the period).
-// - Expenses          = cost of Fuel, Maintenance, Insurance, Refund and other expense records (totals().expenses).
+// - Expenses          = cost of Fuel, Maintenance, Insurance and other expense (incl. any old Refund records) records (totals().expenses).
 // - Net profit        = Revenue − Expenses.
 // - Cash after expenses = Collected − Expenses (money actually in hand; changes when a payment is received).
 
-const DASH_CATS=["Fuel","Maintenance","Insurance","Other (incl. refunds)"];
+const DASH_CATS=["Fuel","Maintenance","Insurance","Other"];
 const dashCatOf=e=>e.type==="Fuel"?0:e.type==="Repair"?1:e.type==="Insurance"?2:3;
 const dashRound=n=>Math.round(n*100)/100;
 let dashRange="12",dashMonth=null,dashDay=null,dashPrevTab=null;

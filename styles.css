@@ -2814,7 +2814,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #recordDialog[data-mode="expense"] .typechips button{line-height:1.2;text-align:center;background:#f7f9fd}
 #recordDialog[data-mode="expense"] .typechips button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Fuel"],#recordDialog[data-mode="expense"] .typechips button[data-type="Other Expense"],#recordDialog[data-mode="expense"] .typechips button[data-type="Insurance"]{grid-column:span 2}
-#recordDialog[data-mode="expense"] .typechips button[data-type="Repair"],#recordDialog[data-mode="expense"] .typechips button[data-type="Refund"]{grid-column:span 3}
+#recordDialog[data-mode="expense"] .typechips button[data-type="Repair"]{grid-column:span 3}
 #recordDialog[data-mode="expense"] .typechips button.active{color:var(--white)}
 #recordDialog[data-mode="expense"] .record-panel{padding:14px;background:var(--white)}
 #recordDialog[data-mode="expense"] .record-rate-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -4256,7 +4256,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-cat="Other Expense"]{--acc:#7a5af8;--acc2:#a591ff;--acc-soft:#efeaff}
 #recordDialog[data-cat="Insurance"]{--acc:#0e9f68;--acc2:#3fcb90;--acc-soft:#e1f7ec}
 #recordDialog[data-cat="Repair"]{--acc:#ee7f12;--acc2:#ffae55;--acc-soft:#fff0dc}
-#recordDialog[data-cat="Refund"]{--acc:#e03e78;--acc2:#ff7ea8;--acc-soft:#ffe5ee}
+
 #recordDialog .rec-glyph{display:none}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes riseIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
@@ -4278,7 +4278,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Other Expense"] .chip-ico{color:#7a5af8}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Insurance"] .chip-ico{color:#0e9f68}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Repair"] .chip-ico{color:#ee7f12}
-#recordDialog[data-mode="expense"] .typechips button[data-type="Refund"] .chip-ico{color:#e03e78}
+
 #recordDialog[data-mode="expense"] .typechips button.active{background:linear-gradient(145deg,var(--acc2),var(--acc));border-color:transparent;color:#fff}
 #recordDialog[data-mode="expense"] .typechips button.active .chip-ico{color:#fff}
 /* hero amount */
@@ -4488,10 +4488,10 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-t span{grid-column:1}
 #recordDialog .cs-t b{grid-column:2;grid-row:1/span 2}
 @media(max-width:360px){#recordDialog .cs-card b{font-size:17px}#recordDialog .cs-t b{font-size:20px}}
-/* v1.229 — no new refunds: four category tiles; a fifth only while an old Refund is being edited */
+/* four category tiles (Refund removed in v1.306) */
 #recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(4,minmax(0,1fr))}
-#recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:360px){#recordDialog[data-mode="expense"] .formgrid>.typechips:has([data-type="Refund"]:not(.hidden)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
 
 /* ===== v1.232 — New expense, calmer look (display only): one accent, flat cards, no glow/animation ===== */
 #recordDialog[data-mode="expense"],#recordDialog[data-mode][data-cat]{--acc:#2f5fe0;--acc2:#2f5fe0;--acc-soft:#eef2fc;--card-sh:0 1px 2px #101c3308}
@@ -5250,4 +5250,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-sort{margin-right:-4px}
 /* v1.298: the per-car month line belongs to the expense sheet only */
 #recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
-:root{--css-ver:305}
+:root{--css-ver:306}

@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-17 — v1.306: Refund option removed from the expense sheet (tile, fields, labels, CSS). Old Refund records stay readable/editable as Refund; no data change. Real iPhone not tested.
+
 - 2026-12-17 — v1.305: removed 119 overridden declarations in @media blocks + 17 rules with names absent from HTML/JS (risk-measured; 14 states x 3 widths computed-style check, 0 value differences). Real iPhone not tested.
 
 - 2026-12-17 — Claude, v1.299–v1.303 (all merged by me, PRs #413, #416, #417, #418; CI green each time). v1.299 perf audit: scripts deferred in head (later reworked by another agent in v1.300). v1.301 audio: `sessionPlay` pauses page `<audio>` (Dua/Islamic) and `playCue` pauses a playing, non-finishing session file, so timer audio no longer mixes (cause from source reading; not reproduced on a device). v1.302: student card stat label "Lessons (1 h each)" (it counts 1-hour units, list heading counts records). v1.303 faster render: `courseLessons`/`lessonsOf` memoised only during `render()` (`_rc`, set after `recomputeAlloc`, cleared in `finally`; code that sorts a result must copy), odometer card O(n); synthetic render 1109 -> ~270 ms. Other agents: do not mutate state inside `_render()` without thinking about `_rc`. No storage/sync/data change. Tests: node --test 213/213, 6 Chromium browser checks. Not run: real iPhone, live data, Pages deploy verification.
