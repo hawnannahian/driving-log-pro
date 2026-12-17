@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-17 — Claude, v1.299–v1.303 (all merged by me, PRs #413, #416, #417, #418; CI green each time). v1.299 perf audit: scripts deferred in head (later reworked by another agent in v1.300). v1.301 audio: `sessionPlay` pauses page `<audio>` (Dua/Islamic) and `playCue` pauses a playing, non-finishing session file, so timer audio no longer mixes (cause from source reading; not reproduced on a device). v1.302: student card stat label "Lessons (1 h each)" (it counts 1-hour units, list heading counts records). v1.303 faster render: `courseLessons`/`lessonsOf` memoised only during `render()` (`_rc`, set after `recomputeAlloc`, cleared in `finally`; code that sorts a result must copy), odometer card O(n); synthetic render 1109 -> ~270 ms. Other agents: do not mutate state inside `_render()` without thinking about `_rc`. No storage/sync/data change. Tests: node --test 213/213, 6 Chromium browser checks. Not run: real iPhone, live data, Pages deploy verification.
+
 - 2026-12-16 — v1.300: perf part 2 on top of #413 (late-load Reports/Islamic scripts via loadLateJs, rAF layout reads, low-priority header image, 173 dead CSS declarations). Superseded my PR #414 (conflicted with #413). Real iPhone not tested.
 
 - 2026-12-14 — v1.298: fix v1.295 regression — .veh-mo only in expense mode (fillVehMonth guard + CSS). Owner reported it from the lesson sheet.
@@ -465,7 +467,7 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 
 ## Latest verified project state
-- **main** after PR #316: footer **v1.206**, Service Worker cache **`nahians-schedule-cache-v270`**. GitHub Pages deployments were checked successful up to v1.202 (run for `58daff3`); re-check Actions for later runs before claiming deployment.
+- **main** after PR #418 (`bb158cc`): footer **v1.303**, Service Worker cache **`nahians-schedule-cache-v368`** (source state; Pages deployment not verified by me). GitHub Pages deployments were checked successful up to v1.202 (run for `58daff3`); re-check Actions for later runs before claiming deployment.
 - Latest releases: v1.110 owner's recorded timer voices (PR #192), v1.111 touch targets (PR #193), v1.112 minimum text size (PR #197), v1.113 design tokens (PR #199), v1.114 tab-bar aria-current (PR #201); PR #194 is tooling/docs only.
 - Other recent releases: v1.68 daily cloud backup, v1.70 realistic car header image, v1.71-v1.74 (ChatGPT) Students/Forms/bottom-nav/profile UX.
 - **Open PRs:** #13 only (verified 2026-11-17; #73 was closed as superseded the same day). Older "DRAFT" labels on earlier ChatGPT entries below are historical wording; check GitHub for the real state.
