@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-17 — v1.304: removed 119 overridden declarations in @media blocks + 17 rules with names absent from HTML/JS (risk-measured; 14 states x 3 widths computed-style check, 0 value differences). Real iPhone not tested.
+
 - 2026-12-16 — v1.300: perf part 2 on top of #413 (late-load Reports/Islamic scripts via loadLateJs, rAF layout reads, low-priority header image, 173 dead CSS declarations). Superseded my PR #414 (conflicted with #413). Real iPhone not tested.
 
 - 2026-12-14 — v1.298: fix v1.295 regression — .veh-mo only in expense mode (fillVehMonth guard + CSS). Owner reported it from the lesson sheet.
