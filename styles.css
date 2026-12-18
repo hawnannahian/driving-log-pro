@@ -5300,4 +5300,10 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-c:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ec,#8a8577)}
 #log .log-exp .lx-c b{font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
 #log .log-exp .lx-c.Fuel{--ec:#e0a10f}#log .log-exp .lx-c.Insurance{--ec:#2c8a63}#log .log-exp .lx-c.Repair{--ec:#b45309}#log .log-exp .lx-c.CarPurchase{--ec:#c2416b}#log .log-exp .lx-c.OtherExpense{--ec:#8a8577}#log .log-exp .lx-c.Refund{--ec:#6d7891}
-:root{--css-ver:311}
+/* v1.312 visible way back to both cars */
+#log .log-exp .lx-both{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--calm-ink);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;animation:calmRise .3s var(--glide) both}
+#log .log-exp .lx-both.hidden{display:none}
+#log .log-exp .lx-both:active{transform:scale(.96)}
+#log .log-exp .lx-both svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){#log .log-exp .lx-both{animation:none}}
+:root{--css-ver:312}

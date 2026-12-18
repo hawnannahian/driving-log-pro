@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-18 — v1.312: Log › Expenses shows a "Show both cars" button when one car is chosen. Real iPhone not tested.
+
 - 2026-12-18 — v1.311: Log › Expenses polish — car cards are the only car switch, category line, tags only for both cars, ring hidden in Expenses, animated total. Real iPhone not tested.
 
 - 2026-12-18 — v1.310: Log › Expenses shows a month card split by car (All/Manual/Auto, month arrows) and Manual/Auto tags on rows; list follows the same month + car. New CI step tests/browser/log-exp-cars.mjs. Real iPhone not tested.
