@@ -1,3 +1,8 @@
+## v1.312 — Log › Expenses: "Show both cars" button (cache v377)
+
+- Owner could not find the combined view after v1.311 removed the All switch. When one car is chosen, a dark "✕ Show both cars" button now appears under the total; it is hidden while both cars are shown. Tapping the selected car card again still works too.
+- No data change. `tests/browser/log-exp-cars.mjs` covers the button. Not tested on a real iPhone.
+
 ## v1.311 — Log › Expenses polish (cache v376)
 
 - Owner asked for the better version ("Apply") after a self-review of v1.310. The All/Manual/Auto switch is removed: the two car cards are the only switch (tap again for both; the other card dims). New category line under the bar (Fuel / Insurance / Maintenance / Car purchase / Other, for the chosen car). Manual/Auto row tags only when both cars are shown. The lesson ring ("1 to go") is hidden while Expenses is open. The total counts up like the other Log amounts (`tweenEuro`); month arrows are larger round buttons. Dead `.lx-seg` CSS removed.

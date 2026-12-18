@@ -27,6 +27,11 @@ eq(E(await st()),{t:"284,00 €",m:"187,00 €",a:"284,00 €",n:"2 records",tag
 eq(await page.evaluate(()=>[...document.querySelectorAll("#logExpCats .lx-c")].map(x=>x.textContent.replace(/\s/g," "))),["Fuel74,00 €","Insurance210,00 €"],"categories for auto");
 await page.click('#logExpHero .lx-cars [data-lc="automatic"]');await page.waitForTimeout(200);
 eq((await st()).n,"4 records","tapping the selected car card again shows both");
+ok(await page.evaluate(()=>!$("logExpBoth").offsetParent),"no Show both button when both are shown");
+await page.click('#logExpHero .lx-cars [data-lc="manual"]');await page.waitForTimeout(200);
+ok(await page.isVisible("#logExpBoth"),"Show both button appears for one car");
+await page.click("#logExpBoth");await page.waitForTimeout(900);
+eq(E(await st()).t,"471,00 €","Show both cars returns to the combined total");ok(await page.evaluate(()=>!$("logExpBoth").offsetParent),"button hides again");
 await page.click("#logExpPrev");await page.waitForTimeout(900);
 eq(E(await st()),{t:"50,00 €",m:"50,00 €",a:"0,00 €",n:"1 record",tags:"Manual"},"previous month");
 ok(!(await page.evaluate(()=>$("logExpNext").disabled)),"next enabled in a past month");

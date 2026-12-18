@@ -953,8 +953,8 @@ function fillLogExp(){const mon=logExpMonth(),now=dateISO(new Date()).slice(0,7)
  $("logExpSub").textContent=logCar==="manual"?"manual car only":logCar==="automatic"?"automatic car only":"both cars";
  $("logExpBarM").style.flexGrow=String(logCar==="automatic"?0:m);$("logExpBarA").style.flexGrow=String(logCar==="manual"?0:a);
  $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
- document.querySelectorAll("#logExpHero [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.classList.toggle("dim",logCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
- $("logExpNext").disabled=mon>=now;}
+ document.querySelectorAll("#logExpHero .lx-cars [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.classList.toggle("dim",logCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
+ $("logExpNext").disabled=mon>=now;$("logExpBoth").classList.toggle("hidden",logCar==="all");}
 $("logExpHero").addEventListener("click",ev=>{const c=ev.target.closest("[data-lc]"),p=ev.target.closest("#logExpPrev,#logExpNext");
  if(c)logCar=logCar===c.dataset.lc?"all":c.dataset.lc;
  else if(p){const [y,mo]=logExpMonth().split("-").map(Number),d=new Date(y,mo-1+(p.id==="logExpNext"?1:-1),1);logExpMon=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
