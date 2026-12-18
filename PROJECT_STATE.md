@@ -1,3 +1,8 @@
+## v1.311 — Log › Expenses polish (cache v376)
+
+- Owner asked for the better version ("Apply") after a self-review of v1.310. The All/Manual/Auto switch is removed: the two car cards are the only switch (tap again for both; the other card dims). New category line under the bar (Fuel / Insurance / Maintenance / Car purchase / Other, for the chosen car). Manual/Auto row tags only when both cars are shown. The lesson ring ("1 to go") is hidden while Expenses is open. The total counts up like the other Log amounts (`tweenEuro`); month arrows are larger round buttons. Dead `.lx-seg` CSS removed.
+- No data, storage, sync or report change. `tests/browser/log-exp-cars.mjs` updated (categories, ring, tags). Not tested on a real iPhone.
+
 ## v1.310 — Log › Expenses: spending by car (cache v375)
 
 - Owner approved the sample ("Apply"). With the Expenses filter, the "lesson value today" card is replaced by a month card: "Spent · <month>" with ‹ › month arrows (no future months), the total, an All / Manual / Auto switch, a Manual/Automatic bar and two car cards (tap a selected card again for both). The list below shows the same month and car, and each row has a small Manual / Auto tag.
