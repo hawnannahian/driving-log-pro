@@ -5271,9 +5271,6 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-nav button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:12px;color:var(--calm-mute);cursor:pointer}
 #log .log-exp .lx-nav button:disabled{opacity:.3;cursor:default}
 #log .log-exp .lx-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#log .log-exp .lx-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;margin:14px 0;border-radius:12px;background:#ecebe5}
-#log .log-exp .lx-seg button{min-height:38px;border:0;border-radius:9px;background:none;font:inherit;font-size:15px;color:var(--calm-mute);cursor:pointer;transition:background .2s,color .2s}
-#log .log-exp .lx-seg button.on{background:#fff;color:var(--calm-ink);font-weight:600;box-shadow:0 1px 3px #14233a1a}
 #log .log-exp .lx-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ecebe5}
 #log .log-exp .lx-bar i{display:block;flex:0 1 0;min-width:0;transition:flex-grow .35s var(--glide)}
 #log .log-exp .lx-bar i.m,#log .log-exp .lx-dot.m{background:#2f63d6}
@@ -5287,4 +5284,20 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:6px;font-size:11px;font-style:normal;font-weight:600;vertical-align:2px}
 #log #logList .lx-tag.manual{background:#e9f0fd;color:#1f4fb0}
 #log #logList .lx-tag.automatic{background:#f1ecfb;color:#5b3aa8}
-:root{--css-ver:310}
+/* v1.311 Log › Expenses polish: car cards are the only switch, categories, calmer chrome */
+#log.lx-on .log-ring{display:none!important}
+#log .log-exp .lx-nav{gap:6px;margin:-6px -6px -6px 0}
+#log .log-exp .lx-nav button{width:40px;height:40px;border-radius:50%;background:var(--calm-bg);color:var(--calm-ink)}
+#log .log-exp .lx-nav svg{width:18px;height:18px;stroke-width:2.4}
+#log .log-exp .lx-nav button:disabled{opacity:.35}
+#log .log-exp .lx-cars{margin-top:16px}
+#log .log-exp .lx-cars button{transition:border-color .2s,opacity .25s,transform .18s}
+#log .log-exp .lx-cars button:active{transform:scale(.97)}
+#log .log-exp .lx-cars button.dim{opacity:.45}
+#log .log-exp .lx-bar{margin-top:14px;height:8px}
+#log .log-exp .lx-cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+#log .log-exp .lx-c{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--calm-mute);white-space:nowrap}
+#log .log-exp .lx-c:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ec,#8a8577)}
+#log .log-exp .lx-c b{font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
+#log .log-exp .lx-c.Fuel{--ec:#e0a10f}#log .log-exp .lx-c.Insurance{--ec:#2c8a63}#log .log-exp .lx-c.Repair{--ec:#b45309}#log .log-exp .lx-c.CarPurchase{--ec:#c2416b}#log .log-exp .lx-c.OtherExpense{--ec:#8a8577}#log .log-exp .lx-c.Refund{--ec:#6d7891}
+:root{--css-ver:311}
