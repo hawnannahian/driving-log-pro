@@ -22,6 +22,7 @@ await page.click('#logChips [data-lf="expense"]');await page.waitForTimeout(300)
 eq(await page.evaluate(()=>{const c=$("logChips");return c.scrollLeft>2===c.classList.contains("fl");}),true,"left fade matches hidden chips");
 eq(await page.evaluate(()=>[!!$("logExpHero").offsetParent,!!document.querySelector("#log .log-hero:not(.log-exp)").offsetParent]),[true,false],"expense card replaces the lesson card");
 eq(E(await st()),{t:"471,00 €",m:"187,00 €",a:"284,00 €",n:"4 records",tags:"Auto,Auto,Manual,Manual"},"all cars, this month");
+eq(await page.evaluate(()=>[!!document.querySelector("#logExpIcoM svg"),!!document.querySelector("#logExpIcoA svg"),document.querySelectorAll("#logList .lx-tag svg").length]),[true,true,4],"car symbols on cards and tags");
 const cs=await page.evaluate(()=>{const s=carSummary(state.entries,"",dateISO(new Date()).slice(0,7));return [s.manual.cents,s.automatic.cents];});eq(cs,[18700,28400],"same split as carSummary");
 eq(await page.evaluate(()=>[...document.querySelectorAll("#logExpCats .lx-c")].map(x=>x.textContent.replace(/\s/g," "))),["Fuel136,00 €","Insurance210,00 €","Maintenance125,00 €"],"categories for both cars");
 ok(await page.evaluate(()=>!document.querySelector("#log .log-ring").offsetParent),"lesson ring hidden in Expenses");

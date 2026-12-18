@@ -1,3 +1,8 @@
+## v1.314 — Manual/Automatic symbols in Log › Expenses (cache v379)
+
+- Owner approved the sample ("Apply"). The car cards use the app's own manual/automatic gear symbols (`tagSvg`, the same as in the expense sheet) in small blue/purple tiles instead of coloured dots, and the Manual/Auto row tags show the symbol before the word. The colour bar keeps its blue/purple. Unused `.lx-dot` CSS removed.
+- No data change. Not tested on a real iPhone.
+
 ## v1.313 — Thousands spacing + filter-row edge fade (cache v378)
 
 - Owner picked points 2 and 3 of the Log › Expenses review. `euro()` now uses `useGrouping:"always"`: pt-PT on its own does not group 4-digit numbers, so "4058,00 €" becomes "4 058,00 €" (non-breaking space) everywhere in the app. Nothing parses displayed amounts back, so this is display-only.

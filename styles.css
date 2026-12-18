@@ -5273,14 +5273,11 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ecebe5}
 #log .log-exp .lx-bar i{display:block;flex:0 1 0;min-width:0;transition:flex-grow .35s var(--glide)}
-#log .log-exp .lx-bar i.m,#log .log-exp .lx-dot.m{background:#2f63d6}
-#log .log-exp .lx-bar i.a,#log .log-exp .lx-dot.a{background:#7650c4}
 #log .log-exp .lx-cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 #log .log-exp .lx-cars button{min-width:0;text-align:left;border:1.5px solid transparent;border-radius:16px;background:var(--calm-bg);padding:10px 12px;font:inherit;cursor:pointer;transition:border-color .2s}
 #log .log-exp .lx-cars button.on{border-color:var(--calm-ink)}
 #log .log-exp .lx-cars small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--calm-mute);white-space:nowrap}
 #log .log-exp .lx-cars b{display:block;margin-top:2px;font-size:17px;font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log .log-exp .lx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
 #log #logList .lx-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:6px;font-size:11px;font-style:normal;font-weight:600;vertical-align:2px}
 #log #logList .lx-tag.manual{background:#e9f0fd;color:#1f4fb0}
 #log #logList .lx-tag.automatic{background:#f1ecfb;color:#5b3aa8}
@@ -5311,4 +5308,13 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-tools .log-chips:before{left:-3px;margin-left:-3px;margin-right:-25px;background:linear-gradient(90deg,var(--calm-soft) 30%,transparent);border-radius:19px 0 0 19px}
 #log .log-tools .log-chips:after{right:-3px;margin-left:-25px;margin-right:-3px;background:linear-gradient(270deg,var(--calm-soft) 30%,transparent);border-radius:0 19px 19px 0}
 #log .log-tools .log-chips.fl:before,#log .log-tools .log-chips.fr:after{opacity:1}
-:root{--css-ver:313}
+/* v1.314 the app's own manual/automatic symbols on the car cards and row tags */
+#log .log-exp .lx-ico{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;flex:none}
+#log .log-exp .lx-ico.m{background:#e9f0fd;color:#2f63d6}
+#log .log-exp .lx-ico.a{background:#f1ecfb;color:#7650c4}
+#log .log-exp .lx-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#log #logList .lx-tag{display:inline-flex;align-items:center;gap:3px;vertical-align:1px}
+#log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#log .log-exp .lx-bar i.m{background:#2f63d6}
+#log .log-exp .lx-bar i.a{background:#7650c4}
+:root{--css-ver:314}
