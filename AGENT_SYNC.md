@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-18 — Test only (no release): tests/form-fields-guard.test.js scans the record-form submit handler and fails CI if a field the form writes, copies or deletes is missing from `FORM_FIELDS` (v1.315). If it fails, add the named field to `FORM_FIELDS` in app.js. No app asset changed, no cache bump.
+
 - 2026-12-18 — v1.315: record edit no longer drops unknown fields (`keepUnmanaged` + `FORM_FIELDS` in app.js). If you add a new field that the record form writes or deletes, ADD IT TO `FORM_FIELDS`, or an edit will copy the old value back. New CI step tests/browser/edit-preserve.mjs. Real iPhone not tested.
 
 - 2026-12-18 — v1.314: Log › Expenses car cards and Manual/Auto row tags use the app's tagSvg gear symbols. Real iPhone not tested.
