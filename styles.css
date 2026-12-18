@@ -5250,4 +5250,8 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-sort{margin-right:-4px}
 /* v1.298: the per-car month line belongs to the expense sheet only */
 #recordDialog:not([data-mode="expense"]) #vehCard .veh-mo{display:none!important}
-:root{--css-ver:306}
+#toast.has-undo{pointer-events:auto;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.toast-undo{background:none;border:0;color:#ffd27a;font:inherit;font-weight:700;letter-spacing:.02em;min-height:44px;min-width:44px;padding:0 6px;margin:-12px -8px -12px 0;cursor:pointer}
+/* swipe label exists only while swiping/springing back, so the list is never wider than the screen (focus/VoiceOver could scroll it) */
+#log #logList .payrow:not(.swiping):not(.armed):not([data-swiped]):after{display:none}
+:root{--css-ver:307}
