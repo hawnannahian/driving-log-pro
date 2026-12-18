@@ -5254,7 +5254,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 .toast-undo{background:none;border:0;color:#ffd27a;font:inherit;font-weight:700;letter-spacing:.02em;min-height:44px;min-width:44px;padding:0 6px;margin:-12px -8px -12px 0;cursor:pointer}
 /* swipe label exists only while swiping/springing back, so the list is never wider than the screen (focus/VoiceOver could scroll it) */
 #log #logList .payrow:not(.swiping):not(.armed):not([data-swiped]):after{display:none}
-/* v1.308 Car purchase: own expense type, counted in total spending like the others */
+/* v1.309 Car purchase: own expense type, counted in total spending like the others */
 #recordDialog[data-mode="expense"] #typeChips{grid-template-columns:repeat(5,minmax(0,1fr))}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type] span{font-size:11px;letter-spacing:-.25px}
 @media(max-width:360px){#recordDialog[data-mode="expense"] #typeChips{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -5264,4 +5264,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #recordDialog[data-mode="expense"][data-view="history"] .CarPurchase{--ec:#c2416b;--eb:#fbe8ef}
 #log .recordicon.exp.CarPurchase{background:#fbe8ef;color:#c2416b}
 .dc4{stroke:#c2416b;background:#c2416b}
-:root{--css-ver:308}
+:root{--css-ver:309}

@@ -1,9 +1,13 @@
-## v1.308 — "Car purchase" expense type (cache v373)
+## v1.309 — "Car purchase" expense type (cache v374)
 
 - Owner decision ("All together"): a vehicle purchase gets its own expense type `Car Purchase` (label "Car purchase", tile "Purchase") so it no longer hides in Other, but it is counted in total spending, profit and car totals exactly like every other expense (`totals()` sums `cost` of all types).
 - Added to: `TYPES` (CSV import accepts it), `TYPE_LABEL`, `#fType` option, expense-sheet tile + icon, `CAT_FIELDS` (optional "Vehicle"), save label "Save Purchase", History order/colour, Reports dashboard 5th category "Car purchase" (`dc4`).
 - Layout: expense tiles are 5 in one row (3 columns at ≤360 px); tile labels 11px so "Maintenance" is not cut. The car card month line wraps a 4-digit amount to its own line instead of cutting it.
 - No data change: no record is retyped or migrated. The owner moves an old purchase from Other to Purchase by editing it. New CI test `tests/browser/car-purchase.mjs`. Not tested on a real iPhone.
+## v1.308 — Lesson index for student/course stats (cache v373)
+
+- Owner-approved item 4. While `render()` (and the dashboard draw) runs, one pass builds read-only indexes (lessons by course, by student id, by normalised name; order kept) used by `lessonsOf`/`courseLessons` instead of scanning every entry per student/course. Nothing is written onto records; outside render the plain scans are used. Synthetic benchmark (4000 entries / 200 students): render ~255 -> ~190 ms, opening Reports ~250 -> ~180 ms.
+- Safety: `tests/browser/accounting-invariants.mjs` now compares indexed lists with the plain scans (same ids, same order, incl. same-name/sid ambiguity) and fails if the index writes fields onto records; verified it fails when the ambiguity rule is broken. Old-vs-new Reports text identical on synthetic data. No storage/sync change. Not tested on a real iPhone.
 
 ## v1.307 — Undo after Mark paid / swipe-to-pay (cache v372)
 

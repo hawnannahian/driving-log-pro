@@ -5,7 +5,7 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
-- 2026-12-18 — v1.308: new expense type `Car Purchase` (counted in all totals like other expenses; own History/Reports category `dc4`; 5 expense tiles). No migration. New CI step tests/browser/car-purchase.mjs. Real iPhone not tested.
+- 2026-12-18 — v1.309: new expense type `Car Purchase` (counted in all totals like other expenses; own History/Reports category `dc4`; 5 expense tiles). No migration. New CI step tests/browser/car-purchase.mjs. Real iPhone not tested.
 
 - 2026-12-18 — v1.307: Undo (6 s) after Mark paid / swipe-to-pay via `toast(s,undo)`; swipe label only rendered while swiping (fixes hidden sideways overflow of #logList). New CI step tests/browser/pay-undo.mjs. Real iPhone not tested.
 

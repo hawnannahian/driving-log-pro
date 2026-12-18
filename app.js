@@ -318,7 +318,9 @@ const courseShareH=(e,c)=>{const p=allocParts(e);return p?round4(p.filter(x=>x.i
 // v1.303 — read-only memo, alive only while render() runs (after recomputeAlloc, before any edit): the same course/student lesson lists were rebuilt by scanning every entry many times per render.
 let _rc=null;
 const withRC=f=>{if(_rc)return f();_rc={};try{return f();}finally{_rc=null;}};
-const courseLessons=c=>{const k=_rc&&c&&c.id!==undefined?"c"+c.id:null;if(k&&_rc[k])return _rc[k];const r=state.entries.filter(e=>e.type==="Lesson"&&(e.course===c.id||(Array.isArray(e.courseAlloc)&&e.courseAlloc.some(x=>x&&x.c===c.id))));if(k)_rc[k]=r;return r;};
+// v1.307 — one pass builds lesson indexes (by course, by student id, by normalised name) for the whole render; lists keep the original entry order and equal the plain scans below (tests/browser/accounting-invariants.mjs compares both).
+const rcIndex=()=>{if(_rc.__i)return _rc.__i;const byCourse=new Map(),bySid=new Map(),byName=new Map(),pos=new Map(),add=(m,k,e)=>{let l=m.get(k);if(!l)m.set(k,l=[]);l.push(e);};state.entries.forEach((e,p)=>{if(e.type!=="Lesson")return;pos.set(e,p);const cs=new Set();if(e.course!==undefined)cs.add(e.course);if(Array.isArray(e.courseAlloc))e.courseAlloc.forEach(x=>{if(x&&x.c!==undefined)cs.add(x.c);});cs.forEach(c=>add(byCourse,c,e));if(e.sid)add(bySid,e.sid,e);add(byName,normName(e.student),e);});return _rc.__i={byCourse,bySid,byName,pos};};
+const courseLessons=c=>{const k=_rc&&c&&c.id!==undefined?"c"+c.id:null;if(k&&_rc[k])return _rc[k];const r=k?(rcIndex().byCourse.get(c.id)||[]):state.entries.filter(e=>e.type==="Lesson"&&(e.course===c.id||(Array.isArray(e.courseAlloc)&&e.courseAlloc.some(x=>x&&x.c===c.id))));if(k)_rc[k]=r;return r;};
 // Oldest course first; null when the student's courses together cannot cover the hours.
 function planCourseAlloc(student,need,exceptId){let left=round4(need);const parts=[];for(const c of courses().filter(stuIs(student)).sort((a,b)=>(a.date||"").localeCompare(b.date||""))){const f=courseFreeH(c,exceptId);if(f<=.001)continue;const t=round4(Math.min(f,left));parts.push({c:c.id,h:t});left=round4(left-t);if(left<=.001)break;}return left<=.001&&parts.length?parts:null;}
 const pooledFreeH=(student,exceptId)=>round4(courses().filter(stuIs(student)).reduce((t,c)=>t+courseFreeH(c,exceptId),0));
@@ -357,7 +359,11 @@ function recomputeAlloc(){const left={},byStu={},prior={};for(const p of [...pkg
  pkgLeftMap=left;}
 const pkgLeft=p=>Math.max(0,round4(pkgLeftMap[p.id]??Number(p.hours)??0));
 const pkgUsed=id=>{const p=pkgById(id);return p?round4(Number(p.hours)-pkgLeft(p)):0;};
-const lessonsOf=who=>{let k=null;if(_rc){const w=who&&typeof who==="object"?who:null;k=w?"s"+(w.student!==undefined?"r"+w.sid+"|"+w.student:"i"+w.id+"|"+w.name):"n"+who;if(_rc[k])return _rc[k];}const m=stuIs(who),r=state.entries.filter(e=>e.type==="Lesson"&&m(e));if(k)_rc[k]=r;return r;};
+const lessonsOf=who=>{let k=null;if(_rc){const w=who&&typeof who==="object"?who:null;k=w?"s"+(w.student!==undefined?"r"+w.sid+"|"+w.student:"i"+w.id+"|"+w.name):"n"+who;if(_rc[k])return _rc[k];}
+ let r;if(k){const w=who&&typeof who==="object"?who:null,rec=!!w&&w.student!==undefined,nm=w?(rec?w.student:w.name):who,id=w?(rec?w.sid:w.id):undefined,ix=rcIndex(),named=ix.byName.get(normName(nm))||[];
+  if(!id)r=named;else{const amb=nameCount(nm)>1,s=ix.bySid.get(id)||[];r=amb?s:s.concat(named.filter(e=>!e.sid)).sort((x,y)=>ix.pos.get(x)-ix.pos.get(y));}}
+ else{const m=stuIs(who);r=state.entries.filter(e=>e.type==="Lesson"&&m(e));}
+ if(k)_rc[k]=r;return r;};
 function studentStats(s){const L=lessonsOf(s),D=L.filter(isDone),P=pkgs().filter(stuIs(s)),C=courses().filter(stuIs(s)),open=C.find(c=>courseLeftH(c)>.001)||null;return{lessons:L.length,done:D.length,doneUnits:unitsOf(D),hours:D.reduce((a,e)=>a+hours(e),0),upcoming:L.length-D.length,
   unpaid:round2(D.reduce((a,e)=>a+unpaidAmt(e),0)+P.reduce((a,p)=>a+pkgDue(p),0)+C.reduce((a,c)=>a+courseDue(c),0)),
   paid:round2(D.filter(e=>!e.pkg&&!isCourseLesson(e)&&e.paid).reduce((a,e)=>a+income(e),0)+D.filter(e=>e.pkg&&e.paid).reduce((a,e)=>a+(e.extraH||0)*rateOf(e),0)+L.reduce((a,e)=>a+(Number(e.courseTransferPaid)||0),0)+P.reduce((a,p)=>a+pkgPaidSoFar(p),0)+C.reduce((a,c)=>a+coursePaid(c),0)),
