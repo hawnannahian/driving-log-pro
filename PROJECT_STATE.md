@@ -1,3 +1,9 @@
+## v1.307 — Undo after Mark paid / swipe-to-pay (cache v372)
+
+- Owner approved the improvement list ("Do it"). After Mark paid (button or swipe) the toast now shows "Undo" for 6 s. Undo puts back exactly the old value (`paid:false`, or no `paid` key if there was none) and saves; if the lesson was changed meanwhile, Undo does nothing. `toast(s,undo)` takes an optional callback; all other toasts are unchanged (not clickable, 4.5 s).
+- Fix found while testing: the green "✓ Paid" swipe label sat permanently outside every unpaid row, making `#logList` wider than the screen; keyboard focus / VoiceOver could scroll it sideways and shift the rows. The label now exists only while swiping or springing back.
+- No data shape, storage, sync or report change. New CI test `tests/browser/pay-undo.mjs` (synthetic data). Not tested on a real iPhone.
+
 ## v1.306 — Refund option removed (cache v371)
 
 - Owner asked to remove the Refund option completely. New Refunds were already impossible since v1.229/v1.231 (the tile only showed while editing an old Refund). Removed: the Refund tile, its Reason / "Related expense" fields, "Save Refund" label, its sheet colours and 5-tile grid rules; dashboard category renamed "Other".
