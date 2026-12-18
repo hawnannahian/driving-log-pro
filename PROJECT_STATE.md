@@ -1,3 +1,10 @@
+## v1.308 — "Car purchase" expense type (cache v373)
+
+- Owner decision ("All together"): a vehicle purchase gets its own expense type `Car Purchase` (label "Car purchase", tile "Purchase") so it no longer hides in Other, but it is counted in total spending, profit and car totals exactly like every other expense (`totals()` sums `cost` of all types).
+- Added to: `TYPES` (CSV import accepts it), `TYPE_LABEL`, `#fType` option, expense-sheet tile + icon, `CAT_FIELDS` (optional "Vehicle"), save label "Save Purchase", History order/colour, Reports dashboard 5th category "Car purchase" (`dc4`).
+- Layout: expense tiles are 5 in one row (3 columns at ≤360 px); tile labels 11px so "Maintenance" is not cut. The car card month line wraps a 4-digit amount to its own line instead of cutting it.
+- No data change: no record is retyped or migrated. The owner moves an old purchase from Other to Purchase by editing it. New CI test `tests/browser/car-purchase.mjs`. Not tested on a real iPhone.
+
 ## v1.307 — Undo after Mark paid / swipe-to-pay (cache v372)
 
 - Owner approved the improvement list ("Do it"). After Mark paid (button or swipe) the toast now shows "Undo" for 6 s. Undo puts back exactly the old value (`paid:false`, or no `paid` key if there was none) and saves; if the lesson was changed meanwhile, Undo does nothing. `toast(s,undo)` takes an optional callback; all other toasts are unchanged (not clickable, 4.5 s).
