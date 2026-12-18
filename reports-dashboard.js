@@ -8,8 +8,8 @@
 // - Net profit        = Revenue − Expenses.
 // - Cash after expenses = Collected − Expenses (money actually in hand; changes when a payment is received).
 
-const DASH_CATS=["Fuel","Maintenance","Insurance","Other"];
-const dashCatOf=e=>e.type==="Fuel"?0:e.type==="Repair"?1:e.type==="Insurance"?2:3;
+const DASH_CATS=["Fuel","Maintenance","Insurance","Other","Car purchase"];
+const dashCatOf=e=>e.type==="Fuel"?0:e.type==="Repair"?1:e.type==="Insurance"?2:e.type==="Car Purchase"?4:3;
 const dashRound=n=>Math.round(n*100)/100;
 let dashRange="12",dashMonth=null,dashDay=null,dashPrevTab=null;
 const dashReduce=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch{return false;}})();
@@ -24,7 +24,7 @@ function dashCollected(p,v){
  return dashRound(c);}
 
 function dashStats(p,v){
- const rep=state.entries.filter(e=>inSel(e.date,p,v)),t=totals(rep),done=rep.filter(e=>e.type==="Lesson"&&isDone(e)),cats=[0,0,0,0];
+ const rep=state.entries.filter(e=>inSel(e.date,p,v)),t=totals(rep),done=rep.filter(e=>e.type==="Lesson"&&isDone(e)),cats=[0,0,0,0,0];
  rep.filter(e=>e.type!=="Lesson"&&!isBooking(e)).forEach(e=>{cats[dashCatOf(e)]+=Number(e.cost||0);});
  const owedPk=dueInPeriod(p,v);
  return {rev:dashRound(t.income),exp:dashRound(t.expenses),net:dashRound(t.income-t.expenses),col:dashCollected(p,v),out:dashRound(t.unpaid+owedPk),hours:t.hours,lessons:unitsOf(done),

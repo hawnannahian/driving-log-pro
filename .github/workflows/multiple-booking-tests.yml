@@ -39,5 +39,7 @@ jobs:
         run: node tests/browser/timer-cues.mjs
       - name: Undo after Mark paid / swipe-to-pay
         run: node tests/browser/pay-undo.mjs
+      - name: Car purchase expense type
+        run: node tests/browser/car-purchase.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
