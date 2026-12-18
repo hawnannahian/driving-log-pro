@@ -1,3 +1,9 @@
+## v1.310 — Log › Expenses: spending by car (cache v375)
+
+- Owner approved the sample ("Apply"). With the Expenses filter, the "lesson value today" card is replaced by a month card: "Spent · <month>" with ‹ › month arrows (no future months), the total, an All / Manual / Auto switch, a Manual/Automatic bar and two car cards (tap a selected card again for both). The list below shows the same month and car, and each row has a small Manual / Auto tag.
+- Same split as History and the expense sheet: `carSummary` (car = `vehOf(e).transmission`); Notes and lessons are not counted. Other filters and the normal card are unchanged. State (month, car) is in memory only.
+- No data, storage, sync or report change. New CI test `tests/browser/log-exp-cars.mjs`. Not tested on a real iPhone.
+
 ## v1.309 — "Car purchase" expense type (cache v374)
 
 - Owner decision ("All together"): a vehicle purchase gets its own expense type `Car Purchase` (label "Car purchase", tile "Purchase") so it no longer hides in Other, but it is counted in total spending, profit and car totals exactly like every other expense (`totals()` sums `cost` of all types).

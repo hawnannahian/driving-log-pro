@@ -1,0 +1,36 @@
+// Log › Expenses: month spending split by car (synthetic data only). Run: node tests/browser/log-exp-cars.mjs
+import http from "node:http";import fs from "node:fs";import path from "node:path";import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);const {chromium}=require("playwright");
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"../..");
+const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".png":"image/png",".svg":"image/svg+xml",".mp3":"audio/mpeg"};
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return;}res.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,r));const port=server.address().port;
+const browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await ctx.newPage();
+const fails=[],errs=[];const IGNORE=/hisnmuslim|net::ERR|Failed to load resource|favicon/i;
+page.on("pageerror",e=>errs.push("pageerror: "+e.message));page.on("console",m=>{if(m.type()==="error"&&!IGNORE.test(m.text()))errs.push("console: "+m.text().slice(0,160));});
+page.on("dialog",d=>d.accept());
+const ok=(c,msg)=>{if(!c)fails.push(msg);};const eq=(a,b,msg)=>{if(JSON.stringify(a)!==JSON.stringify(b))fails.push(`${msg}: got ${JSON.stringify(a)} expected ${JSON.stringify(b)}`);};
+await page.goto(`http://localhost:${port}/index.html`);await page.waitForFunction(()=>typeof dateISO==="function");await page.waitForTimeout(1200);
+await page.evaluate(()=>{const n=new Date(),d=k=>dateISO(new Date(n.getFullYear(),n.getMonth(),Math.max(1,n.getDate()-k)));const pm=dateISO(new Date(n.getFullYear(),n.getMonth()-1,20));
+ state.entries=[{id:"x1",type:"Repair",date:d(1),cost:125},{id:"x2",type:"Fuel",date:d(2),cost:62,litres:33},{id:"x3",type:"Fuel",date:d(3),cost:74,car:"automatic"},{id:"x4",type:"Insurance",date:d(4),cost:210,car:"automatic"},{id:"x5",type:"Fuel",date:pm,cost:50},{id:"n1",type:"Note",date:d(1),comment:"x"},{id:"l1",type:"Lesson",date:d(0),start:"11:00",end:"12:00",student:"Test Student",rate:20}];state.students=[];save();
+ document.querySelector('[data-tab="log"]').click();});await page.waitForTimeout(400);
+const st=()=>page.evaluate(()=>({t:$("logExpTotal").textContent,m:$("logExpM").textContent,a:$("logExpA").textContent,n:$("logResultCount").textContent,tags:[...document.querySelectorAll("#logList .lx-tag")].map(x=>x.textContent).sort().join(",")}));
+const sp=s=>s.replace(/\s/g," ");const E=o=>({t:sp(o.t),m:sp(o.m),a:sp(o.a),n:o.n,tags:o.tags});
+await page.click('#logChips [data-lf="expense"]');await page.waitForTimeout(300);
+eq(await page.evaluate(()=>[!!$("logExpHero").offsetParent,!!document.querySelector("#log .log-hero:not(.log-exp)").offsetParent]),[true,false],"expense card replaces the lesson card");
+eq(E(await st()),{t:"471,00 €",m:"187,00 €",a:"284,00 €",n:"4 records",tags:"Auto,Auto,Manual,Manual"},"all cars, this month");
+const cs=await page.evaluate(()=>{const s=carSummary(state.entries,"",dateISO(new Date()).slice(0,7));return [s.manual.cents,s.automatic.cents];});eq(cs,[18700,28400],"same split as carSummary");
+await page.click('#logExpHero .lx-seg [data-lc="automatic"]');await page.waitForTimeout(200);
+eq(E(await st()),{t:"284,00 €",m:"187,00 €",a:"284,00 €",n:"2 records",tags:"Auto,Auto"},"auto only");
+await page.click('#logExpHero .lx-cars [data-lc="automatic"]');await page.waitForTimeout(200);
+eq((await st()).n,"4 records","tapping the selected car card again shows both");
+await page.click("#logExpPrev");await page.waitForTimeout(200);
+eq(E(await st()),{t:"50,00 €",m:"50,00 €",a:"0,00 €",n:"1 record",tags:"Manual"},"previous month");
+ok(!(await page.evaluate(()=>$("logExpNext").disabled)),"next enabled in a past month");
+await page.click("#logExpNext");await page.waitForTimeout(200);ok(await page.evaluate(()=>$("logExpNext").disabled),"no next beyond this month");
+await page.click('#logChips [data-lf="all"]');await page.waitForTimeout(200);
+eq(await page.evaluate(()=>[!$("logExpHero").offsetParent,!!document.querySelector("#log .log-hero:not(.log-exp)").offsetParent,document.querySelectorAll("#logList .lx-tag").length]),[true,true,0],"other filters unchanged");
+await browser.close();server.close();
+if(errs.length)fails.push(...errs);
+if(fails.length){console.error("FAIL\n"+fails.join("\n"));process.exit(1);}
+console.log("log-exp-cars: all checks passed");
