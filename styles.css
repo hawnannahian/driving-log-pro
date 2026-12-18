@@ -5317,4 +5317,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar i.m{background:#2f63d6}
 #log .log-exp .lx-bar i.a{background:#7650c4}
-:root{--css-ver:314}
+:root{--css-ver:315}

@@ -43,5 +43,7 @@ jobs:
         run: node tests/browser/car-purchase.mjs
       - name: Log expenses by car
         run: node tests/browser/log-exp-cars.mjs
+      - name: Edit keeps unknown record fields
+        run: node tests/browser/edit-preserve.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs

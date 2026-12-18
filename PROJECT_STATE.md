@@ -1,3 +1,10 @@
+## v1.315 — Editing a record keeps fields the form does not manage (cache v380)
+
+- Bug (existed before today): the record form's submit built a brand-new object and replaced the old record, so any field the form does not know (legacy links such as `legacyDeletedAt`, fields from imports or newer versions) was silently dropped on every edit. This broke the CLAUDE.md rule "preserve unknown fields".
+- Fix: `keepUnmanaged(e,old)` copies from the old record only keys that are not in `FORM_FIELDS` (the fields this handler builds, copies or deliberately deletes). Form-managed fields keep their current behaviour (e.g. `litres` still goes when Fuel becomes Maintenance; `actualMin` still goes when a lesson is set not-done). New records are unchanged.
+- Not changed on purpose: expenses still get `rate` and `paid:true` from the form. `income()` returns 0 for non-lessons, so these never reach any total.
+- Data impact: only edits from now on keep more of the old record; no existing record is rewritten or migrated. New CI test `tests/browser/edit-preserve.mjs` (fails on the old code, passes now). Not tested on a real iPhone.
+
 ## v1.314 — Manual/Automatic symbols in Log › Expenses (cache v379)
 
 - Owner approved the sample ("Apply"). The car cards use the app's own manual/automatic gear symbols (`tagSvg`, the same as in the expense sheet) in small blue/purple tiles instead of coloured dots, and the Manual/Auto row tags show the symbol before the word. The colour bar keeps its blue/purple. Unused `.lx-dot` CSS removed.
