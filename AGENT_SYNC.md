@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-18 — v1.315: record edit no longer drops unknown fields (`keepUnmanaged` + `FORM_FIELDS` in app.js). If you add a new field that the record form writes or deletes, ADD IT TO `FORM_FIELDS`, or an edit will copy the old value back. New CI step tests/browser/edit-preserve.mjs. Real iPhone not tested.
+
 - 2026-12-18 — v1.314: Log › Expenses car cards and Manual/Auto row tags use the app's tagSvg gear symbols. Real iPhone not tested.
 
 - 2026-12-18 — v1.313: euro() groups thousands ("4 058,00 €", useGrouping:"always"); Log filter row fades the side that hides chips (no half-cut chip). Display only. Real iPhone not tested.
