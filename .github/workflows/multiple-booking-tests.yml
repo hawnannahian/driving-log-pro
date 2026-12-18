@@ -41,5 +41,7 @@ jobs:
         run: node tests/browser/pay-undo.mjs
       - name: Car purchase expense type
         run: node tests/browser/car-purchase.mjs
+      - name: Log expenses by car
+        run: node tests/browser/log-exp-cars.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
