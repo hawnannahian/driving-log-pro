@@ -1,3 +1,8 @@
+## v1.307 — Lesson index for student/course stats (cache v372)
+
+- Owner-approved item 4. While `render()` (and the dashboard draw) runs, one pass builds read-only indexes (lessons by course, by student id, by normalised name; order kept) used by `lessonsOf`/`courseLessons` instead of scanning every entry per student/course. Nothing is written onto records; outside render the plain scans are used. Synthetic benchmark (4000 entries / 200 students): render ~255 -> ~190 ms, opening Reports ~250 -> ~180 ms.
+- Safety: `tests/browser/accounting-invariants.mjs` now compares indexed lists with the plain scans (same ids, same order, incl. same-name/sid ambiguity) and fails if the index writes fields onto records; verified it fails when the ambiguity rule is broken. Old-vs-new Reports text identical on synthetic data. No storage/sync change. Not tested on a real iPhone.
+
 ## v1.306 — Refund option removed (cache v371)
 
 - Owner asked to remove the Refund option completely. New Refunds were already impossible since v1.229/v1.231 (the tile only showed while editing an old Refund). Removed: the Refund tile, its Reason / "Related expense" fields, "Save Refund" label, its sheet colours and 5-tile grid rules; dashboard category renamed "Other".

@@ -21,6 +21,10 @@ const r=await page.evaluate(()=>{
   const base=stats();
   // 1. memoised (as during render) equals fresh
   same(withRC(stats),base,"memo vs fresh run"+run);
+  // 1b. indexed lesson lists (during render) equal the plain scans, same order, for students, names and course/lesson records
+  {const ids=l=>l.map(e=>e.id),who=[...state.students,...state.courses,...state.entries.slice(0,10),...names],fresh=who.map(w=>ids(lessonsOf(w))),cf=state.courses.map(c=>ids(courseLessons(c)));
+   same(withRC(()=>who.map(w=>ids(lessonsOf(w)))),fresh,"lessonsOf indexed "+run);same(withRC(()=>state.courses.map(c=>ids(courseLessons(c)))),cf,"courseLessons indexed "+run);
+   if(state.entries.some(e=>e.__p!==undefined))fails.push("index must not write fields onto records");}
   // 2. bounds and free+used identity
   for(const c of state.courses){const free=courseFreeH(c),used=courseUsedH(c),left=courseLeftH(c);if(free<0||left<0||free>c.hours+1e-9)fails.push("bounds "+c.id);if(used<=c.hours&&Math.abs(free+used-c.hours)>1e-6)fails.push("free+used "+c.id);}
   // 3. a course's free hours do not depend on its display name (the v1.231 bug)
