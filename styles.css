@@ -5306,4 +5306,9 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-both:active{transform:scale(.96)}
 #log .log-exp .lx-both svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){#log .log-exp .lx-both{animation:none}}
-:root{--css-ver:312}
+/* v1.313 filter row: soft fade (pill colour) on the side that hides chips, instead of a cut "y" */
+#log .log-tools .log-chips:before,#log .log-tools .log-chips:after{content:"";position:sticky;z-index:2;flex:none;width:28px;align-self:stretch;margin:-3px 0;pointer-events:none;opacity:0;transition:opacity .2s}
+#log .log-tools .log-chips:before{left:-3px;margin-left:-3px;margin-right:-25px;background:linear-gradient(90deg,var(--calm-soft) 30%,transparent);border-radius:19px 0 0 19px}
+#log .log-tools .log-chips:after{right:-3px;margin-left:-25px;margin-right:-3px;background:linear-gradient(270deg,var(--calm-soft) 30%,transparent);border-radius:0 19px 19px 0}
+#log .log-tools .log-chips.fl:before,#log .log-tools .log-chips.fr:after{opacity:1}
+:root{--css-ver:313}

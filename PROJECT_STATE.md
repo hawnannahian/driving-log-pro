@@ -1,3 +1,9 @@
+## v1.313 — Thousands spacing + filter-row edge fade (cache v378)
+
+- Owner picked points 2 and 3 of the Log › Expenses review. `euro()` now uses `useGrouping:"always"`: pt-PT on its own does not group 4-digit numbers, so "4058,00 €" becomes "4 058,00 €" (non-breaking space) everywhere in the app. Nothing parses displayed amounts back, so this is display-only.
+- The Log filter row no longer shows a half-cut chip (the stray "y" of "Today"): a soft fade in the pill colour appears only on the side that hides more chips (`logChipEdges()` toggles `.fl` / `.fr` on scroll and resize). The fades take no width, so chip positions and the sliding indicator are unchanged.
+- No data change. Tests updated (car-purchase amount, new grouping and fade checks in log-exp-cars). Not tested on a real iPhone.
+
 ## v1.312 — Log › Expenses: "Show both cars" button (cache v377)
 
 - Owner could not find the combined view after v1.311 removed the All switch. When one car is chosen, a dark "✕ Show both cars" button now appears under the total; it is hidden while both cars are shown. Tapping the selected car card again still works too.

@@ -9,7 +9,7 @@ let state = { entries: [], students: [], lessonRecovery: [], lessonAudit: [] };
 let lessonAuditExpanded=false;
 let multiSessions = [];
 const $ = id => document.getElementById(id);
-const _eurFmt = new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR"});
+const _eurFmt = new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR",useGrouping:"always"}); // "always": pt-PT alone leaves 4058 ungrouped
 const euro = n => _eurFmt.format(Number(n)||0);
 const dateISO = d => { const x=new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; };
 const parseDate = s => { if(!s)return null; let m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if(m)return new Date(+m[1],+m[2]-1,+m[3]); m=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); m=String(s).trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); const d=new Date(s); return isNaN(d)?null:d; };
@@ -933,7 +933,10 @@ function placeLogRouteNow(){const r=$("logRoute");if(!r||!r.offsetHeight)return;
 if(window.ResizeObserver)new ResizeObserver(()=>placeLogRoute()).observe($("logList"));
 let logIndRaf=0;function placeLogInd(){cancelAnimationFrame(logIndRaf);logIndRaf=requestAnimationFrame(placeLogIndNow);}
 function placeLogIndNow(){const b=document.querySelector("#logChips [data-lf].active"),ind=$("logChipInd");if(!ind)return;if(!b||!b.offsetWidth){ind.classList.remove("on");return;}ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;ind.classList.add("on");}
-if(window.ResizeObserver)new ResizeObserver(()=>placeLogInd()).observe($("logChips"));
+// Fade only the side of the filter row that hides more chips, so a half-cut chip never shows.
+function logChipEdges(){const c=$("logChips"),max=c.scrollWidth-c.clientWidth;c.classList.toggle("fl",c.scrollLeft>2);c.classList.toggle("fr",c.scrollLeft<max-2);}
+$("logChips").addEventListener("scroll",logChipEdges,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(()=>{placeLogInd();logChipEdges();}).observe($("logChips"));
 $("logChips").addEventListener("click",ev=>{const b=ev.target.closest("[data-lf]");if(b){const c=$("logChips");c.scrollTo({left:Math.max(0,b.offsetLeft-c.clientWidth/2+b.offsetWidth/2),behavior:"smooth"});}});
 (()=>{const list=$("logList");let row=null,x0=0,y0=0,dx=0,drag=false;
  list.addEventListener("pointerdown",e=>{const r=e.target.closest(".payrow");if(!r||e.target.closest(".markpaid")||(e.pointerType==="mouse"&&e.button!==0))return;row=r;x0=e.clientX;y0=e.clientY;dx=0;drag=false;});
