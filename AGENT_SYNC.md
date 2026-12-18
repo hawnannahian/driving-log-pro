@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-18 — v1.307: Undo (6 s) after Mark paid / swipe-to-pay via `toast(s,undo)`; swipe label only rendered while swiping (fixes hidden sideways overflow of #logList). New CI step tests/browser/pay-undo.mjs. Real iPhone not tested.
+
 - 2026-12-17 — v1.306: Refund option removed from the expense sheet (tile, fields, labels, CSS). Old Refund records stay readable/editable as Refund; no data change. Real iPhone not tested.
 
 - 2026-12-17 — v1.305: removed 119 overridden declarations in @media blocks + 17 rules with names absent from HTML/JS (risk-measured; 14 states x 3 widths computed-style check, 0 value differences). Real iPhone not tested.

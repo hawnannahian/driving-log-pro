@@ -1,7 +1,13 @@
-## v1.307 — Lesson index for student/course stats (cache v372)
+## v1.308 — Lesson index for student/course stats (cache v373)
 
 - Owner-approved item 4. While `render()` (and the dashboard draw) runs, one pass builds read-only indexes (lessons by course, by student id, by normalised name; order kept) used by `lessonsOf`/`courseLessons` instead of scanning every entry per student/course. Nothing is written onto records; outside render the plain scans are used. Synthetic benchmark (4000 entries / 200 students): render ~255 -> ~190 ms, opening Reports ~250 -> ~180 ms.
 - Safety: `tests/browser/accounting-invariants.mjs` now compares indexed lists with the plain scans (same ids, same order, incl. same-name/sid ambiguity) and fails if the index writes fields onto records; verified it fails when the ambiguity rule is broken. Old-vs-new Reports text identical on synthetic data. No storage/sync change. Not tested on a real iPhone.
+
+## v1.307 — Undo after Mark paid / swipe-to-pay (cache v372)
+
+- Owner approved the improvement list ("Do it"). After Mark paid (button or swipe) the toast now shows "Undo" for 6 s. Undo puts back exactly the old value (`paid:false`, or no `paid` key if there was none) and saves; if the lesson was changed meanwhile, Undo does nothing. `toast(s,undo)` takes an optional callback; all other toasts are unchanged (not clickable, 4.5 s).
+- Fix found while testing: the green "✓ Paid" swipe label sat permanently outside every unpaid row, making `#logList` wider than the screen; keyboard focus / VoiceOver could scroll it sideways and shift the rows. The label now exists only while swiping or springing back.
+- No data shape, storage, sync or report change. New CI test `tests/browser/pay-undo.mjs` (synthetic data). Not tested on a real iPhone.
 
 ## v1.306 — Refund option removed (cache v371)
 

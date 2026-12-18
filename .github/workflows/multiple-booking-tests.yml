@@ -37,5 +37,7 @@ jobs:
         run: node tests/browser/malformed.mjs
       - name: Timer voice-cue timing check
         run: node tests/browser/timer-cues.mjs
+      - name: Undo after Mark paid / swipe-to-pay
+        run: node tests/browser/pay-undo.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
