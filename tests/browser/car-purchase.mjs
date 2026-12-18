@@ -17,7 +17,7 @@ eq(r,{types:true,label:"Car purchase",total:3545,car:354500,only:347000},"purcha
 // Reports: own category, same total
 await page.evaluate(()=>document.querySelector('[data-tab="reports"]').click());await page.waitForTimeout(1500);
 eq(await page.evaluate(()=>[...document.querySelectorAll(".donutleg span")].map(s=>s.textContent)),["Fuel","Maintenance","Insurance","Other","Car purchase"],"dashboard categories");
-eq(await page.evaluate(()=>[...document.querySelectorAll(".donutleg b")].map(s=>s.textContent.replace(/\s/g," ")).at(4)),"3470,00 €","dashboard purchase amount");
+eq(await page.evaluate(()=>[...document.querySelectorAll(".donutleg b")].map(s=>s.textContent.replace(/\s/g," ")).at(4)),"3 470,00 €","dashboard purchase amount");
 // Expense sheet: the tile sets the type and the save label; History shows its own row
 await page.evaluate(()=>document.querySelector('[data-tab="log"]').click());await page.waitForTimeout(400);
 await page.evaluate(()=>[...document.querySelectorAll("button")].find(x=>/Add expense/.test(x.textContent)&&x.offsetParent).click());await page.waitForTimeout(400);

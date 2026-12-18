@@ -16,7 +16,10 @@ await page.evaluate(()=>{const n=new Date(),d=k=>dateISO(new Date(n.getFullYear(
  document.querySelector('[data-tab="log"]').click();});await page.waitForTimeout(400);
 const st=()=>page.evaluate(()=>({t:$("logExpTotal").textContent,m:$("logExpM").textContent,a:$("logExpA").textContent,n:$("logResultCount").textContent,tags:[...document.querySelectorAll("#logList .lx-tag")].map(x=>x.textContent).sort().join(",")}));
 const sp=s=>s.replace(/\s/g," ");const E=o=>({t:sp(o.t),m:sp(o.m),a:sp(o.a),n:o.n,tags:o.tags});
-await page.click('#logChips [data-lf="expense"]');await page.waitForTimeout(300);
+eq(await page.evaluate(()=>[euro(4058),euro(283),euro(123456.5)].map(x=>x.replace(/\s/g," "))),["4 058,00 €","283,00 €","123 456,50 €"],"thousands are grouped");
+eq(await page.evaluate(()=>{const c=$("logChips");c.scrollLeft=0;c.dispatchEvent(new Event("scroll"));return [c.classList.contains("fl"),getComputedStyle(c,"::before").opacity];}),[false,"0"],"no left fade at the start of the filter row");
+await page.click('#logChips [data-lf="expense"]');await page.waitForTimeout(300);await page.waitForTimeout(600);
+eq(await page.evaluate(()=>{const c=$("logChips");return c.scrollLeft>2===c.classList.contains("fl");}),true,"left fade matches hidden chips");
 eq(await page.evaluate(()=>[!!$("logExpHero").offsetParent,!!document.querySelector("#log .log-hero:not(.log-exp)").offsetParent]),[true,false],"expense card replaces the lesson card");
 eq(E(await st()),{t:"471,00 €",m:"187,00 €",a:"284,00 €",n:"4 records",tags:"Auto,Auto,Manual,Manual"},"all cars, this month");
 const cs=await page.evaluate(()=>{const s=carSummary(state.entries,"",dateISO(new Date()).slice(0,7));return [s.manual.cents,s.automatic.cents];});eq(cs,[18700,28400],"same split as carSummary");
