@@ -1,3 +1,8 @@
+## v1.316 — Results by car: income and profit (cache v381)
+
+- Owner request ("how much I earned by automatic and manual car"). The Reports → Summary "Cost by car" card is now "Results by car": per car it adds Income (completed-lesson value, same definition as the Reports total), Profit (income − costs), Lessons (1 h units) and Profit per hour. Cost/fuel/litre rows unchanged. Every record already maps to a car (default by transmission), so there is no "unassigned" row; cars with no income/cost/hours stay hidden.
+- Display only: no data, storage, sync or accounting-definition change. Tests: `tests/car-cost.test.js` extended (income, profit, per-car income adds up). Verified on synthetic data that per-car income sums to the Reports income, at 390 and 320 px (no overflow). Not tested on a real iPhone.
+
 ## v1.315 — Editing a record keeps fields the form does not manage (cache v380)
 
 - Bug (existed before today): the record form's submit built a brand-new object and replaced the old record, so any field the form does not know (legacy links such as `legacyDeletedAt`, fields from imports or newer versions) was silently dropped on every edit. This broke the CLAUDE.md rule "preserve unknown fields".

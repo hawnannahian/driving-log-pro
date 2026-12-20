@@ -4467,6 +4467,7 @@ body{--ios-bg:#f2f2f7}
 #carCost thead th,#carCost thead td{font-size:13px;font-weight:600;color:#5b6678;text-transform:none;letter-spacing:0}
 #carCost tbody td{white-space:nowrap}
 #carCost .cc-total td{font-size:19px;font-weight:600}
+#carCost .cc-inc td{font-weight:600}
 #carCost .cc-hour td,#carCost .cc-hour th[scope=row]{border-bottom:0;font-weight:600;color:#10294a}
 @media(max-width:360px){#carCost{padding:12px}#carCost table{font-size:13px}#carCost .cc-total td{font-size:15px}}
 /* v1.229 — spending by car on the expense sheet */
@@ -5317,4 +5318,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar i.m{background:#2f63d6}
 #log .log-exp .lx-bar i.a{background:#7650c4}
-:root{--css-ver:315}
+:root{--css-ver:316}
