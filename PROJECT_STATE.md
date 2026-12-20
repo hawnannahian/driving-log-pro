@@ -1,3 +1,10 @@
+## v1.320 — Car badge instead of initials, everywhere (cache v385)
+
+- Owner request: the round initials badge next to each student becomes the car the student learns in (the app's own `tagSvg` gear symbols): blue = Manual, purple = Automatic, half/half with both symbols = both cars. Applied to the Reports prepaid list (bigger, 48 px badge, 28 px symbol; the small car icon beside "h left" removed), the Students list, the profile header and Reports › Collect money.
+- Car = `carsOfStudent(s)` = the cars of the student's lessons (`lessonsOf` + `carOf`). A student with no lessons yet keeps the initials in a neutral grey circle (`.nocar`), so it is never mistaken for a car colour; nothing is guessed. Badges with a car carry `role="img"` + `aria-label` ("Manual car" …).
+- Shared helpers in app.js: `carsOfStudent`, `carKind`, `carKindLabel`, `carKindInner`, `prepaidAv`; CSS `.carav`, `.car-manual|automatic|both`, `.nocar`. `avatarClass()` is now unused (kept).
+- No data change. New CI test `tests/browser/car-badges.mjs`. Not tested on a real iPhone.
+
 ## v1.319 — Prepaid list: smooth open/close, tidier rows (cache v384)
 
 - Owner request ("nicer and smooth"). The list now slides open/closed (CSS grid-rows + opacity, ~0.3 s, off under `prefers-reduced-motion`; no blur/backdrop effects). Closed content is `inert`/`aria-hidden`. Rows: initials badge, name, "X h left" with the Manual/Automatic icon beside it (aligned), amount right, soft press state. Toggling no longer rebuilds the list.

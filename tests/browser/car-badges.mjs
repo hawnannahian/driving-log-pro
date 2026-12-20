@@ -1,0 +1,32 @@
+// Student badges show the car (gear symbol) instead of initials (synthetic data only). Run: node tests/browser/car-badges.mjs
+import http from "node:http";import fs from "node:fs";import path from "node:path";import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);const {chromium}=require("playwright");
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"../..");
+const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".png":"image/png",".svg":"image/svg+xml",".mp3":"audio/mpeg"};
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return;}res.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,r));const port=server.address().port;
+const browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await ctx.newPage();
+const fails=[],errs=[];const IGNORE=/hisnmuslim|net::ERR|Failed to load resource|favicon/i;
+page.on("pageerror",e=>errs.push("pageerror: "+e.message));page.on("console",m=>{if(m.type()==="error"&&!IGNORE.test(m.text()))errs.push("console: "+m.text().slice(0,160));});
+const ok=(c,msg)=>{if(!c)fails.push(msg);};const eq=(a,b,msg)=>{if(JSON.stringify(a)!==JSON.stringify(b))fails.push(`${msg}: got ${JSON.stringify(a)} expected ${JSON.stringify(b)}`);};
+await page.goto(`http://localhost:${port}/index.html`);await page.waitForFunction(()=>typeof dateISO==="function");await page.waitForTimeout(1200);
+await page.evaluate(()=>{const t=dateISO(new Date());state.students=[{id:"s1",name:"Test Manual"},{id:"s2",name:"Test Automatic"},{id:"s3",name:"Test Both"},{id:"s4",name:"Test New"}];
+ state.entries=[{id:"a",type:"Lesson",sid:"s1",student:"Test Manual",date:t,start:"08:00",end:"09:00",rate:22,paid:false,done:true},{id:"b",type:"Lesson",sid:"s2",student:"Test Automatic",date:t,start:"10:00",end:"11:00",rate:25,paid:false,done:true,car:"automatic"},{id:"c",type:"Lesson",sid:"s3",student:"Test Both",date:t,start:"12:00",end:"13:00",rate:22,paid:false,done:true},{id:"d",type:"Lesson",sid:"s3",student:"Test Both",date:t,start:"14:00",end:"15:00",rate:25,paid:true,done:true,car:"automatic"}];save();
+ document.querySelector('[data-tab="students"]').click();});await page.waitForTimeout(600);
+const badge=sel=>page.evaluate(sel=>{const a=document.querySelector(sel);return a&&[a.className.split(" ").filter(c=>/^car-|nocar/.test(c)).join(" "),a.getAttribute("aria-label")||a.textContent.trim(),a.querySelectorAll("svg").length];},sel);
+const row=id=>`#studentList [data-student="${id}"] .avatar`;
+eq(await badge(row("s1")),["car-manual","Manual car",1],"students list: manual");
+eq(await badge(row("s2")),["car-automatic","Automatic car",1],"students list: automatic");
+eq(await badge(row("s3")),["car-both","Manual and automatic car",2],"students list: both cars");
+eq(await badge(row("s4")),["nocar","T",0],"students list: no lessons keeps neutral initials");
+await page.evaluate(()=>document.querySelector('#studentList [data-student="s2"]').click());await page.waitForTimeout(600);
+eq(await badge("#profileAvatar"),["car-automatic","Automatic car",1],"profile badge");
+await page.evaluate(()=>{document.querySelectorAll("dialog[open]").forEach(d=>d.close());document.querySelector('#studentList [data-student="s4"]').click();});await page.waitForTimeout(600);
+eq(await badge("#profileAvatar"),["nocar","TN",0],"profile badge without lessons");
+await page.evaluate(()=>{document.querySelectorAll("dialog[open]").forEach(d=>d.close());document.querySelector('[data-tab="reports"]').click();});await page.waitForTimeout(1800);
+eq(await page.evaluate(()=>[...document.querySelectorAll("#repDueList .rep-av")].map(a=>a.className.split(" ").find(c=>/^car-/.test(c))).sort()),["car-automatic","car-both","car-manual"],"reports: students who owe");
+eq(await page.evaluate(()=>prepaidAv(["automatic","manual"])).then(h=>/car-both/.test(h)&&(h.match(/<svg/g)||[]).length===2),true,"prepaid badge for both cars");
+await browser.close();server.close();
+if(errs.length)fails.push(...errs);
+if(fails.length){console.error("FAIL\n"+fails.join("\n"));process.exit(1);}
+console.log("car-badges: all checks passed");

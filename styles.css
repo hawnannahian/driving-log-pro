@@ -5318,7 +5318,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar i.m{background:#2f63d6}
 #log .log-exp .lx-bar i.a{background:#7650c4}
-:root{--css-ver:319}
+:root{--css-ver:320}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
@@ -5347,3 +5347,16 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #reports .prepaid-list .pl-cars{display:flex;gap:4px;flex:0 0 auto}
 #reports .prepaid-list .pl-cars .cartag{width:22px;height:22px;border-radius:6px}
 #reports .prepaid-list .pl-cars .cartag svg{width:14px;height:14px}
+/* prepaid list: the round badge shows the car (gear symbol) instead of the initials */
+.carav{display:inline-flex!important;align-items:center;justify-content:center;gap:1px;color:#fff!important}
+.carav i{display:flex;font-style:normal;width:58%}
+.carav.car-both i{width:40%}
+.carav svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carav.car-manual{background:#007aff!important}
+.carav.car-automatic{background:#8e4ec6!important}
+.carav.car-both{background:linear-gradient(90deg,#007aff 50%,#8e4ec6 50%)!important}
+/* no lessons yet = car unknown: a neutral grey initials circle, so it is never mistaken for the blue/purple car colours */
+.avatar.nocar,.pavatar.nocar,.rep-av.nocar{background:#e6e8ee!important;color:#3f4757!important}
+#reports .prepaid-list .pl-av{flex:0 0 48px;height:48px}
+#reports .prepaid-list .pl-av svg{width:28px;height:28px}
+#reports .prepaid-list .pl-av.car-both svg{width:20px;height:20px}
