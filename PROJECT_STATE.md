@@ -1,3 +1,8 @@
+## v1.319 — Prepaid list: smooth open/close, tidier rows (cache v384)
+
+- Owner request ("nicer and smooth"). The list now slides open/closed (CSS grid-rows + opacity, ~0.3 s, off under `prefers-reduced-motion`; no blur/backdrop effects). Closed content is `inert`/`aria-hidden`. Rows: initials badge, name, "X h left" with the Manual/Automatic icon beside it (aligned), amount right, soft press state. Toggling no longer rebuilds the list.
+- Display only: no data, storage, sync or accounting change. `tests/browser/prepaid-list.mjs` updated. Measured on synthetic data: height animates over ~0.3 s both ways. Not tested on a real iPhone.
+
 ## v1.318 — Prepaid list: opens under the card, nicer rows, car icon (cache v383)
 
 - Owner request. The prepaid-by-student list is closed by default and opens/closes by tapping the "Course prepaid balance" card (chevron, `aria-expanded`, keyboard Enter/Space). Rows: initials badge, name with hours left underneath, amount on the right, and the same Manual/Automatic car icon used elsewhere (from that student's lessons; both icons if they used both; none if no lessons). Top 5 + "See all"; tap a row opens the student.
