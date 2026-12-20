@@ -47,3 +47,5 @@ jobs:
         run: node tests/browser/edit-preserve.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
+      - name: Prepaid list by student
+        run: node tests/browser/prepaid-list.mjs

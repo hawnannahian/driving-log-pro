@@ -1,3 +1,8 @@
+## v1.317 — Prepaid balance by student (cache v382)
+
+- Owner request. Under "Course prepaid balance" in Reports → Summary a list shows whose money it is: one row per student (all their courses added up), name · hours left · amount, biggest first; top 5, "See all (N)" for the rest; tap a row to open the student; hidden when nobody has prepaid money. Rows add up to the total (`prepaidRows()` vs `prepaidBalance()`). Same-name students stay apart (owner by sid/phone identity via `stuOf`); a course with no matching student record is listed under its name (not tappable).
+- Display only: no data, storage, sync or accounting-definition change. New CI check `tests/browser/prepaid-list.mjs` (synthetic). Checked at 390 and 320 px. Not tested on a real iPhone.
+
 ## v1.316 — Results by car: income and profit (cache v381)
 
 - Owner request ("how much I earned by automatic and manual car"). The Reports → Summary "Cost by car" card is now "Results by car": per car it adds Income (completed-lesson value, same definition as the Reports total), Profit (income − costs), Lessons (1 h units) and Profit per hour. Cost/fuel/litre rows unchanged. Every record already maps to a car (default by transmission), so there is no "unassigned" row; cars with no income/cost/hours stay hidden.

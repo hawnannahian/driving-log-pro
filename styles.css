@@ -5318,4 +5318,15 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar i.m{background:#2f63d6}
 #log .log-exp .lx-bar i.a{background:#7650c4}
-:root{--css-ver:316}
+:root{--css-ver:317}
+
+/* v1.317 — prepaid balance by student */
+#reports .dashmini .prepaid-list{grid-column:1/-1;background:#fff;border-radius:16px;box-shadow:var(--rc-shadow,0 1px 3px #0001);padding:6px 16px 10px;margin:-4px 0 6px}
+#reports .prepaid-list.hidden{display:none}
+#reports .prepaid-list .pl-note{margin:8px 0 4px;font-size:13px;color:#5b6678}
+#reports .prepaid-list .pl-row{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid #eef0f4;background:none;color:#10294a;font:inherit;text-align:left;cursor:pointer}
+#reports .prepaid-list div.pl-row{cursor:default}
+#reports .prepaid-list .pl-name{flex:1;min-width:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+#reports .prepaid-list .pl-left{font-size:13px;color:#5b6678;white-space:nowrap}
+#reports .prepaid-list .pl-amt{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#reports .prepaid-list .pl-more{display:block;width:100%;min-height:44px;margin-top:2px;border:0;background:none;color:#2f5fe0;font:600 15px inherit;text-align:left;cursor:pointer}
