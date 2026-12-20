@@ -1,3 +1,8 @@
+## v1.318 — Prepaid list: opens under the card, nicer rows, car icon (cache v383)
+
+- Owner request. The prepaid-by-student list is closed by default and opens/closes by tapping the "Course prepaid balance" card (chevron, `aria-expanded`, keyboard Enter/Space). Rows: initials badge, name with hours left underneath, amount on the right, and the same Manual/Automatic car icon used elsewhere (from that student's lessons; both icons if they used both; none if no lessons). Top 5 + "See all"; tap a row opens the student.
+- Display only: no data, storage, sync or accounting change. `tests/browser/prepaid-list.mjs` extended (closed by default, tap opens, car icons from lessons). Checked at 390 and 320 px. Not tested on a real iPhone.
+
 ## v1.317 — Prepaid balance by student (cache v382)
 
 - Owner request. Under "Course prepaid balance" in Reports → Summary a list shows whose money it is: one row per student (all their courses added up), name · hours left · amount, biggest first; top 5, "See all (N)" for the rest; tap a row to open the student; hidden when nobody has prepaid money. Rows add up to the total (`prepaidRows()` vs `prepaidBalance()`). Same-name students stay apart (owner by sid/phone identity via `stuOf`); a course with no matching student record is listed under its name (not tappable).
