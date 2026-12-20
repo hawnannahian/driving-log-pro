@@ -21,7 +21,7 @@ const r=await page.evaluate(async()=>{const o={};
  o.carsS0=JSON.stringify(rows.find(x=>x.id==="s0").cars);o.carsS4=JSON.stringify(rows.find(x=>x.id==="s4").cars);o.sumOk=sum===prepaidBalance();o.n=rows.length;o.sorted=rows.every((x,i)=>!i||rows[i-1].bal>=x.bal);
  o.sameNameApart=rows.filter(x=>x.name==="Sam Test").length===2;o.s3=rows.find(x=>x.id==="s3").bal;o.ghost=!!rows.find(x=>x.name==="Ghost Person"&&x.id==="");
  switchTab("reports");await new Promise(r=>setTimeout(r,500));
- o.closedByDefault=document.getElementById("prepaidList").classList.contains("hidden");document.getElementById("prepaidToggle").click();o.openAfterTap=!document.getElementById("prepaidList").classList.contains("hidden")&&document.getElementById("prepaidToggle").getAttribute("aria-expanded")==="true";o.shown=document.querySelectorAll("#prepaidList .pl-row").length;o.more=!!document.getElementById("prepaidMore");
+ o.closedByDefault=!document.getElementById("prepaidList").classList.contains("open")&&document.getElementById("prepaidList").inert;document.getElementById("prepaidToggle").click();o.openAfterTap=document.getElementById("prepaidList").classList.contains("open")&&!document.getElementById("prepaidList").inert&&document.getElementById("prepaidToggle").getAttribute("aria-expanded")==="true";o.shown=document.querySelectorAll("#prepaidList .pl-row").length;o.more=!!document.getElementById("prepaidMore");
  document.getElementById("prepaidMore").click();o.all=document.querySelectorAll("#prepaidList .pl-row").length;
  o.overflow=document.documentElement.scrollWidth>innerWidth;o.hiddenWhenNone=(()=>{state.courses=[];state.coursePayments=[];render();return document.getElementById("prepaidList").classList.contains("hidden");})();
  return o;});
