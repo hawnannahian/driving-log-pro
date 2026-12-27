@@ -1,3 +1,7 @@
+## v1.321 — Prepaid card says "not income" (cache v386)
+
+- Owner request: the Course prepaid balance card could be read as income. Label now reads "Course prepaid balance · not income" (class `.pp-note`). Label only: no data, storage, sync or accounting change. Not tested on a real iPhone.
+
 ## v1.320 — Car badge instead of initials, everywhere (cache v385)
 
 - Owner request: the round initials badge next to each student becomes the car the student learns in (the app's own `tagSvg` gear symbols): blue = Manual, purple = Automatic, half/half with both symbols = both cars. Applied to the Reports prepaid list (bigger, 48 px badge, 28 px symbol; the small car icon beside "h left" removed), the Students list, the profile header and Reports › Collect money.
