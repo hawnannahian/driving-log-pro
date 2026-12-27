@@ -5318,7 +5318,7 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .lx-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #log .log-exp .lx-bar i.m{background:#2f63d6}
 #log .log-exp .lx-bar i.a{background:#7650c4}
-:root{--css-ver:320}
+:root{--css-ver:321}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
@@ -5360,3 +5360,4 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #reports .prepaid-list .pl-av{flex:0 0 48px;height:48px}
 #reports .prepaid-list .pl-av svg{width:28px;height:28px}
 #reports .prepaid-list .pl-av.car-both svg{width:20px;height:20px}
+.prepaid-toggle .pp-note{font-size:.8em;font-weight:600;opacity:.75;white-space:nowrap}
