@@ -51,3 +51,5 @@ jobs:
         run: node tests/browser/accounting-invariants.mjs
       - name: Prepaid list by student
         run: node tests/browser/prepaid-list.mjs
+      - name: Course due with retained lesson receipts
+        run: node tests/browser/course-due-receipt.mjs
