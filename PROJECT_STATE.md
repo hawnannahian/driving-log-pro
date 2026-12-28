@@ -1,3 +1,9 @@
+## v1.324 — Payments history: no Mark paid button on course lessons (cache v389)
+
+- Owner screen recording: lessons that belong to a course were listed as "Lesson payment" with Mark paid / Mark unpaid. Pressing it flipped `paid` on the lesson but Total paid and Outstanding never changed, because accounting ignores `paid` on course lessons (CLAUDE.md §6). The buttons looked broken.
+- Course lessons now show "Covered by course" and no button. Individual lessons keep Mark paid/unpaid. No data, accounting or storage change; the hidden `paid` flag is not touched.
+- Test: `tests/browser/course-due-receipt.mjs` checks the Payments tab buttons. Not tested on a real iPhone.
+
 ## v1.323 — Overpaid course shows "Overpaid" instead of "Due 0" (cache v388)
 
 - Cause found with the owner's data: a course had 100 EUR paid plus 100 EUR retained lesson receipts on a 100 EUR price. `courseDue` floors at 0, so the surplus was invisible and the money looked correctly settled while another course showed 100 EUR due.
