@@ -1,3 +1,10 @@
+## v1.322 — Course Outstanding counts receipts kept on moved lessons (cache v387)
+
+- Problem (owner screenshots, synthetic reproduction in the new test): when paid individual lessons were moved into a course, their money stayed on the lessons (`courseTransferPaid`) and raised Total paid, but the course still showed its full price as Outstanding (e.g. 100 EUR owed although 250 EUR was received).
+- Fix: `courseRetained(c)` = sum of `courseTransferPaid` on lessons whose `course` is this course (lessons split across courses via `courseAlloc` are not counted). `courseDue = max(0, price - coursePaid - courseRetained)`. Course cards and Payments cards read "Paid X + Y from earlier lessons of Z".
+- Unchanged: `coursePaid`, Total paid, Reports collected cash, revenue, prepaid balance, storage, sync, backup. No record is rewritten, so nothing is counted twice. "Record payment" now sees the lower due.
+- New CI test `tests/browser/course-due-receipt.mjs` (fails on the old code). Not tested on a real iPhone.
+
 ## v1.321 — Prepaid card says "not income" (cache v386)
 
 - Owner request: the Course prepaid balance card could be read as income. Label now reads "Course prepaid balance · not income" (class `.pp-note`). Label only: no data, storage, sync or accounting change. Not tested on a real iPhone.
