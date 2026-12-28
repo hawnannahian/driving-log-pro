@@ -1,3 +1,11 @@
+## v1.325 — Removed course payments stay removed through sync (cache v390)
+
+- Problem: "Remove payment" hard-deleted the record. The 3-way merge has no tombstones, so a removed payment came back when the other copy had edited it, or when the last-synced copy did not contain it (reproduced on synthetic data with the real `mergeList`).
+- Fix: removing a course payment now sets `voidedAt` (ISO time) on the record instead of deleting it. `coursePays` skips voided records, so paid totals, history, Outstanding and Reports ignore them. A voided record is an ordinary changed record for merge, so it cannot resurrect. All other fields and records unchanged; unknown fields preserved.
+- Data impact: new optional field `payment.voidedAt`; no storage key, backup format or merge rule change; old records unaffected. An older cached app copy on another device would still count a voided payment until it updates. Already-deleted payments are not restored.
+- Not changed: deleting a whole empty course still removes its payments outright; retained lesson receipts ("Remove receipt") still delete the field.
+- Test: new `tests/browser/payment-void.mjs` (added to CI; fails on the old code). Not tested on a real iPhone or against a real cloud.
+
 ## v1.324 — Payments history: no Mark paid button on course lessons (cache v389)
 
 - Owner screen recording: lessons that belong to a course were listed as "Lesson payment" with Mark paid / Mark unpaid. Pressing it flipped `paid` on the lesson but Total paid and Outstanding never changed, because accounting ignores `paid` on course lessons (CLAUDE.md §6). The buttons looked broken.

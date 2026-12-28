@@ -308,7 +308,7 @@ const courses=()=>Array.isArray(state.courses)?state.courses:[];
 const courseById=id=>courses().find(c=>c.id===id);
 const courseRate=c=>c&&Number(c.hours)>0?Number(c.price)/Number(c.hours):COURSE_PRICE/COURSE_HOURS;
 const isCourseLesson=e=>!!e.course&&!!courseById(e.course);
-const coursePays=c=>{const seen=new Set(),out=[];for(const x of Array.isArray(state.coursePayments)?state.coursePayments:[]){if(!x||x.course!==c.id||seen.has(x.id))continue;seen.add(x.id);out.push(x);}return out.sort((a,b)=>(a.date||"").localeCompare(b.date||""));};
+const coursePays=c=>{const seen=new Set(),out=[];for(const x of Array.isArray(state.coursePayments)?state.coursePayments:[]){if(!x||x.voidedAt||x.course!==c.id||seen.has(x.id))continue;seen.add(x.id);out.push(x);}return out.sort((a,b)=>(a.date||"").localeCompare(b.date||""));};
 const coursePaid=c=>round2(coursePays(c).reduce((a,x)=>a+(Number(x.amount)||0),0));
 // v1.322: money kept on lessons moved into this course (courseTransferPaid) already settles part of its price.
 // Only a display/"due" credit: coursePaid, Total paid and Reports cash are unchanged, so nothing is counted twice.
@@ -447,7 +447,8 @@ $("payForm").addEventListener("submit",ev=>{ev.preventDefault();const x=courseBy
  if(!(a>0)){err("Enter an amount above 0.");$("payAmount").focus();return;}if(a>due+.001){err(`The payment is more than the outstanding ${euro(due)}.`);$("payAmount").focus();return;}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){err("Choose a valid date.");return;}
  state.coursePayments=[...(Array.isArray(state.coursePayments)?state.coursePayments:[]),{id:uid(),course:x.id,date:d,amount:round2(a)}];$("payDialog").close();save();toast("Payment saved");});
 function removeCoursePayment(pid){const x=(Array.isArray(state.coursePayments)?state.coursePayments:[]).find(p=>p.id===pid),c=x&&courseById(x.course);if(!x||!c)return;
- if(!confirm("Remove this payment? This changes the outstanding amount only; course hours and lesson links will remain unchanged."))return;state.coursePayments=state.coursePayments.filter(p=>p.id!==pid);save();}
+ if(!confirm("Remove this payment? This changes the outstanding amount only; course hours and lesson links will remain unchanged."))return;// v1.325: void, do not delete. A deleted record has no trace, so sync merge could bring it back; a voided one is a normal changed record that merge keeps.
+ state.coursePayments=state.coursePayments.map(p=>p.id===pid?{...p,voidedAt:new Date().toISOString()}:p);save();toast("Payment removed");}
 function removeRetainedReceipt(id){
  const e=state.entries.find(x=>x.id===id&&x.type==="Lesson"&&Number(x.courseTransferPaid)>0);if(!e)return;
  if(!confirm("Remove this "+euro(e.courseTransferPaid)+" receipt? Use this only if no money was received for this lesson. The lesson stays in the course and its hours do not change; Total paid goes down by "+euro(e.courseTransferPaid)+". A safety copy is saved first."))return;

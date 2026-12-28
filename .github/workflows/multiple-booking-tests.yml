@@ -53,3 +53,5 @@ jobs:
         run: node tests/browser/prepaid-list.mjs
       - name: Course due with retained lesson receipts
         run: node tests/browser/course-due-receipt.mjs
+      - name: Payment void survives sync merge
+        run: node tests/browser/payment-void.mjs
