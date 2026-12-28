@@ -1,3 +1,10 @@
+## v1.326 — Undo for removed payments / deleted empty courses; toasts visible inside dialogs (cache v391)
+
+- Owner request ("option to remove or undo" on the course cards). "Remove payment" and "Delete course" (empty course only) now show a toast with **Undo**: payment undo clears `voidedAt`; course undo re-adds the course and its payment records (same ids).
+- Found while testing: the toast lived outside the profile dialog, so a modal dialog covered it and blocked its Undo button (every toast shown inside a dialog was invisible). `toast()` now moves the element into the topmost open dialog (or body). Screenshot-checked at 390x844.
+- Not built (needs an owner decision): removing a course that already has lessons. Lessons of a removed course would fall back to their own rate/paid flag, which can change income and outstanding; asked the owner what should happen to them.
+- No storage/format change. Test: `tests/browser/payment-void.mjs` extended (Undo reachable and restores). Not tested on a real iPhone.
+
 ## v1.325 — Removed course payments stay removed through sync (cache v390)
 
 - Problem: "Remove payment" hard-deleted the record. The 3-way merge has no tombstones, so a removed payment came back when the other copy had edited it, or when the last-synced copy did not contain it (reproduced on synthetic data with the real `mergeList`).
