@@ -1,3 +1,9 @@
+## v1.323 — Overpaid course shows "Overpaid" instead of "Due 0" (cache v388)
+
+- Cause found with the owner's data: a course had 100 EUR paid plus 100 EUR retained lesson receipts on a 100 EUR price. `courseDue` floors at 0, so the surplus was invisible and the money looked correctly settled while another course showed 100 EUR due.
+- New `courseOver(c)` = max(0, coursePaid + retained - price). Course card and Payments card show "Overpaid X" (red) when > 0. Display only: due, Total paid, Reports and storage unchanged.
+- Test: `tests/browser/course-due-receipt.mjs` extended. Not tested on a real iPhone.
+
 ## v1.322 — Course Outstanding counts receipts kept on moved lessons (cache v387)
 
 - Problem (owner screenshots, synthetic reproduction in the new test): when paid individual lessons were moved into a course, their money stayed on the lessons (`courseTransferPaid`) and raised Total paid, but the course still showed its full price as Outstanding (e.g. 100 EUR owed although 250 EUR was received).
