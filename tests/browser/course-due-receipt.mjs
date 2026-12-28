@@ -19,11 +19,13 @@ const r=await page.evaluate(()=>{const o={};
  save();render();
  const c=id=>courseById(id);
  o.dueA=courseDue(c("cA"));o.dueB=courseDue(c("cB"));o.dueC=courseDue(c("cC"));
+ o.overA=courseOver(c("cA"));o.overB=courseOver(c("cB"));o.overC=courseOver(c("cC"));o.card=courseCardHTML(c("cC"),true).includes("Overpaid");
  o.paidA=coursePaid(c("cA"));o.paidB=coursePaid(c("cB"));      // course payments untouched
  const st=studentStats(state.students[0]);o.unpaid=st.unpaid;o.totalPaid=st.paid;
  return o;});
 const eq=(a,b,m)=>{if(a!==b)fails.push(`${m}: got ${a} expected ${b}`);};
 eq(r.dueA,0,"cA settled by two retained receipts");eq(r.dueB,35,"cB 100-40-25");eq(r.dueC,0,"cC never negative");
+eq(r.overA,0,"cA exactly settled");eq(r.overB,0,"cB not over");eq(r.overC,10,"cC 60 received on a 50 course");eq(r.card,true,"card says Overpaid");
 eq(r.paidA,0,"cA course payments unchanged");eq(r.paidB,40,"cB course payments unchanged");
 eq(r.unpaid,35,"student outstanding = only cB's 35");eq(r.totalPaid,40+50+50+25+60,"Total paid still counts every euro once");
 if(errs.length)fails.push("page errors: "+errs.join("|"));
