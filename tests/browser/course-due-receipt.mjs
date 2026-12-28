@@ -22,12 +22,15 @@ const r=await page.evaluate(()=>{const o={};
  o.overA=courseOver(c("cA"));o.overB=courseOver(c("cB"));o.overC=courseOver(c("cC"));o.card=courseCardHTML(c("cC"),true).includes("Overpaid");
  o.paidA=coursePaid(c("cA"));o.paidB=coursePaid(c("cB"));      // course payments untouched
  const st=studentStats(state.students[0]);o.unpaid=st.unpaid;o.totalPaid=st.paid;
+ state.entries.push({id:"i1",type:"Lesson",date:"2026-02-10",start:"10:00",end:"11:00",student:"Test Student",sid:"s1",done:true,car:"manual",rate:25,cost:0,paid:false});save();openProfile("s1");document.querySelector("[data-ptab=payments]").click();
+ o.btnIds=[...document.querySelectorAll("#ptab-payments [data-lessonpaid]")].map(b=>b.dataset.lessonpaid).join();o.covered=document.querySelectorAll("#ptab-payments .payment-status.course").length;
  return o;});
 const eq=(a,b,m)=>{if(a!==b)fails.push(`${m}: got ${a} expected ${b}`);};
 eq(r.dueA,0,"cA settled by two retained receipts");eq(r.dueB,35,"cB 100-40-25");eq(r.dueC,0,"cC never negative");
 eq(r.overA,0,"cA exactly settled");eq(r.overB,0,"cB not over");eq(r.overC,10,"cC 60 received on a 50 course");eq(r.card,true,"card says Overpaid");
 eq(r.paidA,0,"cA course payments unchanged");eq(r.paidB,40,"cB course payments unchanged");
 eq(r.unpaid,35,"student outstanding = only cB's 35");eq(r.totalPaid,40+50+50+25+60,"Total paid still counts every euro once");
+eq(r.btnIds,"i1","Mark paid only on the individual lesson");eq(r.covered,4,"course lessons say Covered by course");
 if(errs.length)fails.push("page errors: "+errs.join("|"));
 await browser.close();server.close();
 if(fails.length){console.error("COURSE DUE RECEIPT FAIL\n"+fails.join("\n"));process.exit(1);}console.log("Course due receipt OK: retained receipts settle due, cash totals unchanged.");
