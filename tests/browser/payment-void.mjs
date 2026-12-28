@@ -23,10 +23,20 @@ const r=await page.evaluate(()=>{const o={};
  o.mRemoteVoided=active(mergeList(base,[P("p1",60),P("p2",40)],[P("p1",60),{...P("p2",40),voidedAt:"2026-01-05T00:00:00Z"}]));
  openProfile("s1");document.querySelector("[data-ptab=payments]").click();
  o.history=document.querySelectorAll("#ptab-payments [data-delcpay]").length;o.totalPaid=document.querySelector(".paid-metric b").textContent;
+ // Undo from the toast brings the payment back
+ openProfile("s1");document.querySelector("[data-ptab=payments]").click();
+ state.coursePayments=[P("p1",60),P("p2",40)];save();openProfile("s1");document.querySelector("[data-ptab=payments]").click();
+ removeCoursePayment("p2");o.paidAfterRemove=coursePaid(state.courses[0]);
+ const t=document.getElementById("toast"),ub=t.querySelector(".toast-undo"),r=ub.getBoundingClientRect();o.undoVisible=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===ub;
+ ub.click();o.paidAfterUndo=coursePaid(state.courses[0]);o.noVoidLeft=!state.coursePayments.some(p=>p.voidedAt);
+ // empty course delete + undo
+ state.courses.push({id:"cE",student:"Test Student",sid:"s1",hours:2,price:50,date:"2026-01-03"});state.coursePayments.push({id:"pE",course:"cE",amount:50,date:"2026-01-03"});save();
+ const del=document.querySelector("[data-delcourse=cE]");o.hasDel=!!del;
  return o;});
 const eq=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))fails.push(`${m}: got ${JSON.stringify(a)} expected ${JSON.stringify(b)}`);};
 eq(r.before,100,"paid before");eq(r.after,60,"voided payment no longer counts");eq(r.kept,2,"record kept, not deleted");eq(r.voided,true,"voidedAt set");
 eq(r.mRemoteSame,"p1","merge: remote unchanged");eq(r.mRemoteEdited,"p1","merge: remote edited date");eq(r.mStaleBase,"p1","merge: stale base");eq(r.mRemoteVoided,"p1","merge: voided on the other device");
+eq(r.paidAfterRemove,60,"removed");eq(r.undoVisible,true,"Undo button is reachable above the dialog");eq(r.paidAfterUndo,100,"Undo restores the payment");eq(r.noVoidLeft,true,"voidedAt cleared by undo");
 eq(r.history,1,"history lists only active payment");
 if(errs.length)fails.push("page errors: "+errs.join("|"));
 await browser.close();server.close();
