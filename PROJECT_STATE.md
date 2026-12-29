@@ -1,3 +1,11 @@
+## v1.327 — Remove a course that has lessons (cache v392)
+
+- Owner decision: lessons of a removed course become individual lessons again, keeping their own rate and paid flag. "Remove course" now appears on every course card (was "Delete course" only for empty courses).
+- Behaviour (`removeCourseWithLessons`): unlinks `course`/`courseAlloc`; a lesson holding a retained receipt (`courseTransferPaid`) goes back to `paid=true` and loses the transfer fields (the same reverse step the lesson editor already does); the course record is deleted. Safety copy first (`course-remove`), confirmation, Undo toast restores every touched lesson and the course exactly (same ids).
+- Refused with a message: while the course still has payments (remove those first, each is undoable, so money never silently drops out of Total paid), or when a lesson is split with another course.
+- Data impact: lesson records change only through the flow above; the course record is hard-deleted (a stale sync copy could bring back an empty course; it would show as unpaid with no lessons and can be deleted). No storage key or format change.
+- Test: new `tests/browser/course-remove.mjs` (in CI). Not tested on a real iPhone.
+
 ## v1.326 — Undo for removed payments / deleted empty courses; toasts visible inside dialogs (cache v391)
 
 - Owner request ("option to remove or undo" on the course cards). "Remove payment" and "Delete course" (empty course only) now show a toast with **Undo**: payment undo clears `voidedAt`; course undo re-adds the course and its payment records (same ids).

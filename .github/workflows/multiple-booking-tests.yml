@@ -55,3 +55,5 @@ jobs:
         run: node tests/browser/course-due-receipt.mjs
       - name: Payment void survives sync merge
         run: node tests/browser/payment-void.mjs
+      - name: Remove course with lessons
+        run: node tests/browser/course-remove.mjs
