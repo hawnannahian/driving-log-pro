@@ -1,3 +1,10 @@
+## v1.330 — Log cards refined (cache v395)
+
+- Owner approved the 5 design points ("Apply"). Expenses card: the three profit rows became one equation strip "Taught − Spent = Profit" (Spent no longer shown twice; on screens ≤360 px it stacks as receipt rows so no amount is cut); the bar now shows the CATEGORY split of the chosen car(s) and the legend is sorted biggest first; the other car card is no longer dimmed (the chosen one gets a border and white ground). Both cards: the big dark "Show both cars" button became a light "✕ Both cars" chip beside the subtitle.
+- `euro()` now prints a typographic minus (−3 205,00 €) everywhere instead of a hyphen. Display only; nothing parses displayed amounts.
+- The floating lesson-timer pill no longer covers the last row of a list: while it shows, each tab gets 72 px of extra room at the bottom (`body:has(#timerMini:not(.hidden)) .tabpanel::after`).
+- No data change. `tests/browser/log-exp-cars.mjs` updated (category order and bar, minus sign, timer room). Not tested on a real iPhone.
+
 ## v1.329 — Log › Expenses: profit left (cache v394)
 
 - Owner request: the Expenses month card shows, under the categories, Lessons taught (value of taught lessons of that month and car, shared `taughtByCar()` with the Lessons card), Spent (all that car's expenses of the month, car purchase included: owner chose "all together" and declined separating it), and Profit left = taught − spent, green or red (`.neg`). Same rule as Reports' "Profit from lessons". A small note says it is based on lessons taught, paid or not. Follows the car cards and month arrows.

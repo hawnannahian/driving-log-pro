@@ -5291,13 +5291,13 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-cars{margin-top:16px}
 #log .log-exp .lx-cars button{transition:border-color .2s,opacity .25s,transform .18s}
 #log .log-exp .lx-cars button:active{transform:scale(.97)}
-#log .log-exp .lx-cars button.dim{opacity:.45}
+#log .log-exp .lx-cars button.on{background:#fff}
 #log .log-exp .lx-bar{margin-top:14px;height:8px}
 #log .log-exp .lx-cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
 #log .log-exp .lx-c{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--calm-mute);white-space:nowrap}
 #log .log-exp .lx-c:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ec,#8a8577)}
 #log .log-exp .lx-c b{font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
-#log .log-exp .lx-c.Fuel{--ec:#e0a10f}#log .log-exp .lx-c.Insurance{--ec:#2c8a63}#log .log-exp .lx-c.Repair{--ec:#b45309}#log .log-exp .lx-c.CarPurchase{--ec:#c2416b}#log .log-exp .lx-c.OtherExpense{--ec:#8a8577}#log .log-exp .lx-c.Refund{--ec:#6d7891}
+#log .log-exp .lx-c.Fuel,#log .log-exp .lx-bar .lx-seg.Fuel{--ec:#e0a10f}#log .log-exp .lx-c.Insurance,#log .log-exp .lx-bar .lx-seg.Insurance{--ec:#2c8a63}#log .log-exp .lx-c.Repair,#log .log-exp .lx-bar .lx-seg.Repair{--ec:#b45309}#log .log-exp .lx-c.CarPurchase,#log .log-exp .lx-bar .lx-seg.CarPurchase{--ec:#c2416b}#log .log-exp .lx-c.OtherExpense,#log .log-exp .lx-bar .lx-seg.OtherExpense{--ec:#8a8577}#log .log-exp .lx-c.Refund,#log .log-exp .lx-bar .lx-seg.Refund{--ec:#6d7891}
 /* v1.312 visible way back to both cars */
 #log .log-exp .lx-both{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--calm-ink);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;animation:calmRise .3s var(--glide) both}
 #log .log-exp .lx-both.hidden{display:none}
@@ -5328,7 +5328,22 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-rows .lx-left dd{color:#1f7a3f}
 #log .log-exp .lx-rows .lx-left.neg dd{color:#c0392b}
 #log .log-exp .lx-note{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--calm-mute)}
-:root{--css-ver:329}
+/* v1.330 Log cards refined: light "Both cars" chip, category bar, one-line profit equation, room under the timer pill */
+#log .log-exp .lx-subrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:32px}
+#log .log-exp .lx-subrow .lh-lbl{margin:0}
+#log .log-exp .lx-both{min-height:32px;margin:0;padding:0 12px;gap:5px;border-radius:16px;background:#eceef3;color:var(--calm-ink);font-size:13px;font-weight:600;animation:none}
+#log .log-exp .lx-both svg{width:12px;height:12px}
+#log .log-exp .lx-bar .lx-seg{background:var(--ec,#8a8577)}
+#log .log-exp .lx-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:14px;padding:12px 8px;border-radius:14px;background:var(--calm-bg)}
+#log .log-exp .lx-eq>div{min-width:0;text-align:center}
+#log .log-exp .lx-eq small{display:block;font-size:12px;color:var(--calm-mute)}
+#log .log-exp .lx-eq b{display:block;font-size:15px;font-weight:700;color:var(--calm-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .log-exp .lx-eq .lx-op{font-size:16px;color:var(--calm-mute)}
+#log .log-exp .lx-eq .lx-pr b{color:#1f7a3f}
+#log .log-exp .lx-eq .lx-pr.neg b{color:#c0392b}
+@media (max-width:360px){#log .log-exp .lx-eq{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 14px}#log .log-exp .lx-eq .lx-op{display:none}#log .log-exp .lx-eq>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;text-align:left}#log .log-exp .lx-eq>div+div{border-top:1px solid #e6e4dd}#log .log-exp .lx-eq small{font-size:14px}#log .log-exp .lx-eq b{overflow:visible}}
+body:has(#timerMini:not(.hidden)) .tabpanel::after{content:"";display:block;height:72px}
+:root{--css-ver:330}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
