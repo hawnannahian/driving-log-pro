@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-29 — v1.330: Log cards refined (profit equation strip, category bar, light Both-cars chip, no dimming); euro() uses a typographic minus; room under the timer pill. Real iPhone not tested.
+
 - 2026-12-29 — v1.329: Log › Expenses card adds Lessons taught / Spent / Profit left per month and car (`taughtByCar` shared with the Lessons card); car purchase stays in Spent by owner decision. Real iPhone not tested.
 
 - 2026-12-29 — v1.328: Log › Lessons shows a month card of taught lessons by car (value, lessons, hours, fuel, left after fuel) and filters the list by that month + car (`fillLogLes`, `logLesMon`, `logLesCar`). Real iPhone not tested.

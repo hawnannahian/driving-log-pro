@@ -10,7 +10,7 @@ let lessonAuditExpanded=false;
 let multiSessions = [];
 const $ = id => document.getElementById(id);
 const _eurFmt = new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR",useGrouping:"always"}); // "always": pt-PT alone leaves 4058 ungrouped
-const euro = n => _eurFmt.format(Number(n)||0);
+const euro = n => _eurFmt.format(Number(n)||0).replace("-","−"); // typographic minus, like "− 18,00 €" elsewhere
 const dateISO = d => { const x=new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; };
 const parseDate = s => { if(!s)return null; let m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if(m)return new Date(+m[1],+m[2]-1,+m[3]); m=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); m=String(s).trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]); const d=new Date(s); return isNaN(d)?null:d; };
 const num = s => { let t=String(s??"").replace(/[€\s]/g,""); if(t.includes(",")&&t.includes(".")) t=t.lastIndexOf(",")>t.lastIndexOf(".")?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,""); else t=t.replace(",","."); return Number(t)||0; };
@@ -989,12 +989,14 @@ function fillLogExp(){const mon=logExpMonth(),now=dateISO(new Date()).slice(0,7)
  $("logExpMonth").textContent="Spent · "+new Date(mon+"-15T12:00:00").toLocaleDateString("en-GB",mon.slice(0,4)===now.slice(0,4)?{month:"long"}:{month:"long",year:"numeric"});
  tweenEuro($("logExpTotal"),(logCar==="manual"?m:logCar==="automatic"?a:m+a)/100);
  {const rows=logCar==="manual"?s.manual.rows:logCar==="automatic"?s.automatic.rows:s.total.rows,by={};for(const e of rows){const k=EXP_CAT_ORDER.includes(e.type)?e.type:"Other Expense";by[k]=(by[k]||0)+(Math.round(Number(e.cost||0)*100)||0);}
-  const box=$("logExpCats");box.replaceChildren();for(const k of EXP_CAT_ORDER){if(!by[k])continue;const r=document.createElement("span");r.className="lx-c "+k.replace(/\W/g,"");const n=document.createElement("span");n.textContent=k==="Other Expense"?"Other":typeLabel(k);const b=document.createElement("b");b.textContent=euro(by[k]/100);r.append(n,b);box.append(r);}}
+  // biggest first; the bar shows the same split, so it says where the money went
+  const keys=EXP_CAT_ORDER.filter(k=>by[k]).sort((x,y)=>by[y]-by[x]),box=$("logExpCats"),bar=$("logExpBar");box.replaceChildren();bar.replaceChildren();
+  for(const k of keys){const cls=k.replace(/\W/g,""),r=document.createElement("span");r.className="lx-c "+cls;const n=document.createElement("span");n.textContent=k==="Other Expense"?"Other":typeLabel(k);const b=document.createElement("b");b.textContent=euro(by[k]/100);r.append(n,b);box.append(r);
+   const seg=document.createElement("i");seg.className="lx-seg "+cls;seg.style.flexGrow=String(by[k]);bar.append(seg);}}
  $("logExpSub").textContent=logCar==="manual"?"manual car only":logCar==="automatic"?"automatic car only":"both cars";
  {const t=taughtByCar(mon),tv=logCar==="all"?t.manual.v+t.automatic.v:t[logCar].v,sp=(logCar==="manual"?m:logCar==="automatic"?a:m+a)/100,pr=tv-sp;
-  $("logExpTaught").textContent=euro(tv);$("logExpSpent").textContent=(sp?"− ":"")+euro(sp);$("logExpProfit").textContent=euro(pr);$("logExpProfit").parentElement.classList.toggle("neg",pr<0);}
- $("logExpBarM").style.flexGrow=String(logCar==="automatic"?0:m);$("logExpBarA").style.flexGrow=String(logCar==="manual"?0:a);
- $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
+  $("logExpTaught").textContent=euro(tv);$("logExpSpent").textContent=euro(sp);$("logExpProfit").textContent=euro(pr);$("logExpProfit").parentElement.classList.toggle("neg",pr<0);}
+  $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
  document.querySelectorAll("#logExpHero .lx-cars [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.classList.toggle("dim",logCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
  $("logExpNext").disabled=mon>=now;$("logExpBoth").classList.toggle("hidden",logCar==="all");if(!$("logExpIcoM").firstChild){$("logExpIcoM").innerHTML=tagSvg.manual;$("logExpIcoA").innerHTML=tagSvg.automatic;}}
 $("logExpHero").addEventListener("click",ev=>{const c=ev.target.closest("[data-lc]"),p=ev.target.closest("#logExpPrev,#logExpNext");
