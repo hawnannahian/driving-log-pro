@@ -1,3 +1,8 @@
+## v1.328 — Log › Lessons: taught lessons and earnings by car (cache v393)
+
+- Owner approved the sample ("Apply"). With the Lessons filter, the day card is replaced by a month card (‹ › month arrows, no future months): "Taught · <month>", the lesson value of TAUGHT lessons (`isDone`, value = `income(e)`, same rule as everywhere), two car cards (value, lessons · hours; tap to filter, "Show both cars" to go back), a Manual/Automatic bar, and rows: Lessons done, Hours taught, Fuel spent (that car's Fuel expenses of the month, `carSummary`), Left after fuel. Not a profit figure: only fuel is subtracted. The list below follows the same month and car. Car = `carKey(e)`, as on the Expenses card.
+- No data change. New CI test `tests/browser/log-les-cars.mjs`. Not tested on a real iPhone.
+
 ## v1.327 — Remove a course that has lessons (cache v392)
 
 - Owner decision: lessons of a removed course become individual lessons again, keeping their own rate and paid flag. "Remove course" now appears on every course card (was "Delete course" only for empty courses).

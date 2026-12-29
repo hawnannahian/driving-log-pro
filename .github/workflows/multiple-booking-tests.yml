@@ -47,6 +47,8 @@ jobs:
         run: node tests/browser/edit-preserve.mjs
       - name: Car badges instead of initials
         run: node tests/browser/car-badges.mjs
+      - name: Log lessons by car
+        run: node tests/browser/log-les-cars.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
       - name: Prepaid list by student
