@@ -991,6 +991,8 @@ function fillLogExp(){const mon=logExpMonth(),now=dateISO(new Date()).slice(0,7)
  {const rows=logCar==="manual"?s.manual.rows:logCar==="automatic"?s.automatic.rows:s.total.rows,by={};for(const e of rows){const k=EXP_CAT_ORDER.includes(e.type)?e.type:"Other Expense";by[k]=(by[k]||0)+(Math.round(Number(e.cost||0)*100)||0);}
   const box=$("logExpCats");box.replaceChildren();for(const k of EXP_CAT_ORDER){if(!by[k])continue;const r=document.createElement("span");r.className="lx-c "+k.replace(/\W/g,"");const n=document.createElement("span");n.textContent=k==="Other Expense"?"Other":typeLabel(k);const b=document.createElement("b");b.textContent=euro(by[k]/100);r.append(n,b);box.append(r);}}
  $("logExpSub").textContent=logCar==="manual"?"manual car only":logCar==="automatic"?"automatic car only":"both cars";
+ {const t=taughtByCar(mon),tv=logCar==="all"?t.manual.v+t.automatic.v:t[logCar].v,sp=(logCar==="manual"?m:logCar==="automatic"?a:m+a)/100,pr=tv-sp;
+  $("logExpTaught").textContent=euro(tv);$("logExpSpent").textContent=(sp?"− ":"")+euro(sp);$("logExpProfit").textContent=euro(pr);$("logExpProfit").parentElement.classList.toggle("neg",pr<0);}
  $("logExpBarM").style.flexGrow=String(logCar==="automatic"?0:m);$("logExpBarA").style.flexGrow=String(logCar==="manual"?0:a);
  $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
  document.querySelectorAll("#logExpHero .lx-cars [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.classList.toggle("dim",logCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
@@ -1002,8 +1004,9 @@ $("logExpHero").addEventListener("click",ev=>{const c=ev.target.closest("[data-l
 // Log › Lessons: one month of TAUGHT (completed) lessons split by car, with that car's fuel. Same car rule as the expense card (carKey).
 let logLesMon="",logLesCar="all";
 const logLesMonth=()=>logLesMon||dateISO(new Date()).slice(0,7);
-function fillLogLes(){const mon=logLesMonth(),now=dateISO(new Date()).slice(0,7),by={manual:{v:0,n:0,h:0},automatic:{v:0,n:0,h:0}};
- for(const e of state.entries){if(e.type!=="Lesson"||!String(e.date).startsWith(mon)||!isDone(e))continue;const b=by[carKey(e)];b.v+=income(e);b.n++;b.h+=hours(e);}
+function taughtByCar(mon){const by={manual:{v:0,n:0,h:0},automatic:{v:0,n:0,h:0}};
+ for(const e of state.entries){if(e.type!=="Lesson"||!String(e.date).startsWith(mon)||!isDone(e))continue;const b=by[carKey(e)];b.v+=income(e);b.n++;b.h+=hours(e);}return by;}
+function fillLogLes(){const mon=logLesMonth(),now=dateISO(new Date()).slice(0,7),by=taughtByCar(mon);
  const fu=carSummary(state.entries,"Fuel",mon),fuel={manual:fu.manual.cents/100,automatic:fu.automatic.cents/100};
  const pick=k=>logLesCar==="all"?by.manual[k]+by.automatic[k]:by[logLesCar][k],f=logLesCar==="all"?fuel.manual+fuel.automatic:fuel[logLesCar];
  $("logLesMonth").textContent="Taught · "+new Date(mon+"-15T12:00:00").toLocaleDateString("en-GB",mon.slice(0,4)===now.slice(0,4)?{month:"long"}:{month:"long",year:"numeric"});

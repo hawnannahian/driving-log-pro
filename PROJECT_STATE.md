@@ -1,3 +1,8 @@
+## v1.329 — Log › Expenses: profit left (cache v394)
+
+- Owner request: the Expenses month card shows, under the categories, Lessons taught (value of taught lessons of that month and car, shared `taughtByCar()` with the Lessons card), Spent (all that car's expenses of the month, car purchase included: owner chose "all together" and declined separating it), and Profit left = taught − spent, green or red (`.neg`). Same rule as Reports' "Profit from lessons". A small note says it is based on lessons taught, paid or not. Follows the car cards and month arrows.
+- No data change. `tests/browser/log-exp-cars.mjs` extended (both cars, manual, not-taught lesson excluded, loss marked). Not tested on a real iPhone.
+
 ## v1.328 — Log › Lessons: taught lessons and earnings by car (cache v393)
 
 - Owner approved the sample ("Apply"). With the Lessons filter, the day card is replaced by a month card (‹ › month arrows, no future months): "Taught · <month>", the lesson value of TAUGHT lessons (`isDone`, value = `income(e)`, same rule as everywhere), two car cards (value, lessons · hours; tap to filter, "Show both cars" to go back), a Manual/Automatic bar, and rows: Lessons done, Hours taught, Fuel spent (that car's Fuel expenses of the month, `carSummary`), Left after fuel. Not a profit figure: only fuel is subtracted. The list below follows the same month and car. Car = `carKey(e)`, as on the Expenses card.
