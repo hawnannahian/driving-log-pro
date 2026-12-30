@@ -1,3 +1,8 @@
+## v1.332 — Log › Lessons in the same Apple-style layout (cache v397)
+
+- Owner said "Do it" to matching the Lessons card to the new Expenses layout. Month title with "‹ <previous month>" link (next hidden in the current month), "Lessons taught · <car>", segmented All · Manual · Automatic (replaces car cards and the Both-cars chip), a Taught card (value, Lessons | Hours, car split bar), an inset list "By car" (car symbol, lessons · hours, value; the other car's row dims while one car is picked) and an inset list "After fuel" (Fuel spent, Left after fuel in green/red). Same rules as v1.328 (taught lessons only, fuel only).
+- No data change. `tests/browser/log-les-cars.mjs` updated. Not tested on a real iPhone.
+
 ## v1.331 — Log › Expenses in an Apple-style layout (cache v396)
 
 - Owner approved the sample ("Apply"). The Expenses view now follows iOS patterns: month name as a large title with a blue "‹ <previous month>" text link (next hidden in the current month), "Driving lessons · <car>", a segmented picker All · Manual · Automatic (replaces the car cards and the "Both cars" chip), one Profit card (Profit large in green/red, Taught | Spent, the Manual/Automatic split bar with amounts) and an inset grouped list "Where the money went" (category icon, name, amount, share %, biggest first). Same money rules as before (profit = taught − spent, as Reports). Lessons card unchanged for now.

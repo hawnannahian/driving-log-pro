@@ -1017,14 +1017,17 @@ function taughtByCar(mon){const by={manual:{v:0,n:0,h:0},automatic:{v:0,n:0,h:0}
 function fillLogLes(){const mon=logLesMonth(),now=dateISO(new Date()).slice(0,7),by=taughtByCar(mon);
  const fu=carSummary(state.entries,"Fuel",mon),fuel={manual:fu.manual.cents/100,automatic:fu.automatic.cents/100};
  const pick=k=>logLesCar==="all"?by.manual[k]+by.automatic[k]:by[logLesCar][k],f=logLesCar==="all"?fuel.manual+fuel.automatic:fuel[logLesCar];
- $("logLesMonth").textContent="Taught · "+new Date(mon+"-15T12:00:00").toLocaleDateString("en-GB",mon.slice(0,4)===now.slice(0,4)?{month:"long"}:{month:"long",year:"numeric"});
- tweenEuro($("logLesTotal"),pick("v"));
- $("logLesSub").textContent=logLesCar==="manual"?"lesson value, manual car":logLesCar==="automatic"?"lesson value, automatic car":"lesson value, both cars";
- for(const [k,id] of [["manual","M"],["automatic","A"]]){$("logLes"+id).textContent=euro(by[k].v);$("logLes"+id+"s").textContent=`${by[k].n} ${by[k].n===1?"lesson":"lessons"} · ${fmtH(by[k].h)} h`;}
+ const mName=(ym,full)=>new Date(ym+"-15T12:00:00").toLocaleDateString("en-GB",full||ym.slice(0,4)!==now.slice(0,4)?{month:"long",year:"numeric"}:{month:"long"});
+ const shift=d=>{const [y,mo]=mon.split("-").map(Number),x=new Date(y,mo-1+d,1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
+ $("logLesMonth").textContent=mName(mon);$("logLesPrevL").textContent=mName(shift(-1));$("logLesNextL").textContent=mName(shift(1));
+ $("logLesNext").disabled=mon>=now;$("logLesNext").setAttribute("aria-label","Next month, "+mName(shift(1),true));$("logLesPrev").setAttribute("aria-label","Previous month, "+mName(shift(-1),true));
+ $("logLesSub").textContent="Lessons taught · "+(logLesCar==="manual"?"manual car":logLesCar==="automatic"?"automatic car":"both cars");
+ document.querySelectorAll("#logLesHero .ap-seg [data-lc]").forEach(b=>{const on=b.dataset.lc===logLesCar;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+ tweenEuro($("logLesTotal"),pick("v"));$("logLesN").textContent=String(pick("n"));$("logLesH").textContent=fmtH(pick("h"))+" h";
  $("logLesBarM").style.flexGrow=String(logLesCar==="automatic"?0:by.manual.v);$("logLesBarA").style.flexGrow=String(logLesCar==="manual"?0:by.automatic.v);
- $("logLesN").textContent=String(pick("n"));$("logLesH").textContent=fmtH(pick("h"))+" h";$("logLesF").textContent=(f?"− ":"")+euro(f);$("logLesL").textContent=euro(pick("v")-f);
- document.querySelectorAll("#logLesHero .lx-cars [data-lc]").forEach(b=>{const on=b.dataset.lc===logLesCar;b.classList.toggle("on",on);b.classList.toggle("dim",logLesCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
- $("logLesNext").disabled=mon>=now;$("logLesBoth").classList.toggle("hidden",logLesCar==="all");if(!$("logLesIcoM").firstChild){$("logLesIcoM").innerHTML=tagSvg.manual;$("logLesIcoA").innerHTML=tagSvg.automatic;}}
+ for(const [k,id] of [["manual","M"],["automatic","A"]]){$("logLes"+id).textContent=euro(by[k].v);$("logLes"+id+"s").textContent=`${by[k].n} ${by[k].n===1?"lesson":"lessons"} · ${fmtH(by[k].h)} h`;$("logLesRow"+id).classList.toggle("off",logLesCar!=="all"&&logLesCar!==k);}
+ $("logLesF").textContent=(f?"− ":"")+euro(f);const left=pick("v")-f;$("logLesL").textContent=euro(left);$("logLesL").classList.toggle("neg",left<0);
+ if(!$("logLesIcoM").firstChild){$("logLesIcoM").innerHTML=tagSvg.manual;$("logLesIcoA").innerHTML=tagSvg.automatic;}}
 $("logLesHero").addEventListener("click",ev=>{const c=ev.target.closest("[data-lc]"),p=ev.target.closest("#logLesPrev,#logLesNext");
  if(c)logLesCar=logLesCar===c.dataset.lc?"all":c.dataset.lc;
  else if(p){const [y,mo]=logLesMonth().split("-").map(Number),d=new Date(y,mo-1+(p.id==="logLesNext"?1:-1),1);logLesMon=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
