@@ -1,3 +1,9 @@
+## v1.331 — Log › Expenses in an Apple-style layout (cache v396)
+
+- Owner approved the sample ("Apply"). The Expenses view now follows iOS patterns: month name as a large title with a blue "‹ <previous month>" text link (next hidden in the current month), "Driving lessons · <car>", a segmented picker All · Manual · Automatic (replaces the car cards and the "Both cars" chip), one Profit card (Profit large in green/red, Taught | Spent, the Manual/Automatic split bar with amounts) and an inset grouped list "Where the money went" (category icon, name, amount, share %, biggest first). Same money rules as before (profit = taught − spent, as Reports). Lessons card unchanged for now.
+- Tests: `tests/browser/log-exp-cars.mjs` updated to the new layout; a clock-dependent flake fixed in it and in `log-les-cars.mjs` (test lessons meant as not taught now carry `done:false`, because a lesson whose time has passed counts as done).
+- No data change. Not tested on a real iPhone.
+
 ## v1.330 — Log cards refined (cache v395)
 
 - Owner approved the 5 design points ("Apply"). Expenses card: the three profit rows became one equation strip "Taught − Spent = Profit" (Spent no longer shown twice; on screens ≤360 px it stacks as receipt rows so no amount is cut); the bar now shows the CATEGORY split of the chosen car(s) and the legend is sorted biggest first; the other car card is no longer dimmed (the chosen one gets a border and white ground). Both cards: the big dark "Show both cars" button became a light "✕ Both cars" chip beside the subtitle.

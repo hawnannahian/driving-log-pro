@@ -15,7 +15,7 @@ await page.evaluate(()=>{const n=new Date(),d=k=>dateISO(new Date(n.getFullYear(
   {id:"m1",type:"Lesson",student:"Test A",date:d(1),start:"08:00",end:"09:00",rate:22,paid:true,done:true},
   {id:"m2",type:"Lesson",student:"Test B",date:d(1),start:"10:00",end:"12:00",rate:22,paid:false,done:true},
   {id:"a1",type:"Lesson",student:"Test C",date:d(2),start:"09:00",end:"10:00",rate:25,paid:false,done:true,car:"automatic"},
-  {id:"x1",type:"Lesson",student:"Test D",date:d(0),start:"23:00",end:"23:30",rate:25,paid:false,car:"automatic"},
+  {id:"x1",type:"Lesson",student:"Test D",date:d(0),start:"23:00",end:"23:30",rate:25,paid:false,car:"automatic",done:false},
   {id:"p1",type:"Lesson",student:"Test E",date:pm,start:"09:00",end:"10:00",rate:22,paid:true,done:true},
   {id:"f1",type:"Fuel",date:d(1),cost:10},{id:"f2",type:"Fuel",date:d(2),cost:8,car:"automatic"},{id:"r1",type:"Repair",date:d(1),cost:99}];save();
  document.querySelector('[data-tab="log"]').click();});await page.waitForTimeout(400);
