@@ -986,19 +986,25 @@ let logExpMon="",logCar="all";
 const carKey=e=>vehOf(e).transmission==="Automatic"?"automatic":"manual";
 const logExpMonth=()=>logExpMon||dateISO(new Date()).slice(0,7);
 function fillLogExp(){const mon=logExpMonth(),now=dateISO(new Date()).slice(0,7),s=carSummary(state.entries,"",mon),m=s.manual.cents,a=s.automatic.cents;
- $("logExpMonth").textContent="Spent · "+new Date(mon+"-15T12:00:00").toLocaleDateString("en-GB",mon.slice(0,4)===now.slice(0,4)?{month:"long"}:{month:"long",year:"numeric"});
- tweenEuro($("logExpTotal"),(logCar==="manual"?m:logCar==="automatic"?a:m+a)/100);
- {const rows=logCar==="manual"?s.manual.rows:logCar==="automatic"?s.automatic.rows:s.total.rows,by={};for(const e of rows){const k=EXP_CAT_ORDER.includes(e.type)?e.type:"Other Expense";by[k]=(by[k]||0)+(Math.round(Number(e.cost||0)*100)||0);}
-  // biggest first; the bar shows the same split, so it says where the money went
-  const keys=EXP_CAT_ORDER.filter(k=>by[k]).sort((x,y)=>by[y]-by[x]),box=$("logExpCats"),bar=$("logExpBar");box.replaceChildren();bar.replaceChildren();
-  for(const k of keys){const cls=k.replace(/\W/g,""),r=document.createElement("span");r.className="lx-c "+cls;const n=document.createElement("span");n.textContent=k==="Other Expense"?"Other":typeLabel(k);const b=document.createElement("b");b.textContent=euro(by[k]/100);r.append(n,b);box.append(r);
-   const seg=document.createElement("i");seg.className="lx-seg "+cls;seg.style.flexGrow=String(by[k]);bar.append(seg);}}
- $("logExpSub").textContent=logCar==="manual"?"manual car only":logCar==="automatic"?"automatic car only":"both cars";
- {const t=taughtByCar(mon),tv=logCar==="all"?t.manual.v+t.automatic.v:t[logCar].v,sp=(logCar==="manual"?m:logCar==="automatic"?a:m+a)/100,pr=tv-sp;
-  $("logExpTaught").textContent=euro(tv);$("logExpSpent").textContent=euro(sp);$("logExpProfit").textContent=euro(pr);$("logExpProfit").parentElement.classList.toggle("neg",pr<0);}
-  $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
- document.querySelectorAll("#logExpHero .lx-cars [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.classList.toggle("dim",logCar!=="all"&&!on);b.setAttribute("aria-pressed",String(on));});
- $("logExpNext").disabled=mon>=now;$("logExpBoth").classList.toggle("hidden",logCar==="all");if(!$("logExpIcoM").firstChild){$("logExpIcoM").innerHTML=tagSvg.manual;$("logExpIcoA").innerHTML=tagSvg.automatic;}}
+ const mName=(ym,full)=>new Date(ym+"-15T12:00:00").toLocaleDateString("en-GB",full||ym.slice(0,4)!==now.slice(0,4)?{month:"long",year:"numeric"}:{month:"long"});
+ const shift=d=>{const [y,mo]=mon.split("-").map(Number),x=new Date(y,mo-1+d,1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
+ $("logExpMonth").textContent=mName(mon);$("logExpPrevL").textContent=mName(shift(-1));$("logExpNextL").textContent=mName(shift(1));
+ $("logExpNext").disabled=mon>=now;$("logExpNext").setAttribute("aria-label","Next month, "+mName(shift(1),true));$("logExpPrev").setAttribute("aria-label","Previous month, "+mName(shift(-1),true));
+ $("logExpSub").textContent="Driving lessons · "+(logCar==="manual"?"manual car":logCar==="automatic"?"automatic car":"both cars");
+ document.querySelectorAll("#logExpHero .ap-seg [data-lc]").forEach(b=>{const on=b.dataset.lc===logCar;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+ const t=taughtByCar(mon),tv=logCar==="all"?t.manual.v+t.automatic.v:t[logCar].v,spC=logCar==="manual"?m:logCar==="automatic"?a:m+a,sp=spC/100,pr=tv-sp;
+ tweenEuro($("logExpProfit"),pr);$("logExpProfit").classList.toggle("neg",pr<0);$("logExpProfit").classList.toggle("pos",pr>0);
+ $("logExpTaught").textContent=euro(tv);$("logExpSpent").textContent=euro(sp);
+ $("logExpBarM").style.flexGrow=String(logCar==="automatic"?0:m);$("logExpBarA").style.flexGrow=String(logCar==="manual"?0:a);
+ $("logExpM").textContent=euro(m/100);$("logExpA").textContent=euro(a/100);
+ // inset grouped list: biggest category first, with its share of this view's spending
+ const rows=logCar==="manual"?s.manual.rows:logCar==="automatic"?s.automatic.rows:s.total.rows,by={};
+ for(const e of rows){const k=EXP_CAT_ORDER.includes(e.type)?e.type:"Other Expense";by[k]=(by[k]||0)+(Math.round(Number(e.cost||0)*100)||0);}
+ const keys=EXP_CAT_ORDER.filter(k=>by[k]).sort((x,y)=>by[y]-by[x]),box=$("logExpCats");box.replaceChildren();$("logExpCapt").classList.toggle("hidden",!keys.length);box.classList.toggle("hidden",!keys.length);
+ for(const k of keys){const li=document.createElement("li"),ic=document.createElement("span"),n=document.createElement("span"),v=document.createElement("b"),p=document.createElement("span");
+  li.className="ap-row "+k.replace(/\W/g,"");ic.className="ap-ic";ic.setAttribute("aria-hidden","true");ic.innerHTML=EXP_ICO[k]||EXP_ICO.Expense;
+  n.className="ap-n";n.textContent=k==="Other Expense"?"Other":typeLabel(k);v.textContent=euro(by[k]/100);p.className="ap-p";p.textContent=Math.round(by[k]/spC*100)+"%";
+  li.append(ic,n,v,p);box.append(li);}}
 $("logExpHero").addEventListener("click",ev=>{const c=ev.target.closest("[data-lc]"),p=ev.target.closest("#logExpPrev,#logExpNext");
  if(c)logCar=logCar===c.dataset.lc?"all":c.dataset.lc;
  else if(p){const [y,mo]=logExpMonth().split("-").map(Number),d=new Date(y,mo-1+(p.id==="logExpNext"?1:-1),1);logExpMon=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
