@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-30 — v1.332: Log › Lessons rebuilt in the Apple-style layout of Expenses (segmented car picker, Taught card, By car / After fuel inset lists). Real iPhone not tested.
+
 - 2026-12-30 — v1.331: Log › Expenses rebuilt Apple-style (month title + text nav, segmented All/Manual/Automatic, Profit card, inset grouped category list). Note for tests: a lesson whose time has passed is done unless `done:false` — seed not-taught lessons with `done:false`. Real iPhone not tested.
 
 - 2026-12-29 — v1.330: Log cards refined (profit equation strip, category bar, light Both-cars chip, no dimming); euro() uses a typographic minus; room under the timer pill. Real iPhone not tested.

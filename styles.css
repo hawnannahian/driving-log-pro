@@ -5385,7 +5385,18 @@ body:has(#timerMini:not(.hidden)) .tabpanel::after{content:"";display:block;heig
 #log .log-apl .ap-row.Fuel{--ec:#e0a10f}#log .log-apl .ap-row.Insurance{--ec:#2c8a63}#log .log-apl .ap-row.Repair{--ec:#d0661a}#log .log-apl .ap-row.CarPurchase{--ec:#c2416b}#log .log-apl .ap-row.OtherExpense{--ec:#8a8577}#log .log-apl .ap-row.Refund{--ec:#6d7891}
 @media (max-width:360px){#log .log-apl .ap-row{gap:10px;padding:8px 12px;font-size:15px}#log .log-apl .ap-row+.ap-row:before{left:52px}#log .log-apl .ap-p{width:34px;font-size:13px}#log .log-apl .ap-ic{width:28px;height:28px}}
 #log .log-apl .ap-note{margin:10px 16px 0;font-size:12px;line-height:1.4;color:var(--calm-mute)}
-:root{--css-ver:331}
+/* v1.332 Log › Lessons in the same Apple-style layout as Expenses: by-car and after-fuel inset lists */
+#log .log-apl .ap-ic.m{background:#007aff}
+#log .log-apl .ap-ic.a{background:#8e4ec6}
+#log .log-apl .ap-ic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#log .log-apl .ap-car .ap-n small{display:block;font-size:13px;color:var(--calm-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .log-apl .ap-car.off{opacity:.45}
+#log .log-apl .ap-total .ap-n{font-weight:600}
+#log .log-apl .ap-total b{color:#1f8a46}
+#log .log-apl .ap-total b.neg{color:#d63a2f}
+#log .log-apl .ap-list+.ap-cap{margin-top:22px}
+#log .log-apl .ap-plain .ap-row+.ap-row:before{left:16px}
+:root{--css-ver:332}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
