@@ -120,15 +120,21 @@
         </div>
         <div class="hidden"><b id="logHoursToday">0 h</b><b id="logOutstandingToday">€0,00</b></div>
       </section>
-      <section class="log-summary log-hero log-exp hidden" id="logExpHero" aria-label="Spending by car">
-        <div class="lx-top"><p class="lh-date" id="logExpMonth"></p><span class="lx-nav"><button type="button" id="logExpPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="logExpNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
-        <b class="lh-amt" id="logExpTotal">0,00 €</b>
-        <div class="lx-subrow"><p class="lh-lbl" id="logExpSub">both cars</p><button type="button" class="lx-both hidden" id="logExpBoth" data-lc="all" aria-label="Show both cars"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>Both cars</button></div>
-        <div class="lx-cars"><button type="button" data-lc="manual"><small><i class="lx-ico m" id="logExpIcoM" aria-hidden="true"></i>Manual car</small><b id="logExpM">0,00 €</b></button><button type="button" data-lc="automatic"><small><i class="lx-ico a" id="logExpIcoA" aria-hidden="true"></i>Automatic car</small><b id="logExpA">0,00 €</b></button></div>
-        <div class="lx-bar" id="logExpBar" aria-hidden="true"></div>
-        <div class="lx-cats" id="logExpCats"></div>
-        <div class="lx-eq"><div><small>Taught</small><b id="logExpTaught">0,00 €</b></div><span class="lx-op" aria-hidden="true">−</span><div><small>Spent</small><b id="logExpSpent">0,00 €</b></div><span class="lx-op" aria-hidden="true">=</span><div class="lx-pr"><small>Profit</small><b id="logExpProfit">0,00 €</b></div></div>
-        <p class="lx-note">Based on lessons taught, paid or not. Same rule as Reports.</p>
+      <section class="log-summary log-hero log-exp log-apl hidden" id="logExpHero" aria-label="Spending and profit by car">
+        <div class="ap-nav"><button type="button" class="ap-link" id="logExpPrev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg><span id="logExpPrevL">Previous</span></button><button type="button" class="ap-link" id="logExpNext"><span id="logExpNextL">Next</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <h3 class="ap-title" id="logExpMonth">Month</h3>
+        <p class="ap-sub" id="logExpSub">Driving lessons · both cars</p>
+        <div class="ap-seg" role="group" aria-label="Car"><button type="button" data-lc="all">All</button><button type="button" data-lc="manual">Manual</button><button type="button" data-lc="automatic">Automatic</button></div>
+        <div class="ap-card">
+          <div class="ap-k">Profit</div>
+          <b class="ap-big" id="logExpProfit">0,00 €</b>
+          <div class="ap-pair"><div><span>Taught</span><b id="logExpTaught">0,00 €</b></div><div><span>Spent</span><b id="logExpSpent">0,00 €</b></div></div>
+          <div class="ap-bar" aria-hidden="true"><i class="m" id="logExpBarM"></i><i class="a" id="logExpBarA"></i></div>
+          <div class="ap-legend"><span><i class="m" aria-hidden="true"></i>Manual <b id="logExpM">0,00 €</b></span><span><i class="a" aria-hidden="true"></i>Automatic <b id="logExpA">0,00 €</b></span></div>
+        </div>
+        <p class="ap-cap" id="logExpCapt">Where the money went</p>
+        <ul class="ap-list" id="logExpCats"></ul>
+        <p class="ap-note">Profit is based on lessons taught, paid or not. Same rule as Reports.</p>
       </section>
       <section class="log-summary log-hero log-exp log-les hidden" id="logLesHero" aria-label="Lessons taught by car">
         <div class="lx-top"><p class="lh-date" id="logLesMonth"></p><span class="lx-nav"><button type="button" id="logLesPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="logLesNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
