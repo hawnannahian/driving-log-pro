@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-31 — v1.334: DESIGN_RULES.md + `--ds-*` tokens added (owner approved; keep the yellow banner). Students tab moved to the rules. Next tabs follow one at a time, each with a sample first. Real iPhone not tested.
+
 - 2026-12-31 — v1.333: audit fixes (CSS only): Students sort/filters overlap, Reports search 16px, WCAG contrast on status text/tab labels/segment labels, 44px tap areas. New test audit-fixes.mjs. Design audit findings 6–10 (inconsistent segmented controls, page headers, banner height, 30 font sizes/20 radii, Reports control stack) wait for the step-2 design rule set. Real iPhone not tested.
 
 - 2026-12-30 — v1.332: Log › Lessons rebuilt in the Apple-style layout of Expenses (segmented car picker, Taught card, By car / After fuel inset lists). Real iPhone not tested.

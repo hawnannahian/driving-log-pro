@@ -29,8 +29,18 @@ for(const [w,h] of [[390,844],[320,568]]){
   if(await hit("#addStudentBtn")!==true)failures.push(`[${w}] #addStudentBtn tap area < 44px`);
   const over=await page.evaluate(()=>{const b=[...document.querySelectorAll(".stu-seg button")];return b.some(e=>e.scrollWidth>e.clientWidth+1)||b.some((e,i)=>i&&e.getBoundingClientRect().left<b[i-1].getBoundingClientRect().right-1)});
   if(over)failures.push(`[${w}] Students filter buttons overlap`);
-  const sortPad=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("studentSort")).paddingRight));
-  if(sortPad<24)failures.push(`[${w}] sort menu text runs under its arrow`);
+  // v1.334 design rules: caption shows the chosen sort, names fit, amount due on the row
+  const cap=await page.evaluate(()=>document.getElementById("studentSortName").textContent);
+  if(cap!=="Recent activity")failures.push(`[${w}] sort caption "${cap}"`);
+  await page.selectOption("#studentSort","name");await page.waitForTimeout(200);
+  const cap2=await page.evaluate(()=>document.getElementById("studentSortName").textContent);
+  if(cap2!=="Name A–Z")failures.push(`[${w}] sort caption did not follow the menu: "${cap2}"`);
+  await page.selectOption("#studentSort","activity");await page.waitForTimeout(200);
+  const cut=await page.evaluate(()=>[...document.querySelectorAll("#studentList .studenttext b")].filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent));
+  if(cut.length)failures.push(`[${w}] student names cut: ${cut.join(", ")}`);
+  const due=await page.evaluate(()=>document.querySelectorAll("#studentList .stdue b").length);
+  if(due!==3)failures.push(`[${w}] expected 3 amounts due on the rows, got ${due}`);
+  if(await hit(".stu-sortbtn")!==true)failures.push(`[${w}] Sort tap area < 44px`);
   await ratio('.stu-seg [data-sf="due"]',4.5);
   await tab("log");await page.waitForTimeout(300);
   const chipH=await page.evaluate(()=>document.querySelector("#logChips button").getBoundingClientRect().height);

@@ -1,3 +1,9 @@
+## v1.334 — Design rules written; Students tab is the first to use them (cache v399)
+
+- Step 2 of the owner-approved design plan. New `DESIGN_RULES.md` (12 colours, 7 text sizes, 3 corner sizes, 44 px touch, shared parts) and matching `--ds-*` tokens in styles.css. Owner chose to keep the yellow top banner.
+- Students tab: 34 px title with a round 44 px +; one switch style for "Regular · Full-Time" (shorter labels, now proper role="tablist"/"tab") and "All · Owes money n · Course n" (no dot before the count); filled search field; a "RECENT ACTIVITY" caption that always shows the chosen sort, with a blue "Sort ⌄" that opens the same native menu (the old in-list "Recent activity" heading is gone); rows show the name, one line "n lessons done · h · Course x h left", and the amount due on the right in amber with "due" (at ≤360 px the amount sits on the second line so names are not cut); inset separators.
+- No data change; sort, filters, search and Full-Time register behave as before. `tests/browser/audit-fixes.mjs` extended. Not tested on a real iPhone.
+
 ## v1.333 — Audit fixes: overlap, iPhone zoom, text contrast, tap areas (cache v398)
 
 - From the owner-approved design audit (step 1). CSS only, no data change.
