@@ -5443,7 +5443,63 @@ button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#full
 #fullTimeStudentsPanel .ft-actions{position:relative}
 #fullTimeStudentsPanel #ftCsv{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 #fullTimeStudentsPanel .ft-actions label:has(+#ftCsv:focus-visible){outline:3px solid #0062cc55;outline-offset:2px}
-:root{--css-ver:335}
+/* v1.336 — Overview and Calendar on the design rules (DESIGN_RULES.md) */
+#overview .overview-intro h1,#calendar .cal-title h1{font-size:34px!important;font-weight:700!important;letter-spacing:-.4px}
+#ovTitleAdd,#calTitleAdd{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--ds-blue)!important;box-shadow:none!important}
+#overview .lprog,#overview .prayercard,#overview #todayList,#overview .nextday,#overview .duaplayer,#overview .nextcard{border-radius:var(--ds-r2)!important}
+#overview .lp-cap{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#overview .nextlabel{font-size:13px!important;letter-spacing:.3px}
+#overview .nexttime{font-size:34px!important;font-weight:700!important}
+#overview .nextbtn,#overview .nextwa{min-height:50px!important;border-radius:12px!important;font-size:17px!important;font-weight:600!important}
+#overview .todayhead{font-size:13px!important;font-weight:400!important;color:var(--ds-ink3)!important;letter-spacing:.3px}
+#todayViewAll{font-size:15px!important;font-weight:500!important}
+#overview #todayList .tmain span,#overview #nextDayList .tmain span{font-size:15px!important;font-weight:400!important;color:var(--ds-ink2)!important}
+#overview .cartag,#calendar .cartag{border-radius:50%!important}
+#overview #nextDayCount{font-size:15px!important;color:var(--ds-ink2)!important}
+#overview .duaplayer h2{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#overview #duaPlay{background:var(--ds-blue)!important}#overview #duaReplay{color:var(--ds-blue)!important;background:var(--ds-fill)!important}
+#overview .duamore summary,#overview .dua-section b{color:var(--ds-blue)!important}
+#overview .duaopen{font-size:15px!important;font-weight:500!important;color:var(--ds-blue)!important}
+#overview .dptime,#overview #duaState{font-size:13px!important;color:var(--ds-ink3)!important}
+#calendar .calviews{background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#calendar .calviews button{min-height:36px!important;height:36px!important;border-radius:8px!important;color:var(--ds-ink2)!important}
+#calendar .calviews button.active{color:var(--ds-ink)!important;font-weight:600!important;box-shadow:0 1px 3px #0000001f!important}
+#calendar .calboard,#calendar .cal-students-panel,#calendar .cal-free-slots,#calendar .timeline{border-radius:var(--ds-r2)!important}
+#calPrev,#calNext{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--ds-fill)!important;color:var(--ds-ink)!important}
+#calTitle{color:var(--ds-ink)!important}
+#calSum{font-size:15px!important;font-weight:400!important;color:var(--ds-ink2)!important}
+#calendar .stripday{border-radius:var(--ds-r1)!important}
+#calendar .stripday small{font-size:12px!important;color:var(--ds-ink3)!important}
+#calendar .stripday b{color:var(--ds-ink)!important}
+#calendar .stripday.selected b{background:var(--ds-blue)!important;color:#fff!important}
+#calendar .stripday.hol b{color:var(--ds-bad)!important}
+#calendar .stripday.selected{background:#E8F0FB!important}
+#calendar .cal-students-heading h3{font-size:17px!important;color:var(--ds-ink)!important}
+#calendar .cal-students-count{font-size:13px!important;color:var(--ds-blue)!important}
+#calendar .cal-students-hint{font-size:13px!important;color:var(--ds-ink3)!important}
+#calendar .record .recordmain b{font-size:17px!important;color:var(--ds-ink)!important}
+#calendar .record .recordmain small{font-size:15px!important;color:var(--ds-ink2)!important}
+#calendar .record .booktime{font-size:15px!important;color:var(--ds-ink)!important}
+#calendar .recordvalue{font-size:15px!important;color:var(--ds-ink)!important}
+#calendar .recordvalue small{font-size:13px!important}
+#calendar .recordvalue small.paid{color:var(--ds-ok)!important}#calendar .recordvalue small.unpaid{color:var(--ds-warn)!important}
+#calendar .markpaid{font-size:13px!important;min-height:32px!important;padding:0 12px!important;border-radius:8px!important;color:var(--ds-ok)!important}
+#calendar .cf-more{color:var(--ds-blue)!important}
+#calendar .tlhour{font-size:12px!important;color:var(--ds-ink3)!important}
+#calendar .tlles .tlrow span{font-size:15px!important;color:var(--ds-ink)!important}
+#calendar .tlles small,#calendar .tlles .tlrow b{font-size:13px!important;color:var(--ds-ink2)!important}
+#calendar .record .booktime{display:none!important}
+#calendar .payrow{display:block!important;position:relative!important}
+#calendar .payrow .recordvalue small.unpaid{visibility:hidden!important}
+#calendar .payrow .markpaid{position:absolute!important;right:14px!important;bottom:9px!important;top:auto!important;height:26px!important;min-height:26px!important;padding:0 10px!important;margin:0!important;border-radius:13px!important;background:#FBF1DC!important;color:var(--ds-warn)!important;font-size:13px!important;font-weight:600!important;transform:none!important}
+#calendar .record{align-items:center!important;min-height:64px}
+#calendar .recordvalue{align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-end!important}
+#calendar .record .cartag{width:36px!important;height:36px!important}
+#calendar #calDayList{border:0!important;box-shadow:none!important;border-radius:0!important}
+@media(max-width:360px){#calendar .cal-students-panel{padding-left:12px!important;padding-right:12px!important}#calendar #calDayList .record{padding-left:4px!important;padding-right:4px!important;gap:10px!important}#calendar .payrow .markpaid{right:4px!important}}
+#overview .duaopen{display:block!important;margin-top:2px!important;text-align:left}
+@media(max-width:360px){#overview .todayrow .tdot{display:none!important}#overview #todayList .tfg{gap:8px!important;padding-left:12px!important}#overview .todayrow .tfg>.cartag{margin-right:2px!important}#overview #todayList .tchev{width:24px!important}#overview #todayList .tmain b,#overview #nextDayList .tmain b{font-size:16px!important}}
+:root{--css-ver:336}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}

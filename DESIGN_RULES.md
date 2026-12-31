@@ -1,6 +1,6 @@
 # Driving Log Pro — design rules
 
-Approved by the owner on 2026-12-31 (step 2 of the design plan). Every tab moves to these rules one at a time, with a sample first. Students was the first tab (v1.334).
+Approved by the owner on 2026-12-31 (step 2 of the design plan). Every tab moves to these rules one at a time, with a sample first. Done so far: Students (v1.334), Overview and Calendar (v1.336).
 
 The tokens live in `styles.css` as `--ds-*` custom properties. Use them; do not add new hex colours.
 
