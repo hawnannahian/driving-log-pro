@@ -1356,7 +1356,7 @@ $("pSrcMosque").onclick=()=>{if($("pManualOn").checked){$("pManualOn").checked=f
 ["wStart","wEnd"].forEach(id=>$(id).addEventListener("change",saveWork));
 const logMenuToggle=$("logMenuToggle"),showLogSettings=()=>{$("logRecordsPanel").classList.add("hidden");$("logSettingsPanel").classList.remove("hidden");renderPrayerPreview();setSettingsView("menu");$("logSettingsBack").focus();},showLogRecords=()=>{$("logSettingsPanel").classList.add("hidden");$("logRecordsPanel").classList.remove("hidden");};
 // v1.158 — Settings as an iOS-style list: a menu of rows, each opening its own screen (the existing forms, unchanged), with a back button. Display only.
-const SET_TITLES={rates:["Car rates","Default hourly rate for each car."],work:["Working hours","Set the hours when students can book lessons."],prayer:["Prayer times","Booking protection and prayer times."],voice:["Voice announcements","Your recorded voice at lesson start, 5 minutes before the end and when it finishes."],msgs:["WhatsApp messages","Edit your lesson, payment and completion messages."]};
+const SET_TITLES={rates:["Car rates","Default hourly rate for each car."],work:["Working hours","Set the hours when students can book lessons."],prayer:["Prayer times","Booking protection and prayer times."],voice:["Voice announcements","Your recorded voice at lesson start, 5 minutes before the end and when it finishes."],msgs:["WhatsApp messages","Edit your lesson, payment and completion messages."],fulltime:["Old full-time register","Historical records only. Kept apart from lessons, income and reports."]};
 const time12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return"–";const h=Number(m[1]);return(h%12||12)+":"+m[2]+(h<12?" AM":" PM");};
 function renderSettingsMenu(){const set=(id,t)=>{const e=$(id);if(e)e.textContent=t;};
  {const r=carRates();set("smRates",r.manual||r.automatic?`Manual ${r.manual?euro(r.manual):"–"} · Automatic ${r.automatic?euro(r.automatic):"–"}`:"Not set");$("crManual").value=r.manual||"";renderVehicleForm();$("crAuto").value=r.automatic||"";}
@@ -1364,7 +1364,7 @@ function renderSettingsMenu(){const set=(id,t)=>{const e=$(id);if(e)e.textConten
  const p=prayerCfg();set("smPrayer",(p.manual&&p.manual.on?"Your own times":"Mosque timetable")+" · "+(p.on?`${p.minutes} min booking block`:"booking protection off"));
  set("smVoice",voiceOn()?"On":"Off");
  let last=0;try{last=Number(localStorage.getItem(BACKUP_KEY))||0;}catch{}const d=last?Math.floor((Date.now()-last)/864e5):null;set("smBackup",d===null?"No backup yet":d===0?"Last backup: today":`Last backup: ${d} day${d>1?"s":""} ago`);
- set("smCloud",cloudCfg()?"Connected":"Not connected");set("smUpdate","Version "+appVer());}
+ set("smCloud",cloudCfg()?"Connected":"Not connected");{const n=window.DrivingLogFullTime?.getAll().length||0;set("smFullTime",n?n+" student"+(n>1?"s":""):"Empty");}set("smUpdate","Version "+appVer());}
 let curSetView="menu";
 function setSettingsView(v){curSetView=v;const panel=$("logSettingsPanel"),menu=v==="menu";$("settingsMenu").classList.toggle("sview-off",!menu);
  panel.querySelectorAll("[data-spane]").forEach(p=>p.classList.toggle("sview-off",p.dataset.spane!==v));

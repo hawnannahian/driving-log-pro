@@ -56,3 +56,4 @@ Smallest text is 12 (only for a unit under a figure). The tab bar stays at 11 (i
 ## 5. Kept on purpose
 
 - The yellow top banner with the car stays (owner's choice, option A).
+- Rarely used historical data goes in Settings › Data, not in a tab's top switch (v1.335: Old full-time register).

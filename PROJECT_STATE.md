@@ -1,3 +1,10 @@
+## v1.335 — Full-Time register moved from the Students tab to Settings (cache v400)
+
+- Owner said the Full-Time switch on Students is no longer useful and chose option A. The "Regular · Full-Time" switch is removed from the Students tab. The register now opens from Settings › Data › "Old full-time register" (row shows "n students" or "Empty").
+- The register itself is unchanged: same storage key `driving-log-pro-full-time-v1`, same records, CSV import/export, search, backup/sync bridge (`window.DrivingLogFullTime`). It stays isolated from lessons, income and reports. No data was read, changed or migrated.
+- Inside Settings the register fits the screen at 390 and 320 px (summary grid, actions, table scrolls sideways); the native file input is visually hidden behind the "Import Full-Time CSV" label.
+- New test `tests/browser/ft-settings.mjs` (in CI). Not tested on a real iPhone.
+
 ## v1.334 — Design rules written; Students tab is the first to use them (cache v399)
 
 - Step 2 of the owner-approved design plan. New `DESIGN_RULES.md` (12 colours, 7 text sizes, 3 corner sizes, 44 px touch, shared parts) and matching `--ds-*` tokens in styles.css. Owner chose to keep the yellow top banner.
