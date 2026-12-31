@@ -5437,7 +5437,13 @@ button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#full
 #students #studentList .student+.student:before{content:""!important;display:block!important;position:absolute;z-index:2;top:0;left:72px;right:0;height:1px;background:var(--ds-line);pointer-events:none}
 #students #studentList .profile-open{width:24px}
 @media(max-width:360px){#students #studentList .student .tfg{padding-left:12px}#students #studentList .studentmain{gap:10px}#students #studentList .avatar{width:40px;height:40px}#students #studentList .student+.student:before{left:62px}#students #studentList .studentmain{position:relative}#students #studentList .stdue{position:absolute;right:0;bottom:1px;flex-direction:row;align-items:baseline;gap:4px;margin:0}#students #studentList .studentmain:has(.stdue) .studentmetrics{padding-right:84px}#students #studentList .stdue small{display:none}}
-:root{--css-ver:334}
+/* v1.335 — Old full-time register inside Settings */
+#logSettingsPanel [data-spane="fulltime"],#fullTimeStudentsPanel{min-width:0;max-width:100%}
+#fullTimeStudentsPanel .ft-table-wrap{max-width:100%;overflow-x:auto}
+#fullTimeStudentsPanel .ft-actions{position:relative}
+#fullTimeStudentsPanel #ftCsv{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#fullTimeStudentsPanel .ft-actions label:has(+#ftCsv:focus-visible){outline:3px solid #0062cc55;outline-offset:2px}
+:root{--css-ver:335}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
