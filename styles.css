@@ -5410,7 +5410,34 @@ body:has(#timerMini:not(.hidden)) .tabpanel::after{content:"";display:block;heig
 button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#fullTimeStudentsTab:not(.active),#bookingMultiple:not(.active),[data-range]:not(.on),[data-rp]:not(.on){color:#4f5a70!important}
 :is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple){position:relative}
 :is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple)::after{content:"";position:absolute;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2));left:min(0px,calc((100% - 44px)/2));right:min(0px,calc((100% - 44px)/2))}
-:root{--css-ver:333}
+/* v1.334 — design rules (DESIGN_RULES.md) as tokens; first applied to the Students tab */
+:root{--ds-bg:#F2F2F7;--ds-card:#fff;--ds-ink:#1C1C1E;--ds-ink2:#55555B;--ds-ink3:#6E6E73;--ds-line:#E5E5EA;--ds-fill:#E3E3E8;--ds-blue:#0062CC;--ds-ok:#15803D;--ds-warn:#B45309;--ds-bad:#C62828;--ds-r1:10px;--ds-r2:14px}
+#students .sectionhead.stu-head h2{font-size:34px;font-weight:700;letter-spacing:-.4px;color:var(--ds-ink)}
+#students .stu-plus{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--ds-blue)!important;box-shadow:none!important}
+#students .ft-tabs,#students .stu-seg{background:var(--ds-fill);border-radius:var(--ds-r1);padding:2px;gap:0}
+#students .ft-tabs button,#students .stu-seg button{min-height:36px;height:36px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ds-ink2)!important}
+#students .ft-tabs button[aria-selected="true"],#students .stu-seg button.on{background:#fff;color:var(--ds-ink)!important;font-weight:600;box-shadow:0 1px 3px #0000001f}
+#students .stu-seg button span{color:var(--ds-ink3);font-weight:400}
+#students .student-toolbar #studentSearch{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background:var(--ds-fill)!important;color:var(--ds-ink)!important;box-shadow:none!important}
+#students .stu-sortrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:20px 0 8px;padding:0 4px}
+#students .stu-cap{font-size:13px;color:var(--ds-ink3);text-transform:uppercase;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#students .stu-sortbtn{position:relative;z-index:3;flex:none;display:flex;align-items:flex-end;gap:4px;min-height:44px;margin:-20px 0 -6px;padding:0 0 6px 12px;color:var(--ds-blue);font-size:15px;font-weight:500;cursor:pointer}
+#students .stu-sortbtn:after{content:"";width:7px;height:7px;margin:0 2px 6px 2px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+#students .stu-sortbtn #studentSort{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0;font-size:16px!important;cursor:pointer}
+#students .stu-sortbtn:focus-within{outline:3px solid #0062cc55;outline-offset:2px;border-radius:8px}
+#students #studentList{border-radius:var(--ds-r2);overflow:hidden}
+#students #studentList .student .tfg{display:flex;align-items:center;min-height:64px;padding:10px 4px 10px 16px}
+#students #studentList .avatar{width:44px;height:44px}
+#students #studentList .studentmetrics{margin-top:1px;color:var(--ds-ink2);font-size:15px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#students #studentList .studentmetrics i{color:var(--ds-ink3);padding:0 1px}
+#students #studentList .stdue{flex:none;display:flex;flex-direction:column;align-items:flex-end;margin-left:8px;line-height:1.2}
+#students #studentList .stdue b{color:var(--ds-warn);font-size:15px;font-weight:600;white-space:nowrap}
+#students #studentList .stdue small{color:var(--ds-ink3);font-size:12px}
+#students #studentList .student+.student{border-top:0}
+#students #studentList .student+.student:before{content:""!important;display:block!important;position:absolute;z-index:2;top:0;left:72px;right:0;height:1px;background:var(--ds-line);pointer-events:none}
+#students #studentList .profile-open{width:24px}
+@media(max-width:360px){#students #studentList .student .tfg{padding-left:12px}#students #studentList .studentmain{gap:10px}#students #studentList .avatar{width:40px;height:40px}#students #studentList .student+.student:before{left:62px}#students #studentList .studentmain{position:relative}#students #studentList .stdue{position:absolute;right:0;bottom:1px;flex-direction:row;align-items:baseline;gap:4px;margin:0}#students #studentList .studentmain:has(.stdue) .studentmetrics{padding-right:84px}#students #studentList .stdue small{display:none}}
+:root{--css-ver:334}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
