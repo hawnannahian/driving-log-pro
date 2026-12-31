@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-31 — v1.336: Overview + Calendar moved to DESIGN_RULES.md (CSS only). Calendar lesson lists hide the duplicate time column and use the Log-style amber "Mark paid" pill. Calendar day timeline untouched. Real iPhone not tested.
+
 - 2026-12-31 — v1.335: Full-Time register moved to Settings › Data › Old full-time register; Students tab has no Regular/Full-Time switch any more. Register data and storage unchanged. Real iPhone not tested.
 
 - 2026-12-31 — v1.334: DESIGN_RULES.md + `--ds-*` tokens added (owner approved; keep the yellow banner). Students tab moved to the rules. Next tabs follow one at a time, each with a sample first. Real iPhone not tested.

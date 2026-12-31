@@ -1,3 +1,10 @@
+## v1.336 — Overview and Calendar on the design rules (cache v401)
+
+- Owner approved the sample ("Apply"). CSS only, no data or logic change.
+- Overview: 34 px bold title, round 44 px blue +, 14 px card corners, larger "Start Timer"/"WhatsApp" buttons (50 px, 17 px text), section caption style, today-list names 15 px, round car tags, Travel Dua controls and links in the app blue (the black "Open in Islamic tab" link is now blue on its own line). At ≤360 px the status dot is hidden and row spacing tightened so names are not cut.
+- Calendar: same title and +, Month/Week/Day switch in the shared style, 44 px round ‹ › arrows, darker/larger summary and small texts, selected day in the app blue. Lesson lists (Today's students, Upcoming): the duplicate start-time column is hidden (time stays in the second line), names 17 px, second line 15 px, amount with green "Paid" or an amber "Mark paid" pill under it (same as Log), inner list border removed. The day timeline is unchanged (still cramped; separate task).
+- `tests/browser/audit-fixes.mjs` extended (Overview title, no cut text in Today list, calendar names not cut, no time column, Mark paid does not overlap the amount, 44 px arrow tap area, summary contrast). Not tested on a real iPhone.
+
 ## v1.335 — Full-Time register moved from the Students tab to Settings (cache v400)
 
 - Owner said the Full-Time switch on Students is no longer useful and chose option A. The "Regular · Full-Time" switch is removed from the Students tab. The register now opens from Settings › Data › "Old full-time register" (row shows "n students" or "Empty").

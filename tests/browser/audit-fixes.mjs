@@ -25,6 +25,23 @@ for(const [w,h] of [[390,844],[320,568]]){
   await tab("overview");await page.waitForTimeout(300);
   if(await hit("#ovTitleAdd")!==true)failures.push(`[${w}] #ovTitleAdd tap area < 44px`);
   await ratio("#overview #todayList .tstat.unpaid",4.5);await ratio("#todayViewAll",4.5);await ratio('.tabbar .tab[data-tab="log"]',4.5);
+  // v1.336 Overview + Calendar on the design rules
+  const ovH=await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector("#overview .overview-intro h1")).fontSize));
+  if(ovH!==34)failures.push(`[${w}] Overview title ${ovH}px`);
+  const ovCut=await page.evaluate(()=>[...document.querySelectorAll("#todayList .tmain b,#todayList .tmain span")].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));
+  if(ovCut.length)failures.push(`[${w}] Today list text cut: ${ovCut.join(", ")}`);
+  await tab("calendar");await page.waitForTimeout(400);
+  const cal=await page.evaluate(()=>{const rows=[...document.querySelectorAll("#calDayList .record")].filter(r=>r.offsetParent);
+    const cut=rows.map(r=>r.querySelector(".recordmain b")).filter(b=>b&&b.scrollWidth>b.clientWidth+1).map(b=>b.textContent);
+    const time=rows.some(r=>{const t=r.querySelector(".booktime");return t&&t.offsetParent});
+    const clash=[...document.querySelectorAll("#calDayList .payrow")].filter(p=>p.offsetParent).some(p=>{const m=p.querySelector(".markpaid").getBoundingClientRect(),v=p.querySelector(".recordvalue").firstChild;const r=document.createRange();r.selectNodeContents(p.querySelector(".recordvalue"));const vb=r.getClientRects()[0];return vb&&m.top<vb.bottom-1;});
+    return {n:rows.length,cut,time,clash};});
+  if(cal.n<3)failures.push(`[${w}] calendar list shows ${cal.n} rows`);
+  if(cal.cut.length)failures.push(`[${w}] calendar names cut: ${cal.cut.join(", ")}`);
+  if(cal.time)failures.push(`[${w}] calendar list still shows the duplicate time column`);
+  if(cal.clash)failures.push(`[${w}] Mark paid overlaps the amount`);
+  if(await hit("#calNext")!==true)failures.push(`[${w}] #calNext tap area < 44px`);
+  await ratio("#calSum",4.5);
   await tab("students");await page.waitForTimeout(300);
   if(await hit("#addStudentBtn")!==true)failures.push(`[${w}] #addStudentBtn tap area < 44px`);
   const over=await page.evaluate(()=>{const b=[...document.querySelectorAll(".stu-seg button")];return b.some(e=>e.scrollWidth>e.clientWidth+1)||b.some((e,i)=>i&&e.getBoundingClientRect().left<b[i-1].getBoundingClientRect().right-1)});
