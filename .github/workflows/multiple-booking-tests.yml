@@ -49,6 +49,8 @@ jobs:
         run: node tests/browser/car-badges.mjs
       - name: Log lessons by car
         run: node tests/browser/log-les-cars.mjs
+      - name: Audit fixes (overlap, contrast, tap areas)
+        run: node tests/browser/audit-fixes.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
       - name: Prepaid list by student

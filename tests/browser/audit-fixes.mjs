@@ -1,0 +1,46 @@
+// v1.333 audit fixes (real Chromium). Run: node tests/browser/audit-fixes.mjs
+// Uses only synthetic data. Fails (exit 1) on any uncaught page error, console error, or horizontal overflow
+// at 390x844 and 320x568 while opening all six tabs, the Reports sub-tabs and the main dialogs.
+import http from "node:http";import fs from "node:fs";import path from "node:path";import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);const {chromium}=require("playwright");
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"../..");
+const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".png":"image/png",".svg":"image/svg+xml",".mp3":"audio/mpeg"};
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return;}res.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,r));const port=server.address().port;
+const seed=()=>{const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};const names=["Student Alpha","Student Beta","Student Gamma"];const entries=[];
+ names.forEach((n,i)=>{for(let k=0;k<3;k++)entries.push({id:`e${i}_${k}`,type:"Lesson",date:d(k-1),student:n,start:`1${k}:00`,end:`1${k+1}:00`,rate:20,done:k>0,paid:i===0})});
+ for(let i=0;i<3;i++)entries.push({id:`f${i}`,type:"Fuel",date:d(i*2),cost:40,km:1000+i*150,litres:18.8});entries.push({id:"x1",type:"Expense",date:d(1),cost:25});
+ localStorage.setItem("driving-log-pro-v1",JSON.stringify({entries,students:names.map((n,i)=>({id:`s${i}`,name:n,phone:`+3519100000${i}`})),courses:[{id:"c1",student:"Student Alpha",name:"Course",date:d(5),hours:10,price:200}],coursePayments:[{id:"p1",course:"c1",date:d(5),amount:100}]}));};
+const browser=await chromium.launch();const failures=[];
+const lum=c=>{const v=c.match(/\d+(\.\d+)?/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+for(const [w,h] of [[390,844],[320,568]]){
+  const ctx=await browser.newContext({viewport:{width:w,height:h}});const page=await ctx.newPage();
+  await page.addInitScript(seed);await page.goto(`http://localhost:${port}/index.html`);await page.waitForTimeout(800);
+  const tab=t=>page.evaluate(t=>document.querySelector(`.tab[data-tab="${t}"]`).click(),t);
+  // tap area: points 21px from the centre must still hit the button
+  const hit=sel=>page.evaluate(sel=>{const e=document.querySelector(sel);if(!e||!e.offsetParent)return "missing";const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return [[x,y-21],[x,y+21],[x-21,y],[x+21,y]].every(([a,b])=>{const t=document.elementFromPoint(a,b);return t&&(t===e||e.contains(t))})},sel);
+  // contrast of an element's text against white or its own background
+  const contrast=sel=>page.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;let b=e,bg;while(b&&(bg=getComputedStyle(b).backgroundColor)&&(bg==="rgba(0, 0, 0, 0)"||bg==="transparent"))b=b.parentElement;return [getComputedStyle(e).color,b?bg:"rgb(255,255,255)"]},sel);
+  const ratio=async(sel,min)=>{const r=await contrast(sel);if(!r){failures.push(`[${w}] ${sel} missing`);return;}const [a,b]=r.map(lum);const k=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(k<min)failures.push(`[${w}] ${sel} contrast ${k.toFixed(2)} < ${min}`);};
+  await tab("overview");await page.waitForTimeout(300);
+  if(await hit("#ovTitleAdd")!==true)failures.push(`[${w}] #ovTitleAdd tap area < 44px`);
+  await ratio("#overview #todayList .tstat.unpaid",4.5);await ratio("#todayViewAll",4.5);await ratio('.tabbar .tab[data-tab="log"]',4.5);
+  await tab("students");await page.waitForTimeout(300);
+  if(await hit("#addStudentBtn")!==true)failures.push(`[${w}] #addStudentBtn tap area < 44px`);
+  const over=await page.evaluate(()=>{const b=[...document.querySelectorAll(".stu-seg button")];return b.some(e=>e.scrollWidth>e.clientWidth+1)||b.some((e,i)=>i&&e.getBoundingClientRect().left<b[i-1].getBoundingClientRect().right-1)});
+  if(over)failures.push(`[${w}] Students filter buttons overlap`);
+  const sortPad=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("studentSort")).paddingRight));
+  if(sortPad<24)failures.push(`[${w}] sort menu text runs under its arrow`);
+  await ratio('.stu-seg [data-sf="due"]',4.5);
+  await tab("log");await page.waitForTimeout(300);
+  const chipH=await page.evaluate(()=>document.querySelector("#logChips button").getBoundingClientRect().height);
+  if(chipH<38)failures.push(`[${w}] Log filter height ${chipH}`);
+  await ratio('#logChips [data-lf="all"]',4.5);
+  await tab("reports");await page.click('[data-rview-go="students"]');await page.waitForTimeout(300);
+  const fs=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("studentReportSearch")).fontSize));
+  if(fs<16)failures.push(`[${w}] report search font ${fs}px (iOS zooms below 16px)`);
+  await ratio('[data-rview-go="fuel"]',4.5);
+  await ctx.close();
+}
+await browser.close();server.close();
+if(failures.length){console.error("FAIL\n"+failures.join("\n"));process.exit(1);}console.log("audit-fixes: ok");

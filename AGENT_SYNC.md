@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2026-12-31 — v1.333: audit fixes (CSS only): Students sort/filters overlap, Reports search 16px, WCAG contrast on status text/tab labels/segment labels, 44px tap areas. New test audit-fixes.mjs. Design audit findings 6–10 (inconsistent segmented controls, page headers, banner height, 30 font sizes/20 radii, Reports control stack) wait for the step-2 design rule set. Real iPhone not tested.
+
 - 2026-12-30 — v1.332: Log › Lessons rebuilt in the Apple-style layout of Expenses (segmented car picker, Taught card, By car / After fuel inset lists). Real iPhone not tested.
 
 - 2026-12-30 — v1.331: Log › Expenses rebuilt Apple-style (month title + text nav, segmented All/Manual/Automatic, Profit card, inset grouped category list). Note for tests: a lesson whose time has passed is done unless `done:false` — seed not-taught lessons with `done:false`. Real iPhone not tested.
