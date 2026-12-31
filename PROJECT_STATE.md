@@ -1,3 +1,12 @@
+## v1.333 — Audit fixes: overlap, iPhone zoom, text contrast, tap areas (cache v398)
+
+- From the owner-approved design audit (step 1). CSS only, no data change.
+- Students: the sort menu text no longer runs under its arrow; at 320 px the "Owes money · n" and "Course · n" filters no longer overlap.
+- Reports › Students search is 16 px, so iPhone Safari does not zoom on focus.
+- Text contrast raised to WCAG 4.5:1: Today "Unpaid"/"Paid", "View All", tab-bar labels, Log filter chips, and the inactive labels of segmented controls (Calendar Month/Week/Day, Reports sub-tabs and periods, Students filters, Full-Time tab, Multiple Booking).
+- Tap areas: Log filter chips 32 → 38 px tall; the + buttons (Overview, Calendar, Students), Log search, Students filters, Reports segments and the booking switch get an invisible 44 px tap area (same pattern already used across the app).
+- New test `tests/browser/audit-fixes.mjs` (in CI). Not tested on a real iPhone.
+
 ## v1.332 — Log › Lessons in the same Apple-style layout (cache v397)
 
 - Owner said "Do it" to matching the Lessons card to the new Expenses layout. Month title with "‹ <previous month>" link (next hidden in the current month), "Lessons taught · <car>", segmented All · Manual · Automatic (replaces car cards and the Both-cars chip), a Taught card (value, Lessons | Hours, car split bar), an inset list "By car" (car symbol, lessons · hours, value; the other car's row dims while one car is picked) and an inset list "After fuel" (Fuel spent, Left after fuel in green/red). Same rules as v1.328 (taught lessons only, fuel only).

@@ -5396,7 +5396,21 @@ body:has(#timerMini:not(.hidden)) .tabpanel::after{content:"";display:block;heig
 #log .log-apl .ap-total b.neg{color:#d63a2f}
 #log .log-apl .ap-list+.ap-cap{margin-top:22px}
 #log .log-apl .ap-plain .ap-row+.ap-row:before{left:16px}
-:root{--css-ver:332}
+/* v1.333 — audit fixes: overlap at 320px, iOS zoom, text contrast (WCAG 4.5:1), 44px tap areas */
+#studentSort{padding-right:30px!important;background-position:right 6px center!important}
+.stu-seg button{flex:1 1 auto!important;padding:5px 8px!important}
+#studentReportSearch{font-size:16px!important}
+#overview #todayList .tstat.unpaid{color:#b45309}
+#overview .tstat.paid,#overview #todayList .tstat.paid{color:#15803d}
+#todayViewAll{color:#0062cc!important}
+.tabbar .tab:not(.active){color:#5f6b7d}
+#log .log-tools .log-chips{border-radius:22px}
+#log .log-tools .log-chips button{height:38px!important;min-height:38px!important;border-radius:19px}
+#log .log-tools .log-chips button:not(.active){color:#5c584d!important}
+button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#fullTimeStudentsTab:not(.active),#bookingMultiple:not(.active),[data-range]:not(.on),[data-rp]:not(.on){color:#4f5a70!important}
+:is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple){position:relative}
+:is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple)::after{content:"";position:absolute;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2));left:min(0px,calc((100% - 44px)/2));right:min(0px,calc((100% - 44px)/2))}
+:root{--css-ver:333}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
