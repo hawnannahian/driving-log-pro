@@ -1,3 +1,11 @@
+## v1.340 — CSS cleanup, no visual change (cache v405)
+
+- Owner asked to clean up the old CSS. Done with an automatic, conservative pass (postcss), then checked by pixel comparison.
+- Removed 390 declarations that can never apply: the same selector in the same @media context declares the same property again later with equal or higher importance. Skipped vendor/fallback values (-webkit-, dvh, env(), fit-content…), custom properties, rules with :has()/:where(), and rules/values pinned by existing source tests.
+- Removed 21 selectors (13 whole rules) for elements that no longer exist: `.listhead`, `.stchips`, `.ft-tabs`, `.ft-tab`, `#fullTimeStudentsTab`, `#regularStudentsTab`.
+- styles.css 435.6 KB → 425.4 KB (gzip 85.0 → 83.5 KB). Honest limit: most of the file's weight is layered overrides with different selectors, which cannot be removed safely by a tool; that needs a planned manual rewrite.
+- Verification: 56 screenshots (all six tabs and their sub-views, profile, new lesson, new expense, Settings and its six panes, at 390 and 320 px) compared pixel-for-pixel with the previous CSS: identical except 3 screens that also differ between two runs of the old CSS (animated numbers); those were checked by eye and match. Not tested on a real iPhone.
+
 ## v1.339 — One page background, calendar timeline fix, Islamic line icons (cache v404)
 
 - Owner approved the sample ("All").
