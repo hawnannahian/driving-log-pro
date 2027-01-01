@@ -8,13 +8,13 @@ body{margin:0;min-height:100vh}
 main{margin:auto;padding:30px 22px 60px}
 .sectionhead{display:flex;justify-content:space-between;gap:16px}
 .eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--blue);font-weight:600;margin:0 0 7px}
-.muted{color:var(--muted);margin:0;font-size:13px}
+.muted{margin:0;font-size:13px}
 .btn{border:0;padding:11px 15px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
 .primary{background:var(--blue);color:white}
 .secondary{background:#edf1ff;color:#244bd0}
 .ghost{background:var(--white);color:var(--ink-2);border:1px solid var(--line)}
 .danger{background:#fff0f0;color:var(--red)}
-.stat,.panel,.report,.data-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl)}
+.stat,.panel,.report,.data-card{background:var(--white);border:1px solid var(--line)}
 .stat{padding:18px}
 .stat span,.report span{font-size:12px;color:var(--muted);display:block}
 .stat strong{display:block;font-size:25px;letter-spacing:-.7px;margin:9px 0 4px}
@@ -40,13 +40,13 @@ main{margin:auto;padding:30px 22px 60px}
 .toolbar input,.toolbar select{color:var(--ink);font:inherit}
 .toolbar input{min-width:190px}
 .studentgrid{display:grid;gap:10px}
-.student{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);text-align:left;color:inherit}
+.student{border:1px solid var(--line);background:var(--white);text-align:left;color:inherit}
 .student b{display:block;font-size:14px}
 .student small{display:block;color:var(--muted);margin-top:5px}
-.reportgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.reportgrid{display:grid;gap:10px;margin:15px 0}
 .report{padding:16px}
 .report strong{display:block;margin-top:9px}
-.dataactions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.dataactions{display:grid;gap:12px;margin-top:18px}
 .data-card{padding:18px;display:flex;align-items:flex-start;flex-direction:column;gap:9px}
 .data-card h3{margin:0;font-size:15px}
 .data-card p{margin:0 0 6px;color:var(--muted);font-size:12px;line-height:1.5}
@@ -55,7 +55,6 @@ main{margin:auto;padding:30px 22px 60px}
 .hint{font-size:11px!important}
 .notice{margin-top:15px;padding:13px;background:#fff8e8;border:1px solid #f2e4be;border-radius:11px;color:#755b20;font-size:12px;line-height:1.5}
 dialog{padding:0;width:min(620px,calc(100% - 24px))}
-dialog form{padding:22px}
 .dialoghead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
 .dialoghead h2{margin:0;font-size:22px}
 .iconbtn{border:0;background:#f0f2f6;border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer}
@@ -182,7 +181,7 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 @media(max-width:720px){
 .formgrid{gap:11px}
 .formgrid .wide{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.tabpanel{animation:none}
+@media(prefers-reduced-motion:reduce){
 .navpill,.timerfill{transition:none}}
 .savebanner{background:#fff0f0;border-color:#f3c9c9;color:var(--red)}
 .updatebanner{background:#edf1ff;border-color:#cdd8fb;color:#244bd0}
@@ -236,7 +235,6 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .av5{background:#0f7f94}
 .actbtn{width:40px;height:40px;border-radius:var(--radius-md);display:grid;place-items:center;background:#edf1ff;color:var(--blue)}
 .actbtn.wa{background:#e6f7ec;color:var(--ok)}
-.studentgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:720px){.studentgrid{grid-template-columns:minmax(0,1fr)}}
 .recordlist{grid-template-columns:minmax(0,1fr)}
 .recordlist>*,.payrow,.agendalesson{min-width:0}
@@ -320,7 +318,6 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 /* ---------- v1.19 design pass ---------- */
 :root{--royal:#315ee8;--soft:#eef3ff;--card-shadow:0 1px 2px #101c330d,0 4px 14px #101c330a}
 .sectionhead h2{font-size:20px}
-.panel{box-shadow:var(--card-shadow)}
 .report strong{font-size:22px;letter-spacing:-.5px}
 /* light calendar */
 .calboard{background:var(--white);color:var(--ink);border:1px solid var(--line);box-shadow:var(--card-shadow)}
@@ -371,8 +368,6 @@ b.pkg{color:var(--royal)}
 .notesbox textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;font:inherit;font-size:15px;line-height:1.45;color:var(--ink)}
 .btn.wa{background:var(--ok);color:var(--white)}
 /* students */
-.listhead{grid-column:1/-1;margin:6px 0 0;font-size:12px;font-weight:600;color:var(--royal);text-transform:uppercase;letter-spacing:.4px}
-.stchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .chip{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:var(--radius-sm)}
 .chip.pkg{background:var(--soft);color:var(--royal)}
 .chip.owed{background:#fdecec;color:var(--red)}
@@ -485,9 +480,6 @@ dialog.widedialog{width:min(640px,calc(100% - 20px))}
 .dua-source a{color:var(--blue);text-decoration:underline}
 @media(max-width:520px){.dua-arabic-full{font-size:19px;line-height:2.1}}
 /* Full-Time Students: isolated historical register. */
-.ft-tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
-.ft-tab{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:var(--radius-sm);padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.ft-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
 .ft-panel{border:1px solid var(--line);background:var(--white);border-radius:var(--radius-lg);padding:14px;margin:12px 0}
 .ft-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .ft-stat{background:#f6f8fb;border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;min-width:0}
@@ -784,7 +776,7 @@ body.is-mini-on .timermini{bottom:calc(160px + env(safe-area-inset-bottom))}
 .finhead{display:none}}
 /* Simplified Log and lesson flows — preserve all existing controls and calculations. */
 #log .log-extra-filter{position:relative}
-#log .log-extra-filter summary,#log .log-payment-details summary{list-style:none;cursor:pointer;color:var(--blue);font-size:12px;font-weight:600;padding:12px 4px;white-space:nowrap}
+#log .log-extra-filter summary,#log .log-payment-details summary{list-style:none;cursor:pointer;white-space:nowrap}
 #log .log-extra-filter summary::-webkit-details-marker,#log .log-payment-details summary::-webkit-details-marker,.qbooking summary::-webkit-details-marker{display:none}
 #log .log-extra-filter[open] select{position:absolute;z-index:3;right:0;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);box-shadow:0 8px 24px #101c3320;font:inherit}
 
@@ -839,7 +831,6 @@ b.course{color:var(--royal)}
 #recordDialog .typechips button{min-height:42px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink-2);font:inherit;font-size:13px;font-weight:600}
 #recordDialog .typechips button.active{background:var(--blue);border-color:var(--blue);color:var(--white)}
 #recordDialog .formgrid{row-gap:13px;column-gap:12px}
-#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{min-height:48px;border-radius:var(--radius-md);padding:11px 13px;font-size:16px}
 #recordDialog .rate-field input:focus{border-color:var(--blue);outline:3px solid #315ee81a}
 #recordDialog #recentStudents{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:2px 0 5px;scrollbar-width:none}
 #recordDialog #recentStudents::-webkit-scrollbar{display:none}
@@ -862,7 +853,7 @@ b.course{color:var(--royal)}
 #recordDialog[data-editing-lesson="true"] .formgrid>.typechips{display:none!important}
 #recordDialog .record-student-grid,#recordDialog .record-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #recordDialog .formgrid label{display:grid;min-width:0;color:#53627a;font-weight:600}
-#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{width:100%;min-width:0;min-height:50px;border:1px solid #dfe6f1;border-radius:var(--radius-lg);background:var(--white);padding:12px 14px;color:#17233a;font:inherit;font-size:16px;font-weight:600;box-shadow:inset 0 1px 2px #12213b05}
+#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select,#recordDialog .formgrid textarea{width:100%;min-width:0;border:1px solid #dfe6f1;border-radius:var(--radius-lg);background:var(--white);color:#17233a;font:inherit;font-size:16px;font-weight:600;box-shadow:inset 0 1px 2px #12213b05}
 #recordDialog .formgrid input:focus,#recordDialog .formgrid textarea:focus,#recordDialog .formgrid select:focus{outline:3px solid #315ee81c;border-color:#7797f4}
 #recordDialog .record-date-panel>label{font-size:13px}
 #recordDialog #fDate{min-height:58px;text-align:center;font-size:19px;font-weight:600}
@@ -890,14 +881,14 @@ b.course{color:var(--royal)}
 #recordDialog .record-rate-panel .rate-field{grid-row:auto}
 #recordDialog .dialogactions .btn{padding:0 8px}}
 @media(max-width:390px){#recordDialog .record-student-grid,#recordDialog .record-time-grid{gap:8px}
-#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select{padding:10px;font-size:15px}}
+#recordDialog .formgrid input:not([type=checkbox]),#recordDialog .formgrid select{padding:10px}}
 @media(min-width:721px){#recordDialog .record-student-panel{grid-column:1/-1}}
 #recordDialog[data-mode="expense"] .record-student-panel,#recordDialog[data-mode="expense"] .record-time-panel{display:none}
 
 #recordDialog[data-mode="expense"] .record-rate-panel .costfield,#recordDialog[data-mode="expense"] .record-rate-panel .kmfield{grid-column:1/-1}
 #recordDialog[data-mode="expense"] .record-comment-field{grid-column:1/-1}
 /* Mobile touch stability: keep gestures inside the intended scroll surface. */
-html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+html,body{overscroll-behavior-x:none}
 body{touch-action:pan-y pinch-zoom}
 main{overscroll-behavior-y:contain}
 .tabs,.ptabs,.ischips,.rangechips,.durchips,.tabbar{touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -1160,8 +1151,6 @@ body{color:var(--premium-ink)}
 
 #overview .nextname{margin-top:2px}
 
-#overview .nextbtn{border-radius:13px;font-weight:600}
-
 #overview .record{padding:12px 13px;background:var(--white)}
 .log-settings .settings-card{min-width:0}
 .log-settings .settings-card .settings-card-head{align-items:flex-start;gap:12px}
@@ -1201,7 +1190,7 @@ body{color:var(--premium-ink)}
 #students .student:focus-visible{outline:3px solid #315ee844;outline-offset:2px}
 /* Reports — premium financial summary and legible analytics cards */
 
-#reports .chipbtn{min-height:39px;padding-inline:14px}
+#reports .chipbtn{padding-inline:14px}
 #reports .report{
  min-height:94px}
 #reports .report span{font-size:11px;font-weight:600;color:#718099}
@@ -1213,11 +1202,6 @@ body{color:var(--premium-ink)}
 #islamic.islamicpanel{background:linear-gradient(180deg,var(--white),#fbfcff)}
 #islamic .isbanner{height:clamp(150px,22vw,190px);box-shadow:0 12px 26px #101c3326}
 #islamic .isbanner h2{letter-spacing:-.04em}
-
-
-#islamic .isseg button.active{background:#172d57;box-shadow:0 4px 10px #172d572b}
-#islamic .ischips{gap:7px}
-#islamic .ischips button{min-height:38px;border-radius:var(--radius-md)}
 #islamic .isrow{gap:9px;padding:12px 10px;border-bottom-color:#edf1f6}
 #islamic .isrowmain{gap:12px}
 #islamic .isico{width:46px;height:46px;border:1px solid #e4eaf4;background:#f3f6fc;border-radius:var(--radius-lg)}
@@ -1338,8 +1322,6 @@ dialog:not([open]){display:none!important}
   border:1px solid #e3e8f1;border-radius:13px;background:#f2f5fa}
 #calendar .calviews button{
   letter-spacing:-.01em;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
-#calendar .calviews button.active{
-  background:var(--white);color:#234bc5;box-shadow:0 1px 4px #15233b18,0 3px 9px #15233b0b}
 #calendar .calboard{color:var(--cal-ink)}
 #calendar .calhead{
   display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;
@@ -1357,8 +1339,7 @@ dialog:not([open]){display:none!important}
 #calendar .calgrid{gap:4px}
 #calendar .calday{
   position:relative;min-width:0;padding:6px 1px 5px;
-  display:flex;align-items:center;gap:3px;border:1px solid transparent;border-radius:var(--radius-md);
-  background:var(--white);color:#34435d;overflow:hidden;transition:background .14s,border-color .14s,transform .14s}
+  display:flex;align-items:center;gap:3px;border-radius:var(--radius-md);color:#34435d;overflow:hidden;transition:background .14s,border-color .14s,transform .14s}
 #calendar .calday:hover{background:#f5f7fc;border-color:#e8edf5}
 #calendar .calday b{
   width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
@@ -1607,8 +1588,6 @@ button,a,label,summary,.tab{touch-action:manipulation}}
 @media(prefers-reduced-motion:no-preference){#profileDialog .payment-card{transition:border-color .18s ease,box-shadow .18s ease}
 #profileDialog .payment-card:focus-within{border-color:#c7d6f5;box-shadow:0 7px 18px #1d355f12}}
 /* Premium New Record visual pass — CSS only; preserve all existing form IDs and behavior. */
-#recordDialog .record-time-grid label,
-#recordDialog .record-rate-panel .rate-field{gap:7px}
 #recordDialog .durchips button{transition:background .15s,border-color .15s,transform .15s}
 #recordDialog .record-rate-panel:before{letter-spacing:-.01em
 }
@@ -1848,12 +1827,11 @@ dialog.course-dialog{height:fit-content;max-height:min(90dvh,760px)}
 .overview-add{min-height:46px;padding:0 17px;border-radius:var(--radius-lg);box-shadow:0 7px 16px #315ee82b;white-space:nowrap}
 #overview .nextcard{border:1px solid #234b91;background:radial-gradient(circle at 100% 0%,#3f78d0 0,transparent 43%),linear-gradient(125deg,#102d68,#174b9f 72%,#2367c7)}
 #overview .nextlabel{color:#d8e7ff}
-#overview .nexttime{font-weight:600}
 
 #overview .nextmain small{color:#d7e4fa}
 #overview .nextbtn.primary{background:var(--white);color:#174b9f;box-shadow:0 4px 12px #071b3d24}
 #overview .nextempty b{font-size:17px}
-#overview .todayhead,#overview>.sectionhead h2{font-size:19px;letter-spacing:-.45px;color:#172742}
+#overview .todayhead,#overview>.sectionhead h2{letter-spacing:-.45px;color:#172742}
 #overview .todayhead{display:flex;align-items:center;gap:8px;margin:0 0 11px}
 #overview .todayrow{border:1px solid #e5ebf5;background:var(--white);box-shadow:0 3px 12px #17243b08;gap:9px}
 #overview .tnum{width:29px;height:29px;background:#eaf1ff;color:#2459bd;font-size:11px}
@@ -1866,7 +1844,6 @@ dialog.course-dialog{height:fit-content;max-height:min(90dvh,760px)}
 #overview .prayerline{margin-top:12px;border:1px solid #e4def7;background:#f6f3ff;color:#55418f;border-radius:var(--radius-lg)}
 #overview .ovbox{border:1px solid #e3eaf7;background:linear-gradient(145deg,var(--white),#f5f8ff);box-shadow:0 5px 16px #17243b0b}
 #overview .duaplayer{border-color:#eadfc6;background:linear-gradient(145deg,#fffdf7,#fff8e8)}
-#overview .duaplayer h2{color:#243550}
 #overview .dua-arabic{border-radius:15px}
 .tabbar .tab svg{stroke-width:2}
 .navpill{border:1px solid #d9e5ff}
@@ -2237,10 +2214,6 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
   border-radius:15px;
   background:var(--white);
   box-shadow:0 3px 12px #172b4d08}
-#overview #todayList,
-#overview #nextDayList,
-#calendar #calDayList,
-#calendar #upcomingList{padding:9px}
 #calendar .calboard{overflow:hidden}
 #calendar .weekview,
 #calendar .timeline{padding:12px}
@@ -2294,8 +2267,6 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 #recordDialog .record-panel,
 #recordDialog .donebox{
   min-width:0;
-  padding:0 0 16px;
-  margin:0 0 2px;
   border:0;
   border-bottom:1px solid #e8edf5;
   border-radius:0;
@@ -2326,8 +2297,8 @@ dialog input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 #calendar .timeline{overflow:hidden}
 #calendar .tlpray{background:repeating-linear-gradient(135deg,#f3f0fb 0 7px,#ebe6f8 7px 14px);border:1px solid #e2daf5}
 #calendar .tlles .tlrow{gap:7px}
-#calendar .tlles .tlrow b{font-size:11px;color:inherit;opacity:.8}
-#calendar .tlles .tlrow span{font-size:13px;font-weight:600}
+#calendar .tlles .tlrow b{opacity:.8}
+#calendar .tlles .tlrow span{font-weight:600}
 #calendar .tlles small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #calendar .tlnow{border-color:#e24d58}
 #calendar .tlnow i{box-shadow:0 0 0 3px #e24d5822}
@@ -2444,8 +2415,8 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #calendar .cal-students-panel{margin:0 0 14px;padding:14px}
 #calendar .cal-students-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #calendar .cal-students-heading .caltitle{margin:0;color:#1b2b48;font-size:16px;font-weight:600}
-#calendar .cal-students-count{flex:none;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
-#calendar .cal-students-hint{margin:5px 0 10px;color:#77859a;font-size:11px;line-height:1.45}
+#calendar .cal-students-count{flex:none;padding:5px 9px;border-radius:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#calendar .cal-students-hint{margin:5px 0 10px;line-height:1.45}
 #calendar .cal-student-list{display:grid;gap:7px;padding:0!important}
 #calendar .cal-student-list>.record{margin:0;border-color:#e5ebf5;border-radius:var(--radius-md);box-shadow:0 1px 4px #172b4d08}
 #calendar .cal-student-list>.record:active{border-color:#b9c9ef;background:var(--tint)}
@@ -2518,7 +2489,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .brand{gap:8px}}
 /* v1.71 — Students directory: compact overview, readable student cards and practical filters. */
 #students .student-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 14px}
-#students .student-summary-item{min-width:0;padding:10px 11px;border:1px solid #e5eaf3;border-radius:13px;background:var(--tint)}
+#students .student-summary-item{min-width:0;padding:10px 11px;border:1px solid #e5eaf3;background:var(--tint)}
 #students .student-summary-item strong{display:block;color:#17243b;font-size:19px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
 #students .student-summary-item span{display:block;margin-top:4px;color:#718096;font-size:11px;font-weight:600;line-height:1.25}
 #students .student-toolbar{grid-template-columns:minmax(0,1fr) minmax(130px,.48fr) minmax(150px,.55fr);gap:8px}
@@ -2531,7 +2502,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #students .studenttext small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#718096;font-size:11px;line-height:1.35}
 #students .studentmetrics{display:block;margin-top:5px;color:#596981;font-size:11px;font-weight:600;line-height:1.35;white-space:normal}
 #students .studentmetrics i{font-style:normal;color:#a1aabd;padding:0 2px}
-#students .stchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 #students .chip{font-size:11px;line-height:1.35;padding:3px 7px}
 
 @media(max-width:720px){#students .studentgrid{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -2568,7 +2538,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .tabbar .tab svg{
   flex:0 0 auto;
   transition:color .18s ease,transform .18s ease}
-.tabbar .tab:not(.active){color:#7c8798}
 .tabbar .tab.active{
   font-weight:600}
 .tabbar .tab.active svg{transform:translateY(-1px)}
@@ -2816,9 +2785,9 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Fuel"],#recordDialog[data-mode="expense"] .typechips button[data-type="Other Expense"],#recordDialog[data-mode="expense"] .typechips button[data-type="Insurance"]{grid-column:span 2}
 #recordDialog[data-mode="expense"] .typechips button[data-type="Repair"]{grid-column:span 3}
 #recordDialog[data-mode="expense"] .typechips button.active{color:var(--white)}
-#recordDialog[data-mode="expense"] .record-panel{padding:14px;background:var(--white)}
+#recordDialog[data-mode="expense"] .record-panel{padding:14px}
 #recordDialog[data-mode="expense"] .record-rate-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-#recordDialog[data-mode="expense"] .record-rate-panel:before{content:"Payment";display:block;margin:0 0 2px;padding:0;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;background:transparent}
+#recordDialog[data-mode="expense"] .record-rate-panel:before{content:"Payment";margin:0 0 2px;padding:0;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;background:transparent}
 #recordDialog[data-mode="expense"] .costfield input{min-height:58px;font-size:24px;font-weight:600;letter-spacing:-.3px}
 #recordDialog[data-mode="expense"] .kmfield input{min-height:50px}
 #recordDialog[data-mode="expense"] .formgrid label{font-size:12px;font-weight:600;color:#51607a;letter-spacing:.2px}
@@ -2875,14 +2844,13 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #calendar .calday.selected{background:#dfe8ff}
 #calendar .calstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #calendar .calstrip.hidden{display:none}
-#calendar .stripday{display:flex;flex-direction:column;align-items:center;border:1px solid #eef1f6;background:var(--white);color:var(--ink);font:inherit;cursor:pointer}
-#calendar .stripday small{font-weight:600;color:#93a1ba;letter-spacing:.5px}
+#calendar .stripday{display:flex;flex-direction:column;align-items:center;color:var(--ink);font:inherit;cursor:pointer}
+#calendar .stripday small{font-weight:600;letter-spacing:.5px}
 #calendar .stripday b{display:grid;place-items:center;border-radius:50%}
 #calendar .stripday.today b{box-shadow:0 0 0 2px var(--white),0 0 0 4px #b9c9ff}
 
 #calendar .stripday.course{background:#e8eeff;border-color:#d3defb}
 #calendar .stripday.hol{background:#fdecec;border-color:#f4cfcf}
-#calendar .stripday.hol b{color:#c13b68}
 #calendar .stripday.hol.selected b{color:var(--white)}
 
 #calendar .stripday .calcount:empty{display:block;visibility:hidden}
@@ -2911,17 +2879,15 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .brand .brandcar{width:72px!important;height:45px!important}}
 /* Calendar page: sections are individual cards on the page background */
 #calendar.panel{min-height:0}
-#calendar .calboard{padding:10px 10px 8px;border:1px solid var(--pc-line);border-radius:var(--radius-xl);background:var(--pc-card);box-shadow:none}
+#calendar .calboard{padding:10px 10px 8px}
 #calendar .calhead{padding-bottom:6px}
 #calendar .caltitlebox b{color:var(--pc-navy);font-size:17px;letter-spacing:-.3px}
 #calendar .caltoday{font-size:12px;color:var(--pc-blue)}
 #calendar .calhead .iconbtn{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px;background:#f3f6fb;border:0;color:var(--pc-navy)}
 #calendar .calsum{margin:0 0 8px;padding:0;border:0;background:none;color:var(--pc-muted);font-size:12.5px;font-weight:600;text-align:center}
 #calendar .calstrip{margin:6px 0 2px;gap:3px}
-#calendar .stripday{min-height:58px;padding:5px 0 4px;border-radius:var(--radius-md);border-color:#eef2f7;gap:1px}
-#calendar .stripday small{font-size:11px}
-#calendar .stripday b{width:30px;height:30px;font-size:16px;color:var(--pc-navy)}
-#calendar .stripday.selected b{background:var(--pc-blue);color:var(--white)}
+#calendar .stripday{min-height:58px;padding:5px 0 4px;border-color:#eef2f7;gap:1px}
+#calendar .stripday b{width:30px;height:30px;font-size:16px}
 #calendar .stripday.past b{color:#aab4c3}
 /* Add lesson: one consistent primary button */
 #calendar .sectionhead.caltitle{margin:12px 0 10px}
@@ -2935,19 +2901,19 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #calendar .cal-stat b{display:block;font-size:16px;font-weight:600;color:var(--pc-navy);letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:360px){#calendar .cal-stat small{font-size:11px}}
 /* WhatsApp reminders: compact */
-#calendar .remindbox{margin:0 0 10px;border-radius:var(--radius-lg)}
+#calendar .remindbox{margin:0 0 10px}
 #calendar .remindbox p{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
 #calendar .remindbox p b{display:inline;font-size:13px;color:#0f7a4f}
 #calendar .remindbox p small{flex:1 1 100%;font-size:11px;color:#4f7f68}
 /* available time: compact slot cards */
-#calendar .cal-free-slots{margin:0 0 10px;border:1px solid var(--pc-line);border-radius:var(--radius-lg);background:var(--pc-card)}
+#calendar .cal-free-slots{margin:0 0 10px}
 #calendar .cal-free-head{margin-bottom:8px;align-items:center}
 #calendar .cal-free-head b{font-size:13.5px;color:var(--pc-navy)}
 #calendar .cal-free-head small{display:none}
 #calendar .cal-free-head>span{background:var(--pc-green-bg);color:#0f7a4f;font-size:11px;padding:4px 9px}
 /* timeline: the main event */
-#calendar .timeline{margin:0 0 12px;padding:12px 10px 12px 0;border:1px solid var(--pc-line);border-radius:var(--radius-xl);background:var(--pc-card);box-shadow:none}
-#calendar .tlhour{border-color:#eef2f7;color:#8a96aa;font-size:11px;font-weight:600}
+#calendar .timeline{margin:0 0 12px;padding:12px 10px 12px 0}
+#calendar .tlhour{border-color:#eef2f7;font-weight:600}
 #calendar .tlles{border-radius:var(--radius-md);padding:6px 10px;box-shadow:none;border-left-width:4px;border-style:solid;border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent}
 #calendar .tlles.paid{background:var(--pc-green-bg);border-left-color:var(--pc-green);color:#0b6a43}
 #calendar .tlles.unpaid{background:#fff7e3;border-left-color:var(--pc-amber);color:#8a5a00}
@@ -2955,9 +2921,8 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 
 #calendar .tlrow b{font-size:11.5px;font-weight:600;opacity:.9}
 #calendar .tlrow span{font-size:13.5px;font-weight:600;color:var(--pc-navy)}
-#calendar .tlles small{font-size:11px;font-weight:600}
+#calendar .tlles small{font-weight:600}
 /* student list below stays calm */
-#calendar .cal-students-panel{border:1px solid var(--pc-line);border-radius:var(--radius-xl);background:var(--pc-card);box-shadow:none}
 /* bottom bar */
 .tabbar{border-top:1px solid var(--pc-line)!important;box-shadow:0 -2px 14px #1e315512!important}
 .tabbar .tab{color:#8793a6}
@@ -3027,8 +2992,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 #overview .tmain b{font-size:12px;font-variant-numeric:tabular-nums}
 #overview .tmain span{font-size:14px;font-weight:600}
 #overview .actbtn{width:42px;height:42px;border-radius:13px}
-
-#overview .duaplayer{border-radius:20px}
 .topbar{min-height:calc(62px + env(safe-area-inset-top))}
 .brand .brandcar{width:82px;max-height:52px;object-fit:contain}
 
@@ -3090,7 +3053,7 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 .student-report .dashcardhead p{margin:4px 0 0;font-size:12px}
 .student-report-count{flex:none;padding:5px 9px;border-radius:999px;background:#eef2ff;color:#315ee8;font-size:11px;font-weight:600}
 .student-report-search{display:block;margin:12px 0 5px;color:var(--muted);font-size:12px;font-weight:600}
-#studentReportSearch{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit;font-size:14px}
+#studentReportSearch{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit}
 #studentReportSearch:focus-visible{outline:3px solid #315ee855;outline-offset:2px}
 .student-report-table-wrap{width:100%;overflow-x:auto;margin-top:10px}
 .student-report-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
@@ -3121,7 +3084,6 @@ body.is-mini-on .timermini{bottom:calc(150px + var(--dock-safe))}
 :root{
  --premium-blue:#155eef;--premium-navy:#10213d;--premium-surface:#f7f9fd;
  --premium-border:#e5eaf2;--premium-card-shadow:0 5px 18px rgba(20,39,72,.055)}
-body{background:#f3f6fb}
 .topbar{
  border-bottom:1px solid #e8edf5;
  box-shadow:0 2px 12px rgba(16,33,61,.035);
@@ -3141,12 +3103,6 @@ body{background:#f3f6fb}
 #overview .overview-intro{gap:14px}
 
 #overview .overview-add{padding-inline:18px}
-
-
-
-
-#overview .overviewstat.completed{background:linear-gradient(180deg,#f1fbf5,#fff);border-color:#d9f0e2}
-#overview .overviewstat.upcoming{background:linear-gradient(180deg,#fff8ed,#fff);border-color:#f6e8d2}
 
 
 
@@ -3188,11 +3144,10 @@ body{background:#f3f6fb}
   gap:4px 10px;
   margin:0 0 12px;
   padding:12px 13px;
-  border-radius:17px;
   box-shadow:0 7px 18px rgba(16,33,61,.12)}
-#overview .nextlabel{grid-area:label;margin:0 0 1px;font-size:11px;letter-spacing:.55px}
+#overview .nextlabel{grid-area:label;margin:0 0 1px}
 #overview .nextmain{grid-area:main;min-width:0;gap:1px}
-#overview .nexttime{font-size:clamp(23px,6vw,28px);letter-spacing:-.7px;white-space:nowrap}
+#overview .nexttime{letter-spacing:-.7px;white-space:nowrap}
 #overview .nextname{font-size:16px;line-height:1.2}
 #overview .nextmain small{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
 #overview .nextactions{grid-area:actions;display:flex;justify-content:stretch;align-items:center;gap:0;margin:0}
@@ -3258,8 +3213,6 @@ main #overview.overview-panel{padding:0;border:0;background:transparent;box-shad
 .topbar .brand b{font-size:16px!important}
 .topbar .brand small{font-size:11.5px!important}
 main{padding-top:14px}}
-
-#overview .overview-intro h1{margin:0}
 #overview .overview-date{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:var(--ov-text);font-size:14px;font-weight:600}
 #overview .overview-date svg{flex:none;width:17px;height:17px;color:var(--ov-navy)}
 #overview .overview-add{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;border:0;border-radius:50%;background:var(--ov-blue);color:#fff;box-shadow:0 6px 16px #2563eb59}
@@ -3298,7 +3251,7 @@ main{padding-top:14px}}
 #overview .nextcard .nextactions{margin-top:8px}
 #overview .nextcard .nextbtn{width:100%;min-height:44px}}
 /* Prayer Times card — compact */
-#overview .prayercard{margin:0 0 10px;padding:10px 12px;border:1px solid var(--ov-line);border-radius:16px;background:#fff;color:var(--ov-text);box-shadow:none}
+#overview .prayercard{margin:0 0 10px;padding:10px 12px;border:1px solid var(--ov-line);background:#fff;color:var(--ov-text);box-shadow:none}
 #overview .prayercard small{letter-spacing:0;text-transform:none}
 #overview .pc-edit{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ov-navy);font-size:14px;font-weight:600}
 #overview .pc-edit::before{content:"✎";font-size:13px}
@@ -3316,7 +3269,7 @@ main{padding-top:14px}}
 #overview #todayList .tmain b{letter-spacing:-.2px;white-space:nowrap}
 
 #overview #todayList .tstat{border-radius:999px}
-#overview #todayList .tstat.paid{background:#e6f7ee;color:var(--ov-ok)}
+#overview #todayList .tstat.paid{background:#e6f7ee}
 #overview #todayList .tstat.unpaid{background:#fff1dc}
 #overview #todayList .actbtn.wa{flex:none;width:38px;height:34px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;color:var(--ov-ok)}
 #overview #todayList .todayrow::after{flex:none;color:#8b98ad;font-size:22px;line-height:1}
@@ -3376,7 +3329,7 @@ main{padding-top:14px}}
 #overview .tstat svg{flex:none;width:16px;height:16px}
 #overview .tstat.run{background:#e6f7ee;color:#15803d}
 #overview .tstat.ok{background:#e6f7ee;color:#15803d}
-#overview .tstat.paid{background:#fff;border:1px solid #e2e8f0;color:var(--ov-ok)}
+#overview .tstat.paid{background:#fff;border:1px solid #e2e8f0}
 #overview .tstat.unpaid{background:#fdeaea;color:#b91c1c}
 #overview #todayList .tstat.course,#overview #todayList .tstat.pkg,#overview #nextDayList .tstat.course,#overview #nextDayList .tstat.pkg{display:none}
 /* v1.133 — Lesson in progress: the timer card sits at the top of Overview (compact: big time, Pause / End), and the "Next lesson" card steps aside while it runs. */
@@ -3417,7 +3370,7 @@ body.timing #overview #nextCard{display:none}
 .lp-scroll::-webkit-scrollbar{display:none}
 .lp-track{position:relative;display:flex;align-items:center;width:max-content;min-width:100%}
 .lp-track::before{content:"";position:absolute;left:0;right:0;top:50%}
-.lp-car{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.lp-car{position:relative;flex:none;display:grid;place-items:center;scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .lp-disc{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;transition:background .35s ease,box-shadow .35s ease,transform .35s ease}
 .lp-carico{overflow:visible}
 .lp-carico .lp-body{fill:var(--lp-car,#17376e)}
@@ -3428,9 +3381,9 @@ body.timing #overview #nextCard{display:none}
 .lp-carico .lp-grille{fill:#fff;opacity:.92}
 .lp-carico .lp-grille-line{stroke:var(--lp-car,#17376e);stroke-width:1.2;opacity:.6}
 .lp-next{--lp-car:#17376e}
-.lp-next .lp-disc{background:radial-gradient(circle at 35% 28%,#fff,#eef1f7);box-shadow:0 4px 10px #28324a33,0 0 0 2px #fff,0 0 0 3px #dfe5ef}
+.lp-next .lp-disc{background:radial-gradient(circle at 35% 28%,#fff,#eef1f7)}
 .lp-done{--lp-car:#14803c}
-.lp-done .lp-disc{background:radial-gradient(circle at 35% 28%,#f3fff6,#bff0cc);box-shadow:0 4px 12px #1fa85555,0 0 0 2px #fff,0 0 0 3px #7ddc9a}
+.lp-done .lp-disc{background:radial-gradient(circle at 35% 28%,#f3fff6,#bff0cc)}
 .lp-active{--lp-car:#17376e}
 .lp-active .lp-disc{background:radial-gradient(circle at 35% 28%,#fff1a0,#ffc800)}
 .lp-tick{position:absolute;display:grid;place-items:center;border-radius:50%;background:#15803d;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.3,1.4)}
@@ -3446,7 +3399,7 @@ body.timing #overview #nextCard{display:none}
 #overview .pc-time{padding:4px 12px;border-radius:999px;background:#f5a800;color:var(--ov-navy);font-size:22px;font-weight:600;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 /* v1.141 — Overview tidy: stats bar hidden (counts now live in the progress card), slimmer progress road, one consistent card style */
 #overview .overviewstats{display:none}
-#overview .lprog{margin:0 0 10px;box-shadow:none}
+#overview .lprog{margin:0 0 10px}
 .lp-cap{margin:0 4px 0;color:var(--ov-text-2);font-size:13px;font-weight:600;letter-spacing:.1px}
 .lp-scroll{padding:12px 2px 6px}
 .lp-track{gap:8px;padding:0 6px;justify-content:space-between}
@@ -3492,7 +3445,7 @@ body.timing #overview #nextCard{display:none}
 #overview .nextcard .nextactions{margin-top:8px}
 #overview .nextcard .nextbtn{width:100%}}
 /* v1.143 — smoother, softer Overview: layered shadows, gentle tints, pressed states, animated current-lesson ring */
-#overview .lprog,#overview #nextCard,#overview #prayerCard{border:0;border-radius:20px;box-shadow:0 1px 2px #101d3a0d,0 10px 28px #101d3a12}
+#overview .lprog,#overview #nextCard,#overview #prayerCard{box-shadow:0 1px 2px #101d3a0d,0 10px 28px #101d3a12}
 
 #overview .lp-cap{letter-spacing:.1px}
 #overview .lp-car,#overview .lp-disc{width:34px;height:34px}
@@ -3524,8 +3477,7 @@ body.timing #overview #nextCard{display:none}
 #overview #todayList .tmain{overflow:hidden}
 @media(max-width:360px){#overview #todayList .todayrow>.tstat{font-size:0;gap:0;padding:6px 8px}}
 #overview #todayList .todayrow>.tstat.unpaid{font-size:0;gap:0;padding:6px 8px}
-@media(max-width:360px){#overview #todayList .todayrow>.tstat.unpaid{display:none}
-#overview #todayList .tmain b{font-size:15px}}
+@media(max-width:360px){#overview #todayList .todayrow>.tstat.unpaid{display:none}}
 @media(max-width:440px){#overview #todayList .tnum{display:none}
 #overview #todayList .tmain{flex:1 0 auto}}
 /* v1.153 — newer Safari showed the native disclosure marker as a stray "›" at the left of the Next Day card; the card draws its own arrow on the right */
@@ -3614,7 +3566,7 @@ body.timing #overview #nextCard{display:none}
 #log .log-extra-filter summary,#log .log-payment-details summary{list-style-type:none}
 #log .log-extra-filter summary::marker,#log .log-payment-details summary::marker{content:"";font-size:0}
 #log .log-extra-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#log .log-extra-filter summary::after{position:static;margin-top:-5px}
+#log .log-extra-filter summary::after{margin-top:-5px}
 
 /* v1.158 — Settings as a grouped list; each row opens its own screen */
 .sview-off{display:none!important}
@@ -3644,15 +3596,15 @@ body{--ios-bg:#f2f2f7}
 #overview .overview-intro{display:flex;align-items:flex-end;justify-content:space-between;height:auto;margin:0 0 6px;padding:2px 2px 0}
 #overview .overview-intro>div{min-width:0}
 #overview .overview-intro h1,#overview .overview-intro .overview-date{position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;white-space:normal;border:0}
-#overview .overview-intro h1{color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:600}
+#overview .overview-intro h1{color:#1c1c1e;line-height:1.1}
 #overview .overview-intro .overview-date{order:-1;display:block;color:#6e6e73;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 #overview .overview-intro .overview-date svg{display:none}
 #overview .ovplus{flex:none;width:40px;height:40px;margin-bottom:4px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #overview .ovplus:active{transform:scale(.94)}
 #overviewAddLesson{display:none!important}
 /* progress dots: no line, soft colour halos */
-#overview .lprog{padding:12px 16px 14px;border:0;border-radius:20px;background:linear-gradient(135deg,#fff 50%,#eef6ff)}
-#overview .lp-cap{margin:0 0 10px;color:#1c1c1e;font-size:15px;font-weight:600}
+#overview .lprog{padding:12px 16px 14px;border:0;background:linear-gradient(135deg,#fff 50%,#eef6ff)}
+#overview .lp-cap{margin:0 0 10px}
 #overview .lp-track{justify-content:space-evenly;gap:10px;padding:0}
 #overview .lp-track::before{display:none}
 #overview .lp-done .lp-disc{background:linear-gradient(145deg,#4ade80,#16a34a);box-shadow:0 0 0 5px #22c55e26,0 3px 8px #16a34a44}
@@ -3681,25 +3633,24 @@ body{--ios-bg:#f2f2f7}
 #overview .todayheadrow .todayhead{color:#6e6e73;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 #overview .todayheadrow .todayhead::before{display:none}
 #overview .todayheadrow .todayall{font-size:15px;font-weight:600;color:#007aff}
-#overview #todayList{padding:0;border:0;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 2px #1018280a}
+#overview #todayList{padding:0;border:0;background:#fff;overflow:hidden;box-shadow:0 1px 2px #1018280a}
 #overview #todayList .todayrow{position:relative;display:block;min-height:0;padding:0;gap:0;overflow:hidden}
 #overview #todayList .todayrow+.todayrow{border-top:.5px solid #e5e5ea}
-#overview #todayList .tfg{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 6px 8px 16px;background:#fff;transition:transform .22s ease}
+#overview #todayList .tfg{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 6px 8px 16px;background:#fff}
 #overview #todayList .tdot{flex:none;width:10px;height:10px;border-radius:50%;background:#c7c7cc}
 #overview #todayList .tdot.ok{background:#34c759}
 #overview #todayList .tdot.due{background:#ff9500}
 #overview #todayList .tdot.run{background:#007aff}
 #overview #todayList .tmain{flex:1;min-width:0;padding:0;border:0;background:none;text-align:left}
 #overview #todayList .tmain b{display:block;font-size:17px;font-weight:600;color:#1c1c1e;font-variant-numeric:tabular-nums}
-#overview #todayList .tmain span{display:block;margin-top:1px;color:#6e6e73;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#overview #todayList .tmain span{display:block;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #overview #todayList .tstat{flex:none;padding:0;border:0;background:none;color:#6e6e73;font-size:15px;font-weight:500}
 #overview #todayList .tstat svg{display:none}
-#overview #todayList .tstat.unpaid{color:#ff9500}
 #overview #todayList .tchev{flex:none;display:grid;place-items:center;width:30px;height:44px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#c7c7cc;font-size:24px}
 #overview #todayList .todayrow.done .tmain b{color:#6e6e73}
 #overview #todayList .todayrow.done{opacity:1}
 #overview #todayList .tact{position:absolute;z-index:0;top:0;right:0;bottom:0;display:flex}
-#overview #todayList .tact>*{display:grid;place-items:center;align-content:center;gap:2px;width:72px;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;color:#fff;font:inherit;font-size:13px;font-weight:600;text-decoration:none}
+#overview #todayList .tact>*{height:100%;min-height:0;margin:0;border:0;border-radius:0;color:#fff;font:inherit;font-weight:600;text-decoration:none}
 #overview #todayList .tact .actbtn{background:#22a559}
 #overview #todayList .tact .actbtn svg{width:22px;height:22px}
 #overview #todayList .tact .actbtn span{font-size:11px}
@@ -3707,7 +3658,7 @@ body{--ios-bg:#f2f2f7}
 #overview #todayList .tact .tdone{background:#007aff}
 @media(prefers-reduced-motion:reduce){#overview #todayList .tfg{transition:none}}
 /* Tomorrow */
-#overview .nextday{border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #1018280a}
+#overview .nextday{border:0;background:#fff;box-shadow:0 1px 2px #1018280a}
 #overview .nextday summary{min-height:60px}
 #overview .nextday summary::after{position:static;margin-top:-4px;color:#c7c7cc}
 #overview .nextday .nd-ico{display:none}
@@ -3716,7 +3667,7 @@ body{--ios-bg:#f2f2f7}
 #overview #nextDayList .tnum{display:none}
 #overview #prayerCard .pc-edit::before{content:none}
 #overview #todayList .todayrow>.tfg>.tstat{background:none;border:0;box-shadow:none;padding:0}
-#overview #todayList .todayrow>.tact>.actbtn{display:grid;place-items:center;align-content:center;gap:2px;width:72px;height:100%;min-height:0;border:0;border-radius:0;background:#22a559;box-shadow:none;color:#fff}
+#overview #todayList .todayrow>.tact>.actbtn{height:100%;min-height:0;border:0;border-radius:0;background:#22a559;box-shadow:none;color:#fff}
 #overview #todayList .todayrow>.tact>.actbtn span{font-size:11px;font-weight:600}
 #overview #todayList .todayrow>.tact>.actbtn svg{width:22px;height:22px;color:#fff;fill:currentColor}
 /* v1.162 — Prayer times screen: iOS-style grouped rows, switch, segmented source */
@@ -3770,35 +3721,27 @@ body{--ios-bg:#f2f2f7}
 #students.panel{padding:0;border:0;background:transparent;box-shadow:none}
 #students .stu-head{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 8px;padding:2px 2px 0}
 #students .stu-head h2{margin:0;color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:600}
-#students .stu-plus{flex:none;width:40px;height:40px;margin-bottom:4px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer}
+#students .stu-plus{flex:none;margin-bottom:4px;border:0;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer}
 #students .student-summary{display:none}
 #students .student-toolbar{display:block;margin:0 0 6px}
-#students .student-toolbar #studentSearch{display:block;width:100%;min-height:40px;margin:0;padding:8px 12px;border:0;border-radius:10px;background:#e3e3e8;color:#1c1c1e;font-size:17px}
-#students .stu-seg{display:flex;margin:10px 0 0;padding:3px;background:#e3e3e8;border-radius:10px}
-#students .stu-seg button{flex:1;min-height:34px;padding:5px 4px;border:0;border-radius:8px;background:transparent;color:#1c1c1e;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
-#students .stu-seg button.on{background:#fff;box-shadow:0 1px 3px #0002}
-#students .stu-seg button span{color:#6e6e73;font-weight:500}
+#students .student-toolbar #studentSearch{display:block;width:100%;margin:0;padding:8px 12px;font-size:17px}
+#students .stu-seg{display:flex;margin:10px 0 0}
+#students .stu-seg button{flex:1;padding:5px 4px;font:inherit;white-space:nowrap;cursor:pointer}
 #students .student-toolbar #studentFilter{display:none}
 #students .student-toolbar #studentSort{display:block;width:auto;max-width:100%;min-height:34px;margin:8px 0 0 auto;padding:4px 8px;border:0;background:transparent;color:#007aff;font-size:16px;font-weight:600;text-align:right}
-#students .listhead{margin:12px 4px 6px;color:#6e6e73;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 #students #studentList.studentgrid{display:block;padding:0;border:0;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 2px #1018280a}
 #students #studentList.empty{padding:20px 16px;color:#6e6e73;text-align:center}
 #students #studentList .student{position:relative;display:block;margin:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:none;overflow:hidden}
-#students #studentList .student+.student{border-top:.5px solid #e5e5ea}
-#students #studentList .tfg{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:68px;padding:8px 6px 8px 14px;background:#fff;transition:transform .22s ease}
+#students #studentList .tfg{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:68px;padding:8px 6px 8px 14px;background:#fff}
 #students #studentList .studentmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;text-align:left}
-#students #studentList .avatar{flex:none;width:40px;height:40px}
+#students #studentList .avatar{flex:none}
 #students #studentList .studenttext{flex:1;min-width:0}
 #students #studentList .studenttext b{display:block;color:#1c1c1e;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #students #studentList .studenttext>small{display:none}
-#students #studentList .studentmetrics{display:block;margin-top:1px;color:#6e6e73;font-size:13px}
-#students #studentList .stchips{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:1px}
-#students #studentList .stchips .chip{padding:0;border:0;background:none;font-size:13px;font-weight:600;font-style:normal}
-#students #studentList .stchips .chip.owed{color:#ff9500}
-#students #studentList .stchips .chip.pkg{color:#6e6e73;font-weight:500}
-#students #studentList .profile-open{flex:none;display:grid;place-items:center;width:30px;height:44px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#c7c7cc;font-size:24px;box-shadow:none}
+#students #studentList .studentmetrics{display:block}
+#students #studentList .profile-open{flex:none;display:grid;place-items:center;height:44px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#c7c7cc;font-size:24px;box-shadow:none}
 #students #studentList .tact{position:absolute;z-index:0;top:0;right:0;bottom:0;display:flex}
-#students #studentList .tact>.actbtn{display:grid;place-items:center;align-content:center;gap:2px;width:72px;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#007aff;color:#fff;font:inherit;font-size:12px;font-weight:600;text-decoration:none;box-shadow:none}
+#students #studentList .tact>.actbtn{height:100%;min-height:0;margin:0;border:0;border-radius:0;background:#007aff;color:#fff;font:inherit;font-weight:600;text-decoration:none;box-shadow:none}
 #students #studentList .tact>.actbtn.wa{background:#22a559}
 #students #studentList .tact>.actbtn svg{width:22px;height:22px;color:#fff;fill:currentColor}
 @media(prefers-reduced-motion:reduce){#students #studentList .tfg{transition:none}}
@@ -3806,11 +3749,11 @@ body{--ios-bg:#f2f2f7}
 /* ===== v1.165 — Calendar tab, iOS style ===== */
 #calendar.panel{padding:0;border:0;background:transparent;box-shadow:none}
 #calendar .cal-title{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 8px;padding:2px 2px 0}
-#calendar .cal-title h1{margin:0;color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:600}
+#calendar .cal-title h1{margin:0;color:#1c1c1e;line-height:1.1}
 #calendar .stu-plus{flex:none;width:40px;height:40px;margin-bottom:4px;border:0;border-radius:50%;background:#007aff;color:#fff;font:inherit;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #007aff44;cursor:pointer}
 #calendar #calAddBtn,#calendar #calDayStats{display:none!important}
 #calendar .calviews{margin:0 0 10px}
-#calendar .calviews button{min-height:34px;font-size:15px}
+#calendar .calviews button{font-size:15px}
 #calendar .calviews button.active,#calendar .calviews button[aria-pressed="true"],#calendar .calviews button.on{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px #0002}
 #calendar .calboard,#calendar .remindbox,#calendar .cal-free-slots,#calendar .timeline,#calendar .cal-students-panel{border:0;border-radius:18px;background:#fff;box-shadow:0 1px 2px #1018280a}
 
@@ -3818,17 +3761,17 @@ body{--ios-bg:#f2f2f7}
 /* ===== v1.166 — Reports and Islamic tabs, iOS style ===== */
 #reports.panel,#islamic.panel{padding:0;border:0;background:transparent;box-shadow:none}
 #reports .rep-head{margin:0 0 8px;padding:2px 2px 0}
-#reports .rep-head h2{margin:0;color:#1c1c1e;font-size:34px;line-height:1.1;letter-spacing:.3px;font-weight:600}
+#reports .rep-head h2{margin:0;color:#1c1c1e;line-height:1.1}
 #reports .toolbar{grid-template-columns:1fr 1fr;gap:8px}
-#reports .toolbar select{display:block;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-radius:10px;background-color:#e3e3e8;color:#1c1c1e;font-size:16px;font-weight:600}
+#reports .toolbar select{display:block;width:100%;min-height:44px;margin:0;padding:8px 12px;background-color:#e3e3e8;font-size:16px;font-weight:600}
 #reports .dashactions{display:flex;gap:8px;margin:0 0 12px}
 #reports .dashactions .chipbtn{flex:1;min-height:40px;padding:6px 4px;border:0;border-radius:10px;background:#fff;color:#007aff;font-size:14px;font-weight:600;box-shadow:0 1px 2px #1018280a}
 #reports .dashmini .report,#reports .chartbox,#reports .dashcard,#reports .data-card{border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #1018280a}
-#islamic .isbanner{margin:0 0 10px;border-radius:18px;overflow:hidden}
+#islamic .isbanner{margin:0 0 10px;overflow:hidden}
 #islamic .isbanner svg{max-height:120px}
 #islamic .isbanner h2{font-size:26px}
-#islamic .isseg{padding:3px;border:0;border-radius:10px;background:#e3e3e8;box-shadow:none}
-#islamic .isseg button{min-height:36px;border-radius:8px;font-size:15px;font-weight:600}
+#islamic .isseg{border:0;box-shadow:none}
+#islamic .isseg button{min-height:36px;font-size:15px}
 /* v1.167 — Reports → Data as an iOS list; Deleted lessons as rows */
 #reports .dm-off{display:none!important}
 #reports .dm{margin:18px 0 6px}
@@ -3862,7 +3805,7 @@ body{--ios-bg:#f2f2f7}
 #calendar .cal-chip{min-height:40px;padding:8px 14px;border:0;border-radius:12px;background:#eaf2ff;color:#1d4ed8;font:inherit;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
 #calendar .cal-chip:active{transform:scale(.96)}
 #calendar .cal-chip.s{background:#fff3e2;color:#b45309}
-#calendar .cf-more{display:block;width:100%;margin-top:12px;padding:6px 0;border:0;background:none;color:#007aff;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+#calendar .cf-more{display:block;width:100%;margin-top:12px;padding:6px 0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 #calendar .remindbox{padding:0;border:0;background:transparent;box-shadow:none}
 #calendar .rm-head{display:flex;justify-content:space-between;margin:0 6px 8px;color:#6e6e73;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 #calendar .rm-head em{font-style:normal;color:#16a34a}
@@ -3878,9 +3821,8 @@ body{--ios-bg:#f2f2f7}
 #calendar .rm-row.sent .rm-send{background:#e5e5ea;color:#8e8e93}
 #calendar .rm-foot{margin:8px 8px 0;color:#6e6e73;font-size:13px;line-height:1.4}
 /* ===== v1.169 — Reports: segments, change vs previous period, coloured tiles, Collect money ===== */
-#reports .rep-seg{display:flex;margin:0 0 8px;padding:3px;background:#e3e3e8;border-radius:10px}
-#reports .rep-seg button{flex:1;min-height:34px;padding:5px 4px;border:0;border-radius:8px;background:transparent;color:#1c1c1e;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-#reports .rep-seg button.on{background:#fff;box-shadow:0 1px 3px #0002}
+#reports .rep-seg{display:flex;margin:0 0 8px}
+#reports .rep-seg button{flex:1;padding:5px 4px;font:inherit;cursor:pointer}
 #reports .toolbar{display:block;margin:0 0 10px}
 #reports .toolbar #period{display:none}
 #reports .toolbar #periodValue{display:inline-block;width:auto;max-width:100%;min-height:38px;padding:6px 14px;border:0;border-radius:999px;background-color:#fff;color:#1c1c1e;font-size:16px;font-weight:600;box-shadow:0 1px 2px #1018280a}
@@ -3904,16 +3846,16 @@ body{--ios-bg:#f2f2f7}
 #reports .dashmini .rep-t span{display:block;font-size:12px}
 #reports .dashmini .rep-t strong{font-size:20px;letter-spacing:-.3px}
 #reports .rep-due{margin:14px 0 0}
-#reports .rep-due-head{display:flex;justify-content:space-between;margin:0 6px 8px;color:#6e6e73;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+#reports .rep-due-head{display:flex;justify-content:space-between;margin:0 6px 8px}
 #reports .rep-due-head em{font-style:normal;color:#ea580c}
-#reports .rep-due-list{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px #1018280a}
+#reports .rep-due-list{background:#fff;overflow:hidden;box-shadow:0 1px 2px #1018280a}
 #reports .rep-due-row{display:flex;align-items:center;gap:6px;border-top:.5px solid #e5e5ea}
 #reports .rep-due-row:first-child{border-top:0}
 #reports .rep-due-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 6px 8px 16px;border:0;background:none;color:#1c1c1e;font:inherit;text-align:left;cursor:pointer}
 #reports .rep-av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:#2563eb;font-style:normal;font-weight:600}
 #reports .rep-due-name{flex:1;min-width:0;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-#reports .rep-due-main b{color:#ea580c;font-weight:600;font-variant-numeric:tabular-nums}
-#reports .rep-due-wa{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-right:12px;border-radius:50%;background:#22a559;color:#fff}
+#reports .rep-due-main b{font-weight:600;font-variant-numeric:tabular-nums}
+#reports .rep-due-wa{flex:none;display:grid;place-items:center;margin-right:12px;border-radius:50%;background:#22a559;color:#fff}
 #reports .rep-due-wa svg{width:20px;height:20px;fill:currentColor}
 #reports .rep-due-more{margin:0;padding:10px 16px;border-top:.5px solid #e5e5ea;color:#6e6e73;font-size:13px}
 /* ===== v1.170 — smoother iOS-style swipe rows ===== */
@@ -4073,7 +4015,6 @@ body{--ios-bg:#f2f2f7}
 .tabbar .tab{touch-action:manipulation}
 #reports .dashmini .report.rep-wide:nth-child(n+5){grid-column:1/-1}
 /* v1.200 — Data safety summary card (Reports → Data) */
-#reports .datasafe{margin:0 0 14px;padding:16px;border-radius:22px;background:var(--white);box-shadow:0 1px 3px rgba(20,30,60,.06)}
 #reports .ds-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 #reports .ds-head h3{margin:0;font-size:18px}
 #reports .ds-head p{margin:2px 0 0;color:#53627a;font-size:14px;line-height:1.35}
@@ -4092,7 +4033,7 @@ body{--ios-bg:#f2f2f7}
 /* Prepaid balance: one compact row (label left, value right) instead of a tall mostly-empty tile */
 #reports .dashmini .report.rep-wide:nth-child(n+5){display:flex;justify-content:space-between;gap:12px;padding:12px var(--rc-pad)}
 #reports .dashmini .report.rep-wide span{font-size:14.5px;color:var(--rc-sub);font-weight:600}
-#reports .dashmini .report.rep-wide strong{margin:0;font-size:18px;font-variant-numeric:tabular-nums}
+#reports .dashmini .report.rep-wide strong{font-size:18px;font-variant-numeric:tabular-nums}
 /* Fuel rows a little tighter */
 #reports .fuelrows>div{min-height:42px}
 /* Student performance: a readable list instead of a five-column table */
@@ -4110,7 +4051,7 @@ body{--ios-bg:#f2f2f7}
 #reports #studentReportMore.hidden{display:none}
 #reports .student-report .emptynote{margin:14px 0;text-align:center;color:var(--rc-sub)}
 #reports .dashmini .report.rep-wide:nth-child(n+5){flex-direction:row!important;align-items:center!important;text-align:left!important;min-height:56px;height:auto}
-#reports .dashmini .report.rep-wide span{text-align:left;margin:0}
+#reports .dashmini .report.rep-wide span{text-align:left}
 #reports .dashmini .report.rep-wide span,#reports .dashmini .report.rep-wide strong{display:block;margin:0!important;line-height:1.2;align-self:center}
 #reports .dashmini .report.rep-wide span{min-height:0!important;height:auto!important}
 /* v1.204 — Reports sub-tabs and an iOS-style Summary. Sections are shown by data-view; the segmented labels never change colour (only the pill behind them), the lesson from the iPhone repaint glitch. */
@@ -4119,30 +4060,29 @@ body{--ios-bg:#f2f2f7}
 #reports:not([data-view="students"]) [data-rview="students"],
 #reports:not([data-view="data"]) [data-rview="data"],
 #reports[data-view="data"] .rep-period{display:none!important}
-#reports .rep-views{display:flex;gap:2px;margin:6px 0 14px;padding:2px;border-radius:11px;background:#e3e3e8;-webkit-user-select:none;user-select:none}
-#reports .rep-views button{flex:1;min-height:36px;padding:0 4px;border:0;border-radius:9px;background:transparent;color:#1c1c1e;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none}
-#reports .rep-views button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.12)}
+#reports .rep-views{display:flex;gap:2px;margin:6px 0 14px;-webkit-user-select:none;user-select:none}
+#reports .rep-views button{flex:1;padding:0 4px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none}
 #reports .rsum{margin:4px 0 0}
-#reports .rs-lab{margin:0;color:#6c6c70;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
-#reports .rs-num{display:block;margin:2px 0 6px;color:#0b0f1a;font-size:clamp(38px,11vw,48px);font-weight:600;letter-spacing:-1.6px;line-height:1.05;font-variant-numeric:tabular-nums}
+#reports .rs-lab{margin:0}
+#reports .rs-num{display:block;margin:2px 0 6px;letter-spacing:-1.6px;line-height:1.05;font-variant-numeric:tabular-nums}
 #reports .rsum .rep-delta{margin:0;background:#e3f6ea;color:#1c8b4a}
 #reports .rsum .rep-delta.down{background:#ffe9e6;color:#c0392b}
 #reports .rsum .rep-spark{height:46px;margin:14px 0 8px}
 #reports .rsum .rep-spark i{background:#c9d4f6}
 #reports .rsum .rep-spark i.n{background:#007aff}
-#reports .rs-note{margin:6px 0 18px;color:#6c6c70;font-size:13px;line-height:1.4}
+#reports .rs-note{margin:6px 0 18px}
 #reports .rs-cap{margin:0 6px 6px}
 #reports .rs-grp{margin:0 0 10px;overflow:hidden}
 #reports .rs-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-bottom:.5px solid #e5e5ea}
 #reports .rs-row:last-child{border-bottom:0}
-#reports .rs-row span{flex:1;min-width:0;font-size:16px;color:#0b0f1a}
-#reports .rs-row b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#reports .rs-row span{flex:1;min-width:0}
+#reports .rs-row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 #reports .rs-ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px;font-weight:600}
 #reports .ic-g{background:#34c759}
 #reports .ic-o{background:#ff9500}
 #reports .ic-b{background:#007aff}
 #reports .ic-p{background:#5856d6}
-#reports .rs-foot{margin:0 8px 16px;color:#6c6c70;font-size:12.5px;line-height:1.4}
+#reports .rs-foot{margin:0 8px 16px}
 #reports .rsum .hero-hidden{display:none!important}
 #reports .rs-row b,#reports .rs-row b.exp{color:#0b0f1a!important}
 #reports .rsum .dashactions{margin:4px 0 14px}
@@ -4361,7 +4301,7 @@ body{--ios-bg:#f2f2f7}
 .exp-history-btn,.carsum{display:none}
 #recordDialog[data-mode="expense"]{--acc:#1a5fd0!important;--acc2:#1a5fd0!important;--acc-soft:#e8f0fc!important}
 
-#recordDialog[data-mode="expense"] .dialoghead{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:4px;background:#f3f5f9;padding:14px 16px 10px}
+#recordDialog[data-mode="expense"] .dialoghead{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:4px;padding:14px 16px 10px}
 #recordDialog[data-mode="expense"] .rec-glyph,#recordDialog[data-mode="expense"] .rec-titles .eyebrow{display:none!important}
 #recordDialog[data-mode="expense"] .rec-titles{grid-column:2;grid-row:1;text-align:center}
 #recordDialog[data-mode="expense"] .dialoghead h2{font-weight:600}
@@ -4370,7 +4310,6 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .exp-history-btn{display:block;grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-size:16px;font-weight:600}
 #recordDialog[data-mode="expense"] .formgrid>.typechips{display:grid;margin:0;padding:2px 0;overflow:visible}
 #recordDialog[data-mode="expense"] .typechips button{flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:62px;padding:6px 0;border:1px solid #e7eaf0;border-radius:14px;font-size:11px;font-weight:600}
-#recordDialog[data-mode="expense"] .typechips button .chip-ico{color:#14233a}
 
 
 #recordDialog[data-mode="expense"] .amount-hero{padding:14px 16px 10px;border-radius:20px}
@@ -4383,7 +4322,6 @@ body{--ios-bg:#f2f2f7}
 
 
 #recordDialog[data-mode="expense"] .veh-opt .veh-ico,#recordDialog[data-mode="expense"] .veh-opt .veh-tick,#recordDialog[data-mode="expense"] .veh-opt small,#recordDialog[data-mode="expense"] .date-quick,#recordDialog[data-mode="expense"] .record-rate-panel:before,#recordDialog[data-mode="expense"] .dialogactions [data-close],#recordDialog[data-mode="expense"] .dialogactions>span{display:none}
-#recordDialog[data-mode="expense"] .record-panel{border-radius:16px}
 #recordDialog[data-mode="expense"] .dialogactions{display:flex;gap:10px;background:#f3f5f9}
 #recordDialog[data-mode="expense"] #saveRecord{flex:1;min-height:54px;font-size:16px}
 #recordDialog[data-mode="expense"][data-view="history"] .formgrid>:not(#carSum):not(#expenseHistory):not(#expSum),#recordDialog[data-mode="expense"][data-view="history"] .dialogactions,#recordDialog[data-mode="expense"][data-view="history"] .dialoghead .iconbtn,#recordDialog[data-mode="expense"][data-view="history"] #recordError{display:none!important}
@@ -4480,14 +4418,11 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-range button[aria-pressed="true"]{background:#fff;color:#14233a;box-shadow:0 1px 3px #10294a29}
 #recordDialog .cs-cars{display:grid}
 #recordDialog .cs-card{gap:2px;min-width:0}
-#recordDialog .cs-card span{font-size:12px;font-weight:600}
-#recordDialog .cs-card b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#recordDialog .cs-card b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 
 
 
 #recordDialog .cs-t{align-items:center}
-#recordDialog .cs-t span{grid-column:1}
-#recordDialog .cs-t b{grid-column:2;grid-row:1/span 2}
 @media(max-width:360px){#recordDialog .cs-card b{font-size:17px}#recordDialog .cs-t b{font-size:20px}}
 /* four category tiles (Refund removed in v1.306) */
 #recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -4513,7 +4448,7 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .veh-opt.on{box-shadow:none}
 
 #recordDialog[data-mode="expense"] .veh-opt .veh-tick{animation:none}
-#recordDialog[data-mode="expense"] .record-panel{border:1px solid #e6ebf4;box-shadow:none;animation:none}
+#recordDialog[data-mode="expense"] .record-panel{animation:none}
 #recordDialog[data-mode="expense"] .record-rate-panel:before{color:#6b7a99}
 #recordDialog[data-mode="expense"] .date-quick button{border-color:#dfe5f1;background:#fff;color:var(--ink)}
 #recordDialog[data-mode="expense"] .record-comment-field textarea{box-shadow:none}
@@ -4553,10 +4488,8 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] #amountHero .costfield::after{display:block;width:44px;height:3px;border-radius:3px;content:"";transition:width 220ms cubic-bezier(.2,.9,.25,1)}
 #recordDialog[data-mode="expense"] #amountHero .costfield:focus-within::after{width:110px}
 @media(max-width:360px){#recordDialog[data-mode="expense"] #amountHero .costfield input{font-size:42px}}
-#recordDialog .cs-m{border-color:#c9dcfb;background:linear-gradient(180deg,#fff,#eef4ff)}
-#recordDialog .cs-a{border-color:#dccff7;background:linear-gradient(180deg,#fff,#f4efff)}
-#recordDialog .cs-m span{color:#1a5fd0}
-#recordDialog .cs-a span{color:#6b46c8}
+#recordDialog .cs-m{border-color:#c9dcfb}
+#recordDialog .cs-a{border-color:#dccff7}
 
 
 /* v1.237 — New expense redesign: one summary card, calm palette (navy neutral, blue = Manual, violet = Automatic) */
@@ -4572,8 +4505,6 @@ body{--ios-bg:#f2f2f7}
 #recordDialog .cs-a span::before{background:#6b46c8}
 #recordDialog .cs-m span,#recordDialog .cs-a span{color:#5b6678}
 #recordDialog .cs-t{min-height:0;border:0;border-top:1px solid #e9edf5;border-radius:0;background:none;box-shadow:none}
-#recordDialog .cs-t span{color:#14233a;font-size:13px}
-#recordDialog .cs-t b{letter-spacing:-.5px}
 #recordDialog .cs-card[aria-expanded="true"]{border-color:inherit;box-shadow:none}
 #recordDialog .cs-card[aria-expanded="true"].cs-t,#recordDialog .cs-card[aria-expanded="true"].cs-a{border-radius:12px}
 #recordDialog[data-mode="expense"] .formgrid>.typechips button.active{background:#14213d;border-color:#14213d}
@@ -4650,13 +4581,13 @@ body{--ios-bg:#f2f2f7}
 #recordDialog[data-mode="expense"] .veh-opt .veh-ico svg.gear-art{width:100%;height:100%}
 /* v1.243 — lesson screen: car cards show only the picture and Manual / Auto */
 #recordDialog .veh-opt .vn-short{display:none}
-#recordDialog:not([data-mode="expense"]) .veh-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;padding:14px 10px 12px;text-align:center}
+#recordDialog:not([data-mode="expense"]) .veh-opt{display:flex;flex-direction:column;align-items:center;text-align:center}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico:has(.gear-art){display:grid;width:92px;height:92px;border-radius:20px;background:linear-gradient(160deg,#fff,#eceef3);box-shadow:inset 0 0 0 1px #e3e3e8}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-ico svg.gear-art{width:100%;height:100%}
-#recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy{display:grid;justify-items:center}
+#recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy{display:grid}
 #recordDialog:not([data-mode="expense"]) .veh-opt .veh-copy small{display:none}
 #recordDialog:not([data-mode="expense"]) .veh-opt .vn-full{display:none}
-#recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{display:inline;font-size:18px;font-weight:600}
+#recordDialog:not([data-mode="expense"]) .veh-opt .vn-short{display:inline;font-weight:600}
 #recordDialog:not([data-mode="expense"]) .veh-card{margin-bottom:12px}
 /* v1.244 — lesson screen car cards compact: small picture beside the name */
 #recordDialog:not([data-mode="expense"]) .veh-opt{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;min-height:0}
@@ -4709,13 +4640,13 @@ body{--ios-bg:#f2f2f7}
 /* v1.248 — calendar in the unified design (light): same card, line and radius as the lesson screen */
 #calendar .calboard,#calendar .cal-students-panel,#calendar .timeline,#calendar #upcomingList{background:#fff;border:0.5px solid #e3e8f1;border-radius:16px;box-shadow:none}
 #calendar .stripday,#calendar .calday{background:#fff;border:0.5px solid #e3e8f1;box-shadow:none}
-#calendar .stripday.selected{background:#e8f1ff;border-color:#9fc3ff}
-#calendar .calviews{background:#e6eaf2;border-radius:12px;padding:3px;border:0;box-shadow:none}
-#calendar .calviews button{border:0;border-radius:10px;background:transparent;color:#6c7690;box-shadow:none;font-weight:500}
+#calendar .stripday.selected{border-color:#9fc3ff}
+#calendar .calviews{border:0;box-shadow:none}
+#calendar .calviews button{border:0;background:transparent;box-shadow:none;font-weight:500}
 #calendar .calviews button.active,#calendar .calviews button[aria-pressed="true"]{background:#fff;color:#14213d;font-weight:600}
 #calendar .cal-students-heading h3,#calendar h3.caltitle{font-size:18px;font-weight:600;color:#14213d}
 #calendar .todayrow,#calendar #upcomingList .record{border:0.5px solid #e3e8f1;border-radius:14px;box-shadow:none}
-#calendar .cal-students-count{background:#e8f1ff;color:#0b4fb3}
+#calendar .cal-students-count{background:#e8f1ff}
 /* v1.251 — calendar lesson lists: one card per day, fixed columns (time | car | name | value), small Mark paid */
 #calendar #upcomingList,#calendar #calDayList{padding:4px 0}
 #calendar #upcomingList .record,#calendar #calDayList .record{grid-template-columns:46px 28px minmax(0,1fr) auto;column-gap:10px;width:100%;box-sizing:border-box;padding:11px 12px;border:0;border-top:0.5px solid #e3e8f1;border-radius:0;background:transparent;box-shadow:none;text-align:left}
@@ -4729,9 +4660,8 @@ body{--ios-bg:#f2f2f7}
 #calendar #upcomingList .recordvalue small.course,#calendar #calDayList .recordvalue small.course{display:none}
 #calendar #upcomingList .recordvalue small,#calendar #calDayList .recordvalue small{margin:2px 0 0 auto;padding:0;background:none;font-size:11px;font-weight:600}
 #calendar #upcomingList .recordvalue small.unpaid,#calendar #calDayList .recordvalue small.unpaid{color:#b45f06}
-#calendar .payrow{position:relative;display:block}
 #calendar .payrow .record{padding-bottom:30px}
-#calendar .payrow .markpaid{position:absolute;right:12px;bottom:8px;width:auto;min-width:0;height:auto;padding:3px 9px;border:0;border-radius:8px;background:#e4f4ea;color:#1f7a44;font-size:11px;font-weight:600}
+#calendar .payrow .markpaid{width:auto;min-width:0;height:auto;border:0}
 #calendar #upcomingList .uphead{margin:12px 12px 2px;font-size:12px;font-weight:600;letter-spacing:.4px;color:#007aff}
 #calendar #upcomingList .record,#calendar #calDayList .record{min-height:0!important;margin:0!important}
 #calendar .payrow .record{padding:10px 12px 34px!important}
@@ -4754,32 +4684,26 @@ body{--ios-bg:#f2f2f7}
 #calendar .tlles .cartag svg{stroke:#fff!important}
 /* v1.259: Students + Reports in the unified design (cards, grey segmented controls, white fields) */
 #students,#reports{--u-ink:#14213d;--u-mut:#6c7690;--u-line:#e3e8f1;--u-blue:#007aff;--u-seg:#eef1f7}
-#students .ft-tabs,#students .stu-seg,#reports .rep-views,#reports .rep-seg{background:var(--u-seg);border:0;border-radius:12px;padding:3px;box-shadow:none}
-#students .ft-tabs button,#students .stu-seg button,#reports .rep-views button,#reports .rep-seg button{border:0;border-radius:9px;background:transparent;color:var(--u-mut);box-shadow:none;font-weight:600}
-#students .ft-tabs button.active,#students .ft-tabs button[aria-pressed="true"],#students .stu-seg button.active,#students .stu-seg button[aria-pressed="true"],#reports .rep-views button[aria-pressed="true"],#reports .rep-seg button.active,#reports .rep-seg button[aria-pressed="true"]{background:#fff;color:var(--u-ink);box-shadow:0 1px 2px #14213d14}
+#students .stu-seg,#reports .rep-views,#reports .rep-seg{border:0;box-shadow:none}
+#students .stu-seg button,#reports .rep-views button,#reports .rep-seg button{border:0;background:transparent;box-shadow:none}
+#students .stu-seg button.active,#students .stu-seg button[aria-pressed="true"],#reports .rep-views button[aria-pressed="true"],#reports .rep-seg button.active,#reports .rep-seg button[aria-pressed="true"]{background:#fff;color:var(--u-ink);box-shadow:0 1px 2px #14213d14}
 #students input[type="search"],#students select,#reports select{background:#fff;border:0.5px solid var(--u-line);border-radius:12px;color:var(--u-ink);box-shadow:none;font-size:16px}
 #students select,#reports select{font-weight:600}
 #students #studentList,#students .studentgrid{background:#fff;border:0.5px solid var(--u-line);border-radius:16px;box-shadow:none}
-#reports .rs-grp{background:#fff;border:0.5px solid var(--u-line);border-radius:16px;box-shadow:none}
-#reports .rs-note,#reports .rs-foot{color:var(--u-mut);font-size:13px;line-height:1.4}
-#reports .rs-cap{color:var(--u-blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-#reports .chipbtn{background:#fff;border:0.5px solid var(--u-line);border-radius:12px;color:var(--u-ink);box-shadow:none}
-#students .ft-tabs button[aria-selected="true"]{background:#fff;color:var(--u-ink);box-shadow:0 1px 2px #14213d14}
-#students .ft-tabs{display:flex;flex-wrap:nowrap;gap:2px}
-#students .ft-tabs button{flex:1}
+#reports .rs-grp{background:#fff;border:0.5px solid var(--u-line);box-shadow:none}
+#reports .rs-note,#reports .rs-foot{line-height:1.4}
 #students .student-toolbar input[type="search"],#students .student-toolbar select,#reports .toolbar select{background:#fff!important;border:0.5px solid var(--u-line)!important;border-radius:12px!important;color:var(--u-ink)!important;box-shadow:none!important}
 #students .student-toolbar select,#reports .toolbar select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236c7690' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/12px!important;padding-right:38px}
 #reports .toolbar select{min-width:220px;padding-right:44px}
-@media(max-width:360px){#reports .rep-views button{padding-inline:6px;font-size:14px}}
+@media(max-width:360px){#reports .rep-views button{padding-inline:6px}}
 /* v1.261: car type first in Today rows; big car-type badge on the Next lesson card */
 #overview .todayrow .tfg>.cartag{flex:none;width:30px;height:30px;border-radius:9px;margin-right:8px}
 #overview .todayrow .tfg>.cartag svg{width:18px;height:18px}
-#overview .nextcard .nextcar{position:absolute;right:0;width:76px;display:flex;flex-direction:column;align-items:center;border-radius:18px;color:#fff;background:linear-gradient(160deg,#2f8bff,#0a62e0)}
-#overview .nextcard .nextcar.automatic{background:linear-gradient(160deg,#9b6cf0,#6a3fc8)}
+#overview .nextcard .nextcar{position:absolute;right:0;width:76px;display:flex;flex-direction:column;align-items:center;color:#fff}
 #overview .nextcard .nextcar svg{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #overview .nextcard .nextcar b{font-size:11px}
 
-#overview .nextcard .nextcar{top:0;padding:8px 0 7px;gap:3px}
+#overview .nextcard .nextcar{top:0}
 #overview .nextcard .nextcar svg{width:34px;height:34px}
 @media(max-width:360px){#overview .nextcard .nextcar{width:54px;border-radius:14px}#overview .nextcard .nextcar svg{width:28px;height:28px}#overview .nextcard .nextcar b{font-size:8.5px;letter-spacing:.02em}#overview .nextcard .nexttime{font-size:21px!important}}
 #overview .nextcard .nextname{display:block;padding-right:86px;overflow-wrap:anywhere}
@@ -4841,7 +4765,7 @@ body{--ios-bg:#f2f2f7}
 #overview #nextDayList .tdot.due{background:#ff9500}
 #overview #nextDayList .tmain{flex:1 1 auto;min-width:0;overflow:hidden;padding:0;border:0;background:none;text-align:left}
 #overview #nextDayList .tmain b{display:block;font-size:17px;font-weight:600;color:#1c1c1e;font-variant-numeric:tabular-nums;white-space:nowrap}
-#overview #nextDayList .tmain span{display:block;margin-top:1px;color:#6e6e73;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#overview #nextDayList .tmain span{display:block;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #overview #nextDayList .tfg>.tstat{flex:none;padding:0;border:0;background:none;box-shadow:none;color:#6e6e73;font-size:15px;font-weight:500}
 #overview #nextDayList .tstat svg{display:none}
 #overview #nextDayList .tstat.unpaid{color:#ff9500}
@@ -4850,7 +4774,7 @@ body{--ios-bg:#f2f2f7}
 #overview #nextDayList .actbtn.wa svg{width:22px;height:22px;fill:currentColor}
 #overview #nextDayList .carswap{display:flex;align-items:center;gap:8px;padding:6px 16px;background:#fff7e6;border-top:.5px solid #f5deb3;color:#8a5a00;font-size:13px;font-weight:600}
 #overview #nextDayList .carswap svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:360px){#overview #nextDayList .tfg{gap:8px;padding-left:12px}#overview #nextDayList .tmain b{font-size:15px}#overview #nextDayList .tstat.unpaid{display:none}}
+@media(max-width:360px){#overview #nextDayList .tfg{gap:8px;padding-left:12px}#overview #nextDayList .tstat.unpaid{display:none}}
 /* v1.268: day-strip lesson count (6+ lessons) was styled like the date circle (blue disc / ring) */
 #calendar .stripday .calcount .cc-n{display:inline;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:12px;font-weight:600;line-height:14px;color:#2f5fe3}
 #calendar .stripday.past .calcount .cc-n{color:#aab4c3}
@@ -4867,7 +4791,7 @@ body{--ios-bg:#f2f2f7}
 #log .recordvalue small{display:block;margin:2px 0 0;padding:0;border-radius:0;background:none;text-align:right}
 #log .record .recordicon:not(.exp):not(.pkg){display:none}
 
-#log .log-action-row{display:block;margin:0 0 12px}
+#log .log-action-row{margin:0 0 12px}
 #log .log-add{width:100%;box-sizing:border-box}
 #log #logRecordsPanel>.log-action-row{margin-top:4px}
 /* v1.275: Log — car tile first, one grouped list, light performance card */
@@ -4918,15 +4842,13 @@ body{--ios-bg:#f2f2f7}
 
 #log .log-list-heading h3{display:flex;align-items:center;gap:10px;margin:0}
 #log .log-list-heading h3:after{content:"";flex:1;border-top:2px dashed #cfd7e6}
-#log #logList .record{align-items:center;min-height:64px}
+#log #logList .record{align-items:center}
 
 #log #logList .record:nth-child(2){animation-delay:.05s}#log #logList .record:nth-child(3){animation-delay:.1s}#log #logList .record:nth-child(4){animation-delay:.15s}#log #logList .record:nth-child(5){animation-delay:.2s}#log #logList .record:nth-child(n+6){animation-delay:.25s}
 @keyframes dlpUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#log #logList .record{animation:none}#log .log-road i,#log .log-road span{transition:none}}
-#log #logList .payrow{display:flex;min-height:64px}
-#log #logList .payrow .record{flex:1;min-width:0;width:auto;min-height:64px;padding:8px 8px 8px 16px}
+#log #logList .payrow .record{flex:1;min-width:0;min-height:64px;padding:8px 8px 8px 16px}
 #log #logList .payrow .record .recordvalue small{display:none}
-#log #logList .payrow .markpaid{margin:0 16px 0 0}
 
 #log #logList .payrow{animation:dlpUp .35s cubic-bezier(.2,.8,.3,1) both}
 #log #logList .payrow .record{animation:none}
@@ -4988,13 +4910,13 @@ b,strong,th{font-weight:600}
 #log .log-search.open{display:flex;margin:-4px 0 14px}
 #log .log-tools .log-chips{flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0!important}
 #log .log-tools .log-chips::-webkit-scrollbar{display:none}
-#log .log-tools .log-chips button{flex:none;border:0!important;border-radius:18px;font-weight:400!important;box-shadow:none!important}
+#log .log-tools .log-chips button{flex:none;border:0!important;box-shadow:none!important}
 
 #log .log-hero{display:block!important;padding:18px!important;margin:0 0 18px;background:#fff;box-shadow:none}
 @keyframes dlpHero{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #log .log-hero .lh-date{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 #log .log-hero .lh-amt{display:block;margin:6px 0 2px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-#log .log-hero .lh-lbl{margin:0;font-size:14px}
+#log .log-hero .lh-lbl{margin:0}
 
 
 
@@ -5002,7 +4924,6 @@ b,strong,th{font-weight:600}
 #log .log-list-heading h3:after{display:none}
 
 #log .log-extra-filter summary{border:0!important;background:transparent!important;box-shadow:none!important;font-weight:400;font-size:15px;min-height:32px;padding:0 2px}
-@media (prefers-reduced-motion:reduce){#log .log-hero{animation:none}}
 /* v1.288 Log: calm, fresh, smooth */
 body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log{--calm-bg:#f6f5f1;--calm-soft:#ecebe5;--calm-ink:#14233b;--calm-mute:#8a8577;--calm-faint:#a19c8e;--calm-line:#eeece6;--calm-mint:#2c8a63;--calm-amber:#b7791f;--spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.2,.9,.3,1)}
@@ -5016,26 +4937,24 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-search-btn svg{stroke:#5d5a50}
 #log .log-search-btn[aria-expanded="true"]{background:var(--calm-ink)}
 #log .log-search.open{border:0;background:var(--calm-soft);border-radius:14px;animation:calmRise .35s var(--glide) both}
-#log .log-tools .log-chips{position:relative;background:var(--calm-soft);border-radius:19px;padding:3px!important;gap:0;-webkit-mask-image:none;mask-image:none}
-#log .log-tools .log-chips button{position:relative;z-index:1;height:32px!important;min-height:32px!important;padding:0 14px!important;background:transparent!important;color:#7a766a!important;font-size:14px!important;transition:color .3s}
-#log .log-tools .log-chips button.active{background:transparent!important;color:var(--calm-ink)!important;font-weight:600!important}
+#log .log-tools .log-chips{position:relative;gap:0;-webkit-mask-image:none;mask-image:none}
+#log .log-tools .log-chips button{position:relative;z-index:1;padding:0 14px!important;background:transparent!important;color:#7a766a!important;transition:color .3s}
+#log .log-tools .log-chips button.active{background:transparent!important}
 #log .log-ind{position:absolute;top:3px;left:0;height:32px;width:0;border-radius:16px;background:#fff;opacity:0;transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1),opacity .2s}
 #log .log-ind.on{opacity:1}
 #log .log-hero{border:0!important;border-radius:24px!important;animation:calmRise .7s var(--glide) both}
 #log .log-hero .lh-date{color:#a07c2a}
 #log .log-hero .lh-amt{color:var(--calm-ink)}
-#log .log-hero .lh-lbl{color:var(--calm-mute)}
 #log .log-hero .lh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-#log .log-hero .lh-stats>div{min-width:0;border-radius:16px;background:var(--calm-bg);padding:10px 12px}
-#log .log-hero .lh-stats small{display:block;font-size:12px;color:var(--calm-mute)}
-#log .log-hero .lh-stats b{display:block;font-size:17px;font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log .log-hero .lh-stats b.collected{color:var(--calm-mint)}
+#log .log-hero .lh-stats>div{min-width:0;padding:10px 12px}
+#log .log-hero .lh-stats small{display:block}
+#log .log-hero .lh-stats b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes calmRise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 #log .log-list-heading{margin:0 6px 8px}
 #log .log-list-heading h3{font-size:18px!important;font-weight:600!important;color:var(--calm-ink)!important}
-#log #logResultCount{display:inline;margin-left:8px;background:transparent;padding:0;font-size:13px;color:var(--calm-faint)}
+#log #logResultCount{display:inline;margin-left:8px;background:transparent;padding:0}
 #log .log-extra-filter summary{color:#2f63d6!important}
-#log #logList{border-radius:24px!important;background:#fff;border:0!important;box-shadow:none!important;overflow:hidden}
+#log #logList{background:#fff;border:0!important;box-shadow:none!important;overflow:hidden}
 #log #logList .record,#log #logList .payrow{min-height:64px}
 #log #logList .record{background:#fff;transition:background .25s}
 #log #logList .record:active{background:#faf9f6;transform:none}
@@ -5047,14 +4966,14 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log #logList .record .recordvalue{font-weight:500;color:var(--calm-ink)}
 #log #logList .record .recordvalue small{color:var(--calm-mint)}
 #log #logList .payrow .record .recordmain small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#log #logList .payrow{position:relative;background:#fff;touch-action:pan-y;transform:translateX(var(--sx,0px));transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
-#log #logList .payrow .markpaid{height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 12px!important;border-radius:15px!important;background:#fbf1dc!important;color:var(--calm-amber)!important;font-size:13px!important;font-weight:600!important;transition:transform .3s var(--spring)}
+#log #logList .payrow{background:#fff;touch-action:pan-y;transform:translateX(var(--sx,0px));transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+#log #logList .payrow .markpaid{background:#fbf1dc!important;font-weight:600!important;transition:transform .3s var(--spring)}
 #log #logList .payrow .markpaid:active{transform:scale(.92)}
 #log #logList>*{animation:calmRise .55s var(--glide) both}
 #log #logList>*:nth-child(2){animation-delay:.06s}#log #logList>*:nth-child(3){animation-delay:.12s}#log #logList>*:nth-child(4){animation-delay:.18s}#log #logList>*:nth-child(5){animation-delay:.24s}#log #logList>*:nth-child(n+6){animation-delay:.3s}
 #log #logList .record{animation:none}
 @media (prefers-reduced-motion:reduce){#log .log-greet,#log .log-hero,#log #logList>*,#log .log-search.open{animation:none!important}#log .log-ind,#log #logList .payrow>*{transition:none!important}}
-#log #logResultCount{flex:1 1 auto;text-align:left}
+#log #logResultCount{text-align:left}
 #log .log-list-heading h3{flex:none}
 #log #logList .payrow.swiping{transition:none}
 #log #logList .payrow>.record,#log #logList .payrow>.record:active{transform:none}
@@ -5268,18 +5187,18 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 /* v1.310 Log › Expenses: month spending split by car */
 #log .log-hero.hidden{display:none!important}
 #log .log-exp .lx-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#log .log-exp .lx-nav{display:flex;gap:4px;margin:-8px -8px -8px 0}
-#log .log-exp .lx-nav button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:12px;color:var(--calm-mute);cursor:pointer}
-#log .log-exp .lx-nav button:disabled{opacity:.3;cursor:default}
-#log .log-exp .lx-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#log .log-exp .lx-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ecebe5}
+#log .log-exp .lx-nav{display:flex}
+#log .log-exp .lx-nav button{display:grid;place-items:center;border:0;cursor:pointer}
+#log .log-exp .lx-nav button:disabled{cursor:default}
+#log .log-exp .lx-nav svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#log .log-exp .lx-bar{display:flex;border-radius:5px;overflow:hidden;background:#ecebe5}
 #log .log-exp .lx-bar i{display:block;flex:0 1 0;min-width:0;transition:flex-grow .35s var(--glide)}
-#log .log-exp .lx-cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-#log .log-exp .lx-cars button{min-width:0;text-align:left;border:1.5px solid transparent;border-radius:16px;background:var(--calm-bg);padding:10px 12px;font:inherit;cursor:pointer;transition:border-color .2s}
+#log .log-exp .lx-cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#log .log-exp .lx-cars button{min-width:0;text-align:left;border:1.5px solid transparent;border-radius:16px;background:var(--calm-bg);padding:10px 12px;font:inherit;cursor:pointer}
 #log .log-exp .lx-cars button.on{border-color:var(--calm-ink)}
 #log .log-exp .lx-cars small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--calm-mute);white-space:nowrap}
 #log .log-exp .lx-cars b{display:block;margin-top:2px;font-size:17px;font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log #logList .lx-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:6px;font-size:11px;font-style:normal;font-weight:600;vertical-align:2px}
+#log #logList .lx-tag{margin-left:7px;padding:1px 7px;border-radius:6px;font-size:11px;font-style:normal;font-weight:600}
 #log #logList .lx-tag.manual{background:#e9f0fd;color:#1f4fb0}
 #log #logList .lx-tag.automatic{background:#f1ecfb;color:#5b3aa8}
 /* v1.311 Log › Expenses polish: car cards are the only switch, categories, calmer chrome */
@@ -5299,10 +5218,10 @@ body:has(#log.tabpanel:not(.hidden)){background:#f6f5f1}
 #log .log-exp .lx-c b{font-weight:600;color:var(--calm-ink);font-variant-numeric:tabular-nums}
 #log .log-exp .lx-c.Fuel,#log .log-exp .lx-bar .lx-seg.Fuel{--ec:#e0a10f}#log .log-exp .lx-c.Insurance,#log .log-exp .lx-bar .lx-seg.Insurance{--ec:#2c8a63}#log .log-exp .lx-c.Repair,#log .log-exp .lx-bar .lx-seg.Repair{--ec:#b45309}#log .log-exp .lx-c.CarPurchase,#log .log-exp .lx-bar .lx-seg.CarPurchase{--ec:#c2416b}#log .log-exp .lx-c.OtherExpense,#log .log-exp .lx-bar .lx-seg.OtherExpense{--ec:#8a8577}#log .log-exp .lx-c.Refund,#log .log-exp .lx-bar .lx-seg.Refund{--ec:#6d7891}
 /* v1.312 visible way back to both cars */
-#log .log-exp .lx-both{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--calm-ink);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;animation:calmRise .3s var(--glide) both}
+#log .log-exp .lx-both{display:inline-flex;align-items:center;margin-top:10px;border:0;font:inherit;cursor:pointer}
 #log .log-exp .lx-both.hidden{display:none}
 #log .log-exp .lx-both:active{transform:scale(.96)}
-#log .log-exp .lx-both svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#log .log-exp .lx-both svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){#log .log-exp .lx-both{animation:none}}
 /* v1.313 filter row: soft fade (pill colour) on the side that hides chips, instead of a cut "y" */
 #log .log-tools .log-chips:before,#log .log-tools .log-chips:after{content:"";position:sticky;z-index:2;flex:none;width:28px;align-self:stretch;margin:-3px 0;pointer-events:none;opacity:0;transition:opacity .2s}
@@ -5404,19 +5323,16 @@ body:has(#timerMini:not(.hidden)) .tabpanel::after{content:"";display:block;heig
 #overview .tstat.paid,#overview #todayList .tstat.paid{color:#15803d}
 #todayViewAll{color:#0062cc!important}
 .tabbar .tab:not(.active){color:#5f6b7d}
-#log .log-tools .log-chips{border-radius:22px}
-#log .log-tools .log-chips button{height:38px!important;min-height:38px!important;border-radius:19px}
-#log .log-tools .log-chips button:not(.active){color:#5c584d!important}
-button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#fullTimeStudentsTab:not(.active),#bookingMultiple:not(.active),[data-range]:not(.on),[data-rp]:not(.on){color:#4f5a70!important}
+button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#bookingMultiple:not(.active),[data-range]:not(.on),[data-rp]:not(.on){color:#4f5a70!important}
 :is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple){position:relative}
 :is(#ovTitleAdd,#calTitleAdd,#addStudentBtn,#logSearchBtn,.stu-seg button,[data-rview-go],[data-range],[data-rp],#bookingSingle,#bookingMultiple)::after{content:"";position:absolute;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2));left:min(0px,calc((100% - 44px)/2));right:min(0px,calc((100% - 44px)/2))}
 /* v1.334 — design rules (DESIGN_RULES.md) as tokens; first applied to the Students tab */
 :root{--ds-bg:#F2F2F7;--ds-card:#fff;--ds-ink:#1C1C1E;--ds-ink2:#55555B;--ds-ink3:#6E6E73;--ds-line:#E5E5EA;--ds-fill:#E3E3E8;--ds-blue:#0062CC;--ds-ok:#15803D;--ds-warn:#B45309;--ds-bad:#C62828;--ds-r1:10px;--ds-r2:14px}
 #students .sectionhead.stu-head h2{font-size:34px;font-weight:700;letter-spacing:-.4px;color:var(--ds-ink)}
 #students .stu-plus{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--ds-blue)!important;box-shadow:none!important}
-#students .ft-tabs,#students .stu-seg{background:var(--ds-fill);border-radius:var(--ds-r1);padding:2px;gap:0}
-#students .ft-tabs button,#students .stu-seg button{min-height:36px;height:36px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ds-ink2)!important}
-#students .ft-tabs button[aria-selected="true"],#students .stu-seg button.on{background:#fff;color:var(--ds-ink)!important;font-weight:600;box-shadow:0 1px 3px #0000001f}
+#students .stu-seg{background:var(--ds-fill);border-radius:var(--ds-r1);padding:2px;gap:0}
+#students .stu-seg button{min-height:36px;height:36px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ds-ink2)!important}
+#students .stu-seg button.on{background:#fff;color:var(--ds-ink)!important;font-weight:600;box-shadow:0 1px 3px #0000001f}
 #students .stu-seg button span{color:var(--ds-ink3);font-weight:400}
 #students .student-toolbar #studentSearch{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background:var(--ds-fill)!important;color:var(--ds-ink)!important;box-shadow:none!important}
 #students .stu-sortrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:20px 0 8px;padding:0 4px}
@@ -5594,7 +5510,7 @@ html,body{background:var(--ds-bg)!important}
 #calendar .tl .tlles .tlrow{padding-right:22px;min-width:0;max-width:100%}
 #calendar .tl .tlles .tlrow span{font-size:13px!important;font-weight:600!important;color:var(--ds-ink)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #calendar .tl .tlles .tlrow b,#calendar .tl .tlles small{font-size:12px!important}
-:root{--css-ver:339}
+:root{--css-ver:340}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
@@ -5613,7 +5529,7 @@ html,body{background:var(--ds-bg)!important}
 #reports .prepaid-list div.pl-row{cursor:default}
 #reports .prepaid-list button.pl-row{transition:background .15s}
 #reports .prepaid-list button.pl-row:active{background:#f3f6fd}
-#reports .prepaid-list .pl-av{flex:0 0 38px;height:38px;border-radius:50%;background:#e8edfb;color:#2f5fe0;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#reports .prepaid-list .pl-av{border-radius:50%;background:#e8edfb;color:#2f5fe0;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
 #reports .prepaid-list .pl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #reports .prepaid-list .pl-name{font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 #reports .prepaid-list .pl-left{font-size:13px;color:#5b6678}

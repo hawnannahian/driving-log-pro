@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2027-01-01 — v1.340: safe CSS cleanup (390 overridden declarations + dead selectors removed, ~10 KB), pixel-verified on 56 screens. A deeper cleanup would be a manual rewrite. Real iPhone not tested.
+
 - 2027-01-01 — v1.339: one page background (#F2F2F7), calendar timeline position bug fixed (past lessons dropped below the hour), Islamic emoji → line icons. Next: CSS cleanup (owner asked). Real iPhone not tested.
 
 - 2027-01-01 — v1.338: Reports + Islamic moved to DESIGN_RULES.md (CSS only). All six tabs now follow the rules. Open follow-ups: app-wide page background token, calendar day timeline, Islamic emoji icons, cleanup of old !important layers. Real iPhone not tested.
