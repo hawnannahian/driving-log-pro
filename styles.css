@@ -5499,7 +5499,46 @@ button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#full
 @media(max-width:360px){#calendar .cal-students-panel{padding-left:12px!important;padding-right:12px!important}#calendar #calDayList .record{padding-left:4px!important;padding-right:4px!important;gap:10px!important}#calendar .payrow .markpaid{right:4px!important}}
 #overview .duaopen{display:block!important;margin-top:2px!important;text-align:left}
 @media(max-width:360px){#overview .todayrow .tdot{display:none!important}#overview #todayList .tfg{gap:8px!important;padding-left:12px!important}#overview .todayrow .tfg>.cartag{margin-right:2px!important}#overview #todayList .tchev{width:24px!important}#overview #todayList .tmain b,#overview #nextDayList .tmain b{font-size:16px!important}}
-:root{--css-ver:336}
+/* v1.337 — Log tab on the design rules (DESIGN_RULES.md); no page title, owner's choice */
+#log .log-action-row{display:flex!important;align-items:center!important;justify-content:flex-end!important;padding:4px 0 4px!important}
+#log #addRecordBtn{width:auto!important;height:44px!important;min-height:44px!important;padding:0 16px 0 12px!important;border-radius:22px!important;background:var(--ds-blue)!important;color:#fff!important;font-size:0!important;flex:none!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:6px!important}
+#log #addRecordBtn span{background:none!important;color:#fff!important;font-size:22px!important;font-weight:400!important;width:auto!important;height:auto!important;line-height:1!important}
+#log #addRecordBtn:after{content:"Expense";font-size:17px;font-weight:600;color:#fff}
+#log .log-tools .log-chips,#log #logSearchBtn{background:var(--ds-fill)!important}
+#log .log-tools .log-chips{border-radius:var(--ds-r1)!important;padding:2px!important}
+#log .log-tools .log-chips button{height:36px!important;min-height:36px!important;border-radius:8px!important;font-size:15px!important;font-weight:500!important}
+#log .log-tools .log-chips button:not(.active){color:var(--ds-ink2)!important}
+#log .log-tools .log-chips button.active{color:var(--ds-ink)!important;font-weight:600!important}
+#log #logChipInd{border-radius:8px!important;height:36px!important;top:2px!important;box-shadow:0 1px 3px #0000001f!important}
+#log #logSearchBtn{width:40px!important;height:40px!important;border-radius:50%!important;color:var(--ds-ink2)!important}
+#log .log-hero:not(.log-apl){border-radius:var(--ds-r2)!important}
+#log #logTodayDate{font-size:13px!important;font-weight:400!important;color:var(--ds-ink3)!important;text-transform:uppercase;letter-spacing:.3px}
+#log #logRevenueToday{font-size:34px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#log .log-hero .lh-lbl{font-size:15px!important;color:var(--ds-ink2)!important}
+#log .log-hero .lh-stats>div{background:var(--ds-bg)!important;border-radius:12px!important}
+#log .log-hero .lh-stats small{font-size:13px!important;color:var(--ds-ink2)!important}
+#log .log-hero .lh-stats b{color:var(--ds-ink)!important}
+#log .log-hero .lh-stats b.collected{color:var(--ds-ok)!important}
+#log #logListTitle{font-size:22px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#log #logResultCount{font-size:13px!important;font-weight:400!important;color:var(--ds-ink3)!important}
+#log #logList{border-radius:var(--ds-r2)!important}
+#log #logList .recordmain b{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#log #logList .recordmain small{font-size:15px!important;color:var(--ds-ink2)!important}
+#log #logList .recordvalue{font-size:15px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#log #logList .recordvalue small.paid{color:var(--ds-ok)!important;font-size:13px!important}
+#log #logList .rt-tm{color:var(--ds-ink3)!important}
+#log #logList .rt-h{font-size:13px!important;color:var(--ds-ink3)!important;text-transform:uppercase;letter-spacing:.3px}
+#log #logList .payrow .markpaid{color:var(--ds-warn)!important}
+#log #logRingLeft{color:var(--ds-ink)!important}
+#log #logResultCount{white-space:nowrap!important;flex:none!important;max-width:none!important;overflow:visible!important}
+#log #logList .payrow{display:block!important;position:relative!important}
+#log #logList .payrow .record{width:100%!important}
+#log #logList .payrow .recordvalue{align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-end!important;padding-top:2px}
+#log #logList .payrow .markpaid{position:absolute!important;right:14px!important;bottom:9px!important;top:auto!important;height:26px!important;min-height:26px!important;max-height:26px!important;padding:0 10px!important;margin:0!important;border-radius:13px!important;font-size:13px!important}
+#log #logList .log-route .rt-stop .payrow .markpaid{right:10px!important;bottom:6px!important}
+#log #logList .payrow .recordmain small{padding-right:30px!important;box-sizing:border-box}
+@media(max-width:360px){#log #logList .log-route .rt-stop .recordmain b{font-size:16px!important}#log #logList .log-route .rt-tm{font-size:13px!important}}
+:root{--css-ver:337}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
