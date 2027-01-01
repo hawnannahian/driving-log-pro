@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2027-01-01 — v1.343: Purchase tile removed from the expense sheet (owner). Old Car Purchase records untouched and still counted; do not delete the type from TYPES/TYPE_LABEL/EXP_CAT_ORDER/#fType while such records exist. Real iPhone not tested.
+
 - 2027-01-01 — v1.342: expense pages polish (subtitle, no repeated dates, tap-to-filter categories, form tidy-up, Today label, "Repeat today" copy). Repeat only pre-fills a new unsaved form; no data migration. Real iPhone not tested.
 
 - 2027-01-01 — v1.341: New lesson form, expense form (light touch), profile, Log ring row, Full-Time cards and Islamic banner at 320 px moved to DESIGN_RULES.md (CSS only). Lesson-form rules are scoped to `#recordDialog:not([data-mode="expense"])`. Real iPhone not tested.

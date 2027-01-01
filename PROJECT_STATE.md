@@ -1,3 +1,9 @@
+## v1.343 — "Purchase" removed as a new expense type (cache v408)
+
+- Owner asked to remove the Purchase tab and its function. The Purchase tile is gone from the expense sheet, so no new car-purchase expenses can be created; the four remaining tiles (Fuel, Expense, Insurance, Maintenance) sit in one row at every width.
+- Existing "Car Purchase" records are kept untouched (no deletion or migration): they still show with their label/icon, still count in Spent, the Reports dashboard and Expense history, and open/save with their own type and Vehicle field. The hidden `#fType` option stays for that reason.
+- Tests: `car-purchase.mjs` now checks there is no tile, four tiles in one row, and that an old purchase opens and saves unchanged; `expense-sheet-polish.test.js` chip list updated; `edit-preserve.mjs` now retypes Other → Insurance (the old step used the Purchase tile). Not tested on a real iPhone.
+
 ## v1.342 — Expense pages polish (cache v407)
 
 - Owner asked for an Apple-developer review of the expense pages and approved the sample ("Yes").
