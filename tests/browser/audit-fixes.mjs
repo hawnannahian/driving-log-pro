@@ -89,6 +89,16 @@ for(const [w,h] of [[390,844],[320,568]]){
   if(is.over)failures.push(`[${w}] Islamic category buttons overlap`);
   if(is.play<44)failures.push(`[${w}] Islamic play ${is.play}px`);
   if(is.fs<17)failures.push(`[${w}] dua title ${is.fs}px`);
+  // v1.339 line icons, one background, timeline lanes
+  const ico=await page.evaluate(()=>[...document.querySelectorAll("#islamic .isrow .isico")].filter(e=>!e.querySelector("svg")).length);
+  if(ico)failures.push(`[${w}] ${ico} Islamic rows without a line icon`);
+  const bg=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+  if(bg!=="rgb(242, 242, 247)")failures.push(`[${w}] page background ${bg}`);
+  await tab("log");await page.waitForTimeout(200);
+  if((await page.evaluate(()=>getComputedStyle(document.body).backgroundColor))!=="rgb(242, 242, 247)")failures.push(`[${w}] Log background differs`);
+  await tab("calendar");await page.click('button[data-view="day"]');await page.waitForTimeout(300);
+  const tl=await page.evaluate(()=>{const t=document.querySelector("#calTimeline .tl"),r=t.getBoundingClientRect();return [...t.querySelectorAll(".tlles")].map(b=>{const x=b.getBoundingClientRect();return x.top>=r.top-1&&x.bottom<=r.bottom+1})});
+  if(!tl.length||tl.some(x=>!x))failures.push(`[${w}] timeline lessons outside their hour: ${JSON.stringify(tl)}`);
   await ctx.close();
 }
 await browser.close();server.close();

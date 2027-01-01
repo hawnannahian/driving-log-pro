@@ -4677,7 +4677,7 @@ body{--ios-bg:#f2f2f7}
 #calendar .tlles.past,#calendar .tlles.done{opacity:1}
 #calendar .tlles.past,#calendar .tlles.done{background:#f3f6fb}
 #calendar .tlles.past *,#calendar .tlles.done *{color:#4b5b78}
-#calendar .tlles.done,#calendar .tlles.past{position:relative}
+
 #calendar .tlles.done::after,#calendar .tlles.past::after{content:"\2713";position:absolute;top:8px;right:10px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1f9d55;color:#fff;font-size:12px;font-weight:600}
 /* v1.247 — lesson screen in the unified design (light). Car pictures and logic unchanged. */
 #recordDialog:not([data-mode="expense"]){background:#f4f6fb;--u-ink:#14213d;--u-mut:#6c7690;--u-line:#e3e8f1;--u-blue:#007aff;--u-field:#f4f6fb}
@@ -5584,7 +5584,17 @@ button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#full
 #islamic .ischips button{flex:none!important;width:auto!important;min-width:0!important}
 #islamic .ischips button{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
 @media(max-width:360px){#reports .rep-views button,#reports .rep-seg button{font-size:14px!important;padding:0 4px!important}#reports .rep-due-name{font-size:15px!important}#reports .rep-due-main{gap:8px!important;padding-left:12px!important;padding-right:2px!important}#reports .rep-due-main .rep-av{width:30px!important;height:30px!important}#reports .rep-due-wa{width:36px!important;height:36px!important;margin-right:6px!important}#reports .chipbtn{font-size:14px!important;padding:0 6px!important;white-space:nowrap}#reports .chipbtn svg{display:none}#islamic .isrow .istxt small{font-size:13px!important}}
-:root{--css-ver:338}
+/* v1.339 — one page background for every tab; timeline fix; Islamic line icons */
+html,body{background:var(--ds-bg)!important}
+#islamic .isico svg{width:24px;height:24px;fill:none;stroke:var(--ds-blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#islamic .isrow .isico{background:#E8F0FB!important;font-size:0}
+#isMiniOpen .isico svg{width:22px;height:22px;fill:none;stroke:var(--ds-blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#calendar .tl .tlles .tlrow b{display:none!important}
+#calendar .tl .tlles .tlrow .cartag{display:none!important}
+#calendar .tl .tlles .tlrow{padding-right:22px;min-width:0;max-width:100%}
+#calendar .tl .tlles .tlrow span{font-size:13px!important;font-weight:600!important;color:var(--ds-ink)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#calendar .tl .tlles .tlrow b,#calendar .tl .tlles small{font-size:12px!important}
+:root{--css-ver:339}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
