@@ -1,3 +1,12 @@
+## v1.342 — Expense pages polish (cache v407)
+
+- Owner asked for an Apple-developer review of the expense pages and approved the sample ("Yes").
+- Log › Expenses: subtitle says "Expenses · <car>" (was "Driving lessons"); rows under a day header no longer repeat the date (lesson rows too); tapping a category in "Where the money went" shows only that type (row turns blue, list title becomes the type, "Show all" or a second tap clears; state `logExpType`, reset when leaving the Expenses filter).
+- Expense form: amount placeholder in light grey (kept "0.00", because the field turns a typed comma into a dot); car cards use the short names (Manual/Auto) so both are the same height; category fields (e.g. Title) and Notes are inline rows inside white cards with an "Optional" placeholder; the duplicate "History ›" link under the car cards is hidden (top "History" stays); a small "Today" label beside the date when the record is dated today (hidden at ≤360 px so the date is not cut; also shows on the lesson form).
+- "Repeat today" button when editing an existing expense (not lessons/notes/refunds): turns the open sheet into an unsaved copy dated today with the odometer cleared; nothing is stored until Save. Regression test checks the copy adds exactly one entry and the original stays byte-identical.
+- Known: an existing expense still shows its amount with a dot ("40.00"); amount parsing untouched.
+- New test `tests/browser/expense-polish.mjs` (in CI). Not tested on a real iPhone.
+
 ## v1.341 — Forms and profile on the design rules, plus three small fixes (cache v406)
 
 - Owner approved the samples ("Yes"). CSS only, no data or logic change.
