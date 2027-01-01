@@ -19,10 +19,10 @@ await page.evaluate(t=>{state.entries=[
  {id:"l1",type:"Lesson",date:t,start:"09:00",end:"10:00",student:"Test Student",rate:20,paid:false,done:true,actualMin:60,legacyDeletedAt:"2026-01-01"}];state.students=[];save();},t);
 const rec=id=>page.evaluate(id=>JSON.parse(JSON.stringify(state.entries.find(e=>e.id===id))),id);
 const edit=async(id,fn)=>{await page.evaluate(id=>openRecord(id),id);await page.waitForTimeout(500);if(fn)await fn();await page.click("#saveRecord");await page.waitForTimeout(500);};
-// 1. expense: Other -> Car purchase
-await edit("o1",()=>page.click('#typeChips [data-type="Car Purchase"]'));
+// 1. expense: Other -> Insurance (v1.343: Purchase is no longer a tile)
+await edit("o1",()=>page.click('#typeChips [data-type="Insurance"]'));
 let r=await rec("o1");
-eq([r.type,r.cost,r.comment],["Car Purchase",3470,"Test car"],"expense retyped, amount kept");
+eq([r.type,r.cost,r.comment],["Insurance",3470,"Test car"],"expense retyped, amount kept");
 eq([r.legacyLink,r.meta],["pkg-legacy-1",{src:"import",n:2}],"unknown fields kept after edit");
 // 2. fuel -> maintenance: litres/km are form fields and must still go; the unknown field stays
 await edit("f1",()=>page.click('#typeChips [data-type="Repair"]'));
@@ -36,7 +36,7 @@ eq([r.comment,r.done,r.actualMin,r.legacyDeletedAt],["note",true,60,"2026-01-01"
 await page.evaluate(()=>{document.querySelector('[data-tab="log"]').click();});await page.waitForTimeout(300);
 await page.evaluate(()=>[...document.querySelectorAll("button")].find(x=>/Add expense/.test(x.textContent)&&x.offsetParent).click());await page.waitForTimeout(400);
 await page.click('#typeChips [data-type="Insurance"]');await page.fill("#fCost","99");await page.click("#saveRecord");await page.waitForTimeout(400);
-const n=await page.evaluate(()=>JSON.parse(JSON.stringify(state.entries.find(e=>e.type==="Insurance"))));
+const n=await page.evaluate(()=>JSON.parse(JSON.stringify(state.entries.find(e=>e.type==="Insurance"&&Number(e.cost)===99))));
 ok(n&&!("legacyLink" in n)&&!("futureField" in n)&&!("meta" in n),"new record has no carried-over fields");
 // unit check of the helper
 eq(await page.evaluate(()=>keepUnmanaged({id:"a",type:"Fuel"},{id:"a",type:"Lesson",actualMin:5,x:1})),{id:"a",type:"Fuel",x:1},"helper keeps only unmanaged fields");

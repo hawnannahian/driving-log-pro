@@ -5595,7 +5595,10 @@ html,body{background:var(--ds-bg)!important}
 #recordDialog[data-mode="expense"] .record-comment-field textarea{border:0!important;background:transparent!important;padding:6px 0 0!important;font-size:17px!important;color:var(--ds-ink)!important;min-height:60px}
 #recordDialog #repeatRecord{min-height:44px;border-radius:12px;border:0;background:var(--ds-fill);color:var(--ds-blue);font-size:15px;font-weight:600}
 @media(max-width:360px){#recordDialog .date-today{display:none!important}}
-:root{--css-ver:342}
+/* v1.343 — Purchase removed from the expense types: four tiles in one row */
+#recordDialog[data-mode="expense"] .formgrid>.typechips{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#recordDialog[data-mode="expense"] .formgrid>.typechips button[data-type]{grid-column:auto!important}
+:root{--css-ver:343}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}

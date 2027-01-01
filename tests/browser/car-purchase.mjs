@@ -18,14 +18,17 @@ eq(r,{types:true,label:"Car purchase",total:3545,car:354500,only:347000},"purcha
 await page.evaluate(()=>document.querySelector('[data-tab="reports"]').click());await page.waitForTimeout(1500);
 eq(await page.evaluate(()=>[...document.querySelectorAll(".donutleg span")].map(s=>s.textContent)),["Fuel","Maintenance","Insurance","Other","Car purchase"],"dashboard categories");
 eq(await page.evaluate(()=>[...document.querySelectorAll(".donutleg b")].map(s=>s.textContent.replace(/\s/g," ")).at(4)),"3 470,00 €","dashboard purchase amount");
-// Expense sheet: the tile sets the type and the save label; History shows its own row
+// v1.343: the owner removed Purchase as a new expense type. No tile any more; an existing purchase still shows, counts and opens with its own type.
 await page.evaluate(()=>document.querySelector('[data-tab="log"]').click());await page.waitForTimeout(400);
-await page.evaluate(()=>[...document.querySelectorAll("button")].find(x=>/Add expense/.test(x.textContent)&&x.offsetParent).click());await page.waitForTimeout(400);
-await page.click('#typeChips [data-type="Car Purchase"]');
-eq(await page.evaluate(()=>[$("fType").value,$("saveRecord").textContent]),["Car Purchase","Save Purchase"],"tile selects the type");
-eq(await page.evaluate(()=>getComputedStyle($("typeChips")).gridTemplateColumns.split(" ").length),5,"five tiles in one row at 390px");
-await page.evaluate(()=>{const h=[...document.querySelectorAll("#recordDialog button")].find(x=>/History/.test(x.textContent)&&x.offsetParent);h.click();});await page.waitForTimeout(500);
-ok(await page.evaluate(()=>[...document.querySelectorAll("#expSumCats span")].some(s=>s.textContent==="Car purchase")),"history category row");
+await page.evaluate(()=>newExpense());await page.waitForTimeout(400);
+ok(!(await page.$('#typeChips [data-type="Car Purchase"]')),"no Purchase tile");
+eq(await page.evaluate(()=>[...document.querySelectorAll("#typeChips [data-type]")].filter(b=>b.offsetParent).map(b=>b.dataset.type)),["Fuel","Other Expense","Insurance","Repair"],"four expense tiles");
+eq(await page.evaluate(()=>getComputedStyle($("typeChips")).gridTemplateColumns.split(" ").length),4,"four tiles in one row at 390px");
+await page.evaluate(()=>{$("recordDialog").close();});await page.waitForTimeout(200);
+await page.evaluate(()=>openRecord("p1"));await page.waitForTimeout(400);
+eq(await page.evaluate(()=>[$("fType").value,$("cf-title")?.value]),["Car Purchase","Test car"],"old purchase opens with its type and vehicle");
+await page.click("#saveRecord");await page.waitForTimeout(400);
+eq(await page.evaluate(()=>{const e=state.entries.find(x=>x.id==="p1");return [e.type,e.cost,e.detail&&e.detail.title]}),["Car Purchase",3470,"Test car"],"saving an old purchase keeps it a purchase");
 await browser.close();server.close();
 if(errs.length)fails.push(...errs);
 if(fails.length){console.error("FAIL\n"+fails.join("\n"));process.exit(1);}
