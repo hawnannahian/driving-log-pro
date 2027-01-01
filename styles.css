@@ -5538,7 +5538,53 @@ button[data-view]:not(.active),[data-rview-go]:not(.on),[data-sf]:not(.on),#full
 #log #logList .log-route .rt-stop .payrow .markpaid{right:10px!important;bottom:6px!important}
 #log #logList .payrow .recordmain small{padding-right:30px!important;box-sizing:border-box}
 @media(max-width:360px){#log #logList .log-route .rt-stop .recordmain b{font-size:16px!important}#log #logList .log-route .rt-tm{font-size:13px!important}}
-:root{--css-ver:337}
+/* v1.338 — Reports and Islamic on the design rules (DESIGN_RULES.md) */
+#reports .rep-head h2{font-size:34px!important;font-weight:700!important;letter-spacing:-.4px}
+#reports .rep-views,#reports .rep-seg{background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#reports .rep-views button,#reports .rep-seg button{height:36px!important;min-height:36px!important;border-radius:8px!important;font-size:15px!important;font-weight:500!important;color:var(--ds-ink2)!important}
+#reports .rep-views button.on,#reports .rep-seg button.on{color:var(--ds-ink)!important;font-weight:600!important;background:#fff!important;box-shadow:0 1px 3px #0000001f!important}
+#reports #periodValue{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background-color:var(--ds-fill)!important;color:var(--ds-ink)!important;box-shadow:none!important}
+#reports .rs-lab,#reports .rs-cap,#reports .rep-due-head,#reports #repDueTitle{font-size:13px!important;font-weight:400!important;color:var(--ds-ink3)!important;text-transform:uppercase;letter-spacing:.3px}
+#reports #repDueTotal{font-size:13px!important;color:var(--ds-warn)!important;text-transform:none}
+#reports .rs-num{font-size:34px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#reports .rs-note,#reports .rs-foot,#reports .pl-note{font-size:13px!important;color:var(--ds-ink3)!important}
+#reports .rs-grp,#reports .rep-due-list,#reports .carcost,#reports .report,#reports .prepaid-list{border-radius:var(--ds-r2)!important}
+#reports .rs-row span{font-size:17px!important;color:var(--ds-ink)!important}
+#reports .rs-row b{font-size:17px!important;color:var(--ds-ink)!important}
+#reports .chipbtn{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background:var(--ds-fill)!important;color:var(--ds-blue)!important;font-size:15px!important;box-shadow:none!important}
+#reports .rep-due-name{font-size:17px!important}
+#reports .rep-due-main b{font-size:15px!important;color:var(--ds-warn)!important}
+#reports .rep-due-wa{width:40px!important;height:40px!important}
+#reports #carCostTitle{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#reports #carCostWhen{font-size:13px!important;color:var(--ds-ink3)!important}
+#reports #carCostTable th,#reports #carCostTable thead td{font-size:15px!important;color:var(--ds-ink2)!important}
+#reports #carCostTable td{font-size:15px!important;color:var(--ds-ink)!important}
+#reports #carCostTable tr.cc-total td{font-size:17px!important;font-weight:700!important}
+#reports .report.rep-t span{font-size:13px!important;color:var(--ds-ink2)!important}
+#reports .report.rep-t strong{font-size:22px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#reports .prepaid-toggle>span{font-size:15px!important;color:var(--ds-ink)!important}
+#reports .prepaid-toggle .pp-note{font-size:13px!important;color:var(--ds-ink3)!important}
+#islamic .isbanner{border-radius:var(--ds-r2)!important}
+#islamic .isseg{background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#islamic .isseg button{height:36px!important;border-radius:8px!important;color:var(--ds-ink2)!important;font-weight:500!important}
+#islamic .isseg button.active{background:#fff!important;color:var(--ds-ink)!important;font-weight:600!important;box-shadow:0 1px 3px #0000001f!important}
+#islamic .ischips{gap:0!important;background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#islamic .ischips button{height:36px!important;min-height:36px!important;border-radius:8px!important;background:none!important;border:0!important;box-shadow:none!important;font-size:15px!important;font-weight:500!important;color:var(--ds-ink2)!important;padding:0 12px!important;white-space:nowrap}
+#islamic .ischips button svg,#islamic .ischips button i,#islamic .ischips button .ic{display:none!important}
+#islamic .ischips button.active{background:#fff!important;color:var(--ds-ink)!important;font-weight:600!important;box-shadow:0 1px 3px #0000001f!important}
+#islamic .islist{border-radius:var(--ds-r2)!important}
+#islamic .isrow .istxt b{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#islamic .isrow .istxt small{font-size:15px!important;color:var(--ds-ink2)!important}
+#islamic .isrow .istag{font-size:12px!important}
+#islamic .isrow .isico{border-radius:var(--ds-r1)!important;width:44px!important;height:44px!important}
+#islamic .isplay{width:44px!important;height:44px!important;background:var(--ds-blue)!important}
+#islamic .isdur{font-size:12px!important;color:var(--ds-ink3)!important}
+#islamic .ischips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;grid-template-columns:none!important}
+#islamic .ischips::-webkit-scrollbar{display:none}
+#islamic .ischips button{flex:none!important;width:auto!important;min-width:0!important}
+#islamic .ischips button{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+@media(max-width:360px){#reports .rep-views button,#reports .rep-seg button{font-size:14px!important;padding:0 4px!important}#reports .rep-due-name{font-size:15px!important}#reports .rep-due-main{gap:8px!important;padding-left:12px!important;padding-right:2px!important}#reports .rep-due-main .rep-av{width:30px!important;height:30px!important}#reports .rep-due-wa{width:36px!important;height:36px!important;margin-right:6px!important}#reports .chipbtn{font-size:14px!important;padding:0 6px!important;white-space:nowrap}#reports .chipbtn svg{display:none}#islamic .isrow .istxt small{font-size:13px!important}}
+:root{--css-ver:338}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}

@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2027-01-01 — v1.338: Reports + Islamic moved to DESIGN_RULES.md (CSS only). All six tabs now follow the rules. Open follow-ups: app-wide page background token, calendar day timeline, Islamic emoji icons, cleanup of old !important layers. Real iPhone not tested.
+
 - 2027-01-01 — v1.337: Log tab moved to DESIGN_RULES.md (CSS only), no page title by owner request; "+ Expense" capsule replaces the black bar. Remaining tabs: Reports, Islamic. Real iPhone not tested.
 
 - 2026-12-31 — v1.336: Overview + Calendar moved to DESIGN_RULES.md (CSS only). Calendar lesson lists hide the duplicate time column and use the Log-style amber "Mark paid" pill. Calendar day timeline untouched. Real iPhone not tested.

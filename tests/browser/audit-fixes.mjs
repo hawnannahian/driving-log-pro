@@ -76,6 +76,19 @@ for(const [w,h] of [[390,844],[320,568]]){
   const fs=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("studentReportSearch")).fontSize));
   if(fs<16)failures.push(`[${w}] report search font ${fs}px (iOS zooms below 16px)`);
   await ratio('[data-rview-go="fuel"]',4.5);
+  // v1.338 Reports + Islamic on the design rules
+  const rp=await page.evaluate(()=>({h:parseFloat(getComputedStyle(document.querySelector("#reports .rep-head h2")).fontWeight),sel:document.getElementById("periodValue").getBoundingClientRect().height}));
+  if(rp.h<700)failures.push(`[${w}] Reports title weight ${rp.h}`);
+  await page.click('[data-rview-go="summary"]');await page.waitForTimeout(200);
+  if((await page.evaluate(()=>document.getElementById("periodValue").getBoundingClientRect().height))<44)failures.push(`[${w}] month picker < 44px`);
+  await ratio("#reports .rs-foot",4.5);
+  const rcut=await page.evaluate(()=>[...document.querySelectorAll("#reports .rep-views button,#reports .rep-due-name,#reports .chipbtn")].filter(e=>e.offsetParent&&(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>48)).map(e=>e.textContent.trim()));
+  if(rcut.length)failures.push(`[${w}] Reports text cut or wrapped: ${rcut.join(", ")}`);
+  await tab("islamic");await page.waitForTimeout(300);
+  const is=await page.evaluate(()=>{const b=[...document.querySelectorAll("#islamic .ischips button")];const over=b.some((e,i)=>i&&e.getBoundingClientRect().left<b[i-1].getBoundingClientRect().right-1);const p=document.querySelector("#islamic .isplay").getBoundingClientRect();return {over,play:p.width,fs:parseFloat(getComputedStyle(document.querySelector("#islamic .isrow .istxt b")).fontSize)}});
+  if(is.over)failures.push(`[${w}] Islamic category buttons overlap`);
+  if(is.play<44)failures.push(`[${w}] Islamic play ${is.play}px`);
+  if(is.fs<17)failures.push(`[${w}] dua title ${is.fs}px`);
   await ctx.close();
 }
 await browser.close();server.close();

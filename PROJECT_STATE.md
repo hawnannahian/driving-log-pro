@@ -1,3 +1,10 @@
+## v1.338 — Reports and Islamic on the design rules; all six tabs done (cache v403)
+
+- Owner approved the samples ("Apply"). CSS only, no data or logic change.
+- Reports: 34 px bold title; both switches (Summary/Fuel/Students/Data and Week/Month/Year/All) in the shared grey style; month picker filled, 44 px; captions ("LESSONS YOU TAUGHT", "MONEY", "COLLECT MONEY") in the grey caption style; headline amount 34 px; money rows 17 px; PDF/CSV/Share/Print as 44 px grey buttons; Collect money names 17 px with amber amounts; Results by car table 15 px; tiles 22 px figures; 14 px corners. At ≤360 px switch labels 14 px, Collect-money rows tightened and export buttons kept on one line so nothing is cut.
+- Islamic: banner kept; Duas/Tasbih switch with a white selected segment; category cards (icon + 11 px text) become one scrollable grey switch with 15 px labels; dua titles 17 px, subtitles 15 px (13 px at ≤360 px); 44 px blue play button. Emoji icons unchanged (separate task).
+- `tests/browser/audit-fixes.mjs` extended (Reports title, 44 px month picker, caption contrast, no cut/wrapped Reports labels; Islamic categories do not overlap, 44 px play, 17 px titles). Not tested on a real iPhone.
+
 ## v1.337 — Log tab on the design rules (cache v402)
 
 - Owner approved the Log sample but asked to remove the "Log" title. CSS only, no data or logic change.
