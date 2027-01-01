@@ -1,3 +1,12 @@
+## v1.337 — Log tab on the design rules (cache v402)
+
+- Owner approved the Log sample but asked to remove the "Log" title. CSS only, no data or logic change.
+- The black full-width "Add expense" bar is now a right-aligned blue 44 px "+ Expense" capsule (still `#addRecordBtn`, still opens the expense form; the word stays because + elsewhere adds a lesson).
+- Filter chips use the shared grey switch (36 px segments in a 40 px track, like every switch); search button grey round.
+- Today card: date as a grey caption, amount 34 px bold, beige/brown texts replaced by the readable greys, stat tiles on the light grey.
+- List: section titles 22 px bold, count no longer cut, names 17 px, second line 15 px, value 15 px; "Mark paid" sits under the amount (as in Calendar) so names are not cut; the second line stops before the pill. At ≤360 px the route view uses 16 px names and 13 px times.
+- `tests/browser/audit-fixes.mjs` extended (button size/label, no cut names and no overlap in Today and All at 390/320). The v1.333 chip-height check now expects 36 px. Expenses and Lessons cards (v1.331/v1.332) unchanged. Not tested on a real iPhone.
+
 ## v1.336 — Overview and Calendar on the design rules (cache v401)
 
 - Owner approved the sample ("Apply"). CSS only, no data or logic change.

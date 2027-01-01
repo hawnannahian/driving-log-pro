@@ -61,8 +61,17 @@ for(const [w,h] of [[390,844],[320,568]]){
   await ratio('.stu-seg [data-sf="due"]',4.5);
   await tab("log");await page.waitForTimeout(300);
   const chipH=await page.evaluate(()=>document.querySelector("#logChips button").getBoundingClientRect().height);
-  if(chipH<38)failures.push(`[${w}] Log filter height ${chipH}`);
+  if(chipH<36)failures.push(`[${w}] Log filter height ${chipH}`); // v1.337: 36px segments in a 40px track, like every switch
   await ratio('#logChips [data-lf="all"]',4.5);
+  // v1.337 Log on the design rules
+  const lg=await page.evaluate(()=>{const b=document.getElementById("addRecordBtn"),r=b.getBoundingClientRect();return {h:r.height,lbl:getComputedStyle(b,"::after").content}});
+  if(lg.h<44||lg.lbl!=='"Expense"')failures.push(`[${w}] Log add button ${lg.h}px ${lg.lbl}`);
+  for(const f of ["today","all"]){await page.click(`#logChips [data-lf="${f}"]`);await page.waitForTimeout(300);
+    const r=await page.evaluate(()=>{const cut=[...document.querySelectorAll("#logList .recordmain b")].filter(b=>b.offsetParent&&b.scrollWidth>b.clientWidth+1).map(b=>b.textContent);
+      const clash=[...document.querySelectorAll("#logList .payrow")].filter(p=>p.offsetParent).some(p=>{const m=p.querySelector(".markpaid").getBoundingClientRect();const s=p.querySelector(".recordmain small");const sb=s.getBoundingClientRect();const t={right:sb.right-parseFloat(getComputedStyle(s).paddingRight),bottom:sb.bottom};const v=document.createRange();v.selectNodeContents(p.querySelector(".recordvalue"));const vb=v.getClientRects()[0];return (t&&t.right>m.left+1&&t.bottom>m.top+1)||(vb&&m.top<vb.bottom-1)});
+      return {cut,clash}});
+    if(r.cut.length)failures.push(`[${w}] Log ${f} names cut: ${r.cut.join(", ")}`);
+    if(r.clash)failures.push(`[${w}] Log ${f}: Mark paid overlaps text`);}
   await tab("reports");await page.click('[data-rview-go="students"]');await page.waitForTimeout(300);
   const fs=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("studentReportSearch")).fontSize));
   if(fs<16)failures.push(`[${w}] report search font ${fs}px (iOS zooms below 16px)`);
