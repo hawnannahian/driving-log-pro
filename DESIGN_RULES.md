@@ -1,6 +1,6 @@
 # Driving Log Pro — design rules
 
-Approved by the owner on 2026-12-31 (step 2 of the design plan). Every tab moves to these rules one at a time, with a sample first. Done so far: Students (v1.334), Overview and Calendar (v1.336), Log (v1.337, no page title by owner request), Reports and Islamic (v1.338). All six tabs done.
+Approved by the owner on 2026-12-31 (step 2 of the design plan). Every tab moves to these rules one at a time, with a sample first. Done so far: Students (v1.334), Overview and Calendar (v1.336), Log (v1.337, no page title by owner request), Reports and Islamic (v1.338). All six tabs done. Forms and profile (v1.341).
 
 The tokens live in `styles.css` as `--ds-*` custom properties. Use them; do not add new hex colours.
 

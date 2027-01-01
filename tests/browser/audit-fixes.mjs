@@ -89,6 +89,25 @@ for(const [w,h] of [[390,844],[320,568]]){
   if(is.over)failures.push(`[${w}] Islamic category buttons overlap`);
   if(is.play<44)failures.push(`[${w}] Islamic play ${is.play}px`);
   if(is.fs<17)failures.push(`[${w}] dua title ${is.fs}px`);
+  // v1.341 forms, profile and small fixes
+  const ban=await page.evaluate(()=>document.querySelector("#islamic .isbanner h2").getBoundingClientRect().height);
+  if(ban>34)failures.push(`[${w}] Islamic banner title wraps (${ban}px)`);
+  await page.evaluate(()=>newRecord());await page.waitForTimeout(300);
+  const fm=await page.evaluate(()=>{const ins=[...document.querySelectorAll("#recordDialog .record-panel input:not([type=checkbox])")].filter(e=>e.offsetParent);const labs=[...document.querySelectorAll("#recordDialog .lessonfield")].filter(e=>e.offsetParent);return {low:ins.filter(e=>e.getBoundingClientRect().height<44).map(e=>e.id),small:labs.filter(e=>parseFloat(getComputedStyle(e).fontSize)<13).length,save:document.getElementById("saveRecord").getBoundingClientRect().height}});
+  if(fm.low.length)failures.push(`[${w}] lesson form fields under 44px: ${fm.low.join(",")}`);
+  if(fm.small)failures.push(`[${w}] ${fm.small} lesson form labels under 13px`);
+  if(fm.save<50)failures.push(`[${w}] Save button ${fm.save}px`);
+  await page.evaluate(()=>{document.getElementById("recordDialog").close();newExpense()});await page.waitForTimeout(300);
+  await page.evaluate(()=>document.getElementById("recordDialog").close());await page.waitForTimeout(200);await page.evaluate(()=>newRecord());await page.waitForTimeout(300);
+  const back=await page.evaluate(()=>getComputedStyle(document.getElementById("recordDialog")).backgroundColor);
+  if(back!=="rgb(242, 242, 247)")failures.push(`[${w}] lesson form after an expense keeps the expense style (${back})`);
+  await page.evaluate(()=>{document.getElementById("recordDialog").close();openProfile("s0")});await page.waitForTimeout(300);
+  const pn=await page.evaluate(()=>parseFloat(getComputedStyle(document.getElementById("profileName")).fontSize));
+  if(pn!==28)failures.push(`[${w}] profile name ${pn}px`);
+  await page.evaluate(()=>document.getElementById("profileDialog").close());
+  await tab("log");await page.waitForTimeout(300);
+  const row=await page.evaluate(()=>{const a=document.getElementById("addRecordBtn").getBoundingClientRect(),r=document.querySelector(".log-ring").getBoundingClientRect();return Math.abs((a.top+a.bottom)/2-(r.top+r.bottom)/2)});
+  if(row>12)failures.push(`[${w}] Log ring not beside + Expense (${row}px apart)`);
   // v1.339 line icons, one background, timeline lanes
   const ico=await page.evaluate(()=>[...document.querySelectorAll("#islamic .isrow .isico")].filter(e=>!e.querySelector("svg")).length);
   if(ico)failures.push(`[${w}] ${ico} Islamic rows without a line icon`);
