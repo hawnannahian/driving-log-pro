@@ -5510,7 +5510,70 @@ html,body{background:var(--ds-bg)!important}
 #calendar .tl .tlles .tlrow{padding-right:22px;min-width:0;max-width:100%}
 #calendar .tl .tlles .tlrow span{font-size:13px!important;font-weight:600!important;color:var(--ds-ink)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #calendar .tl .tlles .tlrow b,#calendar .tl .tlles small{font-size:12px!important}
-:root{--css-ver:340}
+/* v1.341 — New lesson form, expense form, profile, Log ring row, Full-Time cards, Islamic banner at 320 px on the design rules */
+/* forms: New lesson + New expense (#recordDialog) */
+#recordDialog:not([data-mode="expense"]),#recordDialog:not([data-mode="expense"]) #recordForm,#recordDialog:not([data-mode="expense"]) .dialoghead,#recordDialog:not([data-mode="expense"]) .dialogactions{background:var(--ds-bg)!important}
+#recordDialog:not([data-mode="expense"]) #recordTitle{font-size:22px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#recordDialog:not([data-mode="expense"]) .record-panel,#recordDialog:not([data-mode="expense"]) .record-toggle-paid,#recordDialog:not([data-mode="expense"]) .record-toggle-done,#recordDialog:not([data-mode="expense"]) .veh-opt{border-radius:var(--ds-r2)!important;border-color:transparent!important;box-shadow:none!important;background:var(--ds-card)!important}
+#recordDialog:not([data-mode="expense"]) .veh-opt.on{border-color:var(--ds-blue)!important}
+#recordDialog:not([data-mode="expense"]) .lessonfield,#recordDialog:not([data-mode="expense"]) .record-panel>label,#recordDialog:not([data-mode="expense"]) .record-subtitle,#recordDialog:not([data-mode="expense"]) .recent-students-label,#recordDialog:not([data-mode="expense"]) .payment-method-label,#recordDialog:not([data-mode="expense"]) .costfield{font-size:13px!important;font-weight:500!important;color:var(--ds-ink3)!important;text-transform:none!important;letter-spacing:0!important}
+#recordDialog:not([data-mode="expense"]) .record-panel input:not([type=checkbox]),#recordDialog:not([data-mode="expense"]) .record-panel select,#recordDialog:not([data-mode="expense"]) .record-panel textarea,#recordDialog:not([data-mode="expense"]) #fRate{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background:var(--ds-bg)!important;color:var(--ds-ink)!important;font-size:17px!important;font-weight:500!important;box-shadow:none!important}
+#recordDialog:not([data-mode="expense"]) .booking-mode-options{background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#recordDialog:not([data-mode="expense"]) .booking-mode-option{height:36px!important;border-radius:8px!important;font-size:15px!important;font-weight:500!important;color:var(--ds-ink2)!important}
+#recordDialog:not([data-mode="expense"]) .booking-mode-option.active{color:var(--ds-ink)!important;font-weight:600!important;background:#fff!important;box-shadow:0 1px 3px #0000001f!important}
+#recordDialog:not([data-mode="expense"]) #recentStudents button,#recordDialog:not([data-mode="expense"]) #amtQuick button{min-height:36px!important;border:0!important;border-radius:18px!important;background:var(--ds-fill)!important;color:var(--ds-ink)!important;font-size:15px!important;font-weight:500!important;padding:0 14px!important}
+#recordDialog:not([data-mode="expense"]) #durChips button{height:36px!important;border-radius:8px!important;font-size:15px!important;font-weight:500!important;background:var(--ds-fill)!important;color:var(--ds-ink)!important}
+#recordDialog:not([data-mode="expense"]) #durChips button.active{background:var(--ds-blue)!important;color:#fff!important;font-weight:600!important}
+#recordDialog:not([data-mode="expense"]) #recordDurationSummary{font-size:13px!important;font-weight:500!important;color:var(--ds-blue)!important;border:0!important;background:#E8F0FB!important}
+#recordDialog:not([data-mode="expense"]) .lesson-booking-preview{border-radius:var(--ds-r2)!important;background:#E8F0FB!important}
+#recordDialog:not([data-mode="expense"]) #lessonBookingPreviewTitle{font-size:15px!important;color:var(--ds-blue)!important}
+#recordDialog:not([data-mode="expense"]) #lessonBookingPreviewMeta{font-size:13px!important;color:var(--ds-ink2)!important}
+#recordDialog:not([data-mode="expense"]) .payment-option{min-height:44px!important;border-radius:var(--ds-r1)!important;font-size:15px!important;color:var(--ds-ink2)!important;border-color:var(--ds-line)!important}
+#recordDialog:not([data-mode="expense"]) .payment-option b{font-size:15px!important}
+#recordDialog:not([data-mode="expense"]) .payment-option.active,#recordDialog:not([data-mode="expense"]) .payment-option[aria-pressed="true"]{color:var(--ds-blue)!important;border-color:var(--ds-blue)!important;background:#E8F0FB!important}
+#recordDialog:not([data-mode="expense"]) .record-toggle-text b{font-size:17px!important;color:var(--ds-ink)!important}
+#recordDialog:not([data-mode="expense"]) .record-toggle-text small{font-size:13px!important;color:var(--ds-ink3)!important}
+#recordDialog:not([data-mode="expense"]) .dialogactions .btn{min-height:50px!important;border-radius:12px!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
+#recordDialog:not([data-mode="expense"]) .dialogactions .btn.ghost{background:var(--ds-fill)!important;border:0!important;color:var(--ds-blue)!important}
+#recordDialog:not([data-mode="expense"]) .dialogactions .btn.primary{background:var(--ds-blue)!important}
+#recordDialog .typechips{background:var(--ds-fill)!important;border-radius:var(--ds-r1)!important;padding:2px!important}
+#recordDialog .typechips button{border-radius:8px!important;color:var(--ds-ink2)!important}
+#recordDialog .typechips button.active{background:#fff!important;color:var(--ds-ink)!important;box-shadow:0 1px 3px #0000001f!important}
+#recordDialog .amount-hero{background:var(--ds-card)!important;border-radius:var(--ds-r2)!important}
+#recordDialog #fCost{font-size:40px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#recordDialog .veh-copy small,#recordDialog .veh-mo small,#recordDialog .cm-foot,#recordDialog #carMiniTitle{font-size:13px!important;color:var(--ds-ink3)!important}
+#recordDialog #expHistoryBtn{color:var(--ds-blue)!important;font-size:17px!important}
+/* profile */
+#profileDialog{background:var(--ds-bg)!important}
+#profileDialog .dialoghead{background:var(--ds-bg)!important}
+#profileDialog .dialoghead .iconbtn{background:var(--ds-fill)!important;border:0!important;color:var(--ds-ink2)!important}
+#profileDialog #profileName{font-size:28px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#profileDialog #profilePhone{font-size:15px!important;color:var(--ds-ink2)!important}
+#profileDialog .pchip{font-size:13px!important}
+#profileDialog .profileactions .btn{min-height:50px!important;border-radius:12px!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
+#profileDialog #profileAdd{background:var(--ds-blue)!important}
+#profileDialog #profileReceive{background:#E7F4EC!important;border:0!important;color:var(--ds-ok)!important}
+#profileDialog #profileMore{background:var(--ds-fill)!important;border:0!important;color:var(--ds-ink2)!important}
+#profileDialog .phero,#profileDialog .profilestats,#profileDialog .profile-overview-panel,#profileDialog .profile-activity-panel{border-radius:var(--ds-r2)!important;border-color:transparent!important;box-shadow:none!important;background:var(--ds-card)!important}
+#profileDialog .phero small,#profileDialog .profilestats .report span,#profileDialog .profile-overview-panel small,#profileDialog .profile-overview-panel header span,#profileDialog .profile-overview-next span,#profileDialog .profile-activity-panel small{font-size:13px!important;color:var(--ds-ink3)!important}
+#profileDialog .profilestats .report strong{font-size:22px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#profileDialog .profile-overview-panel h3,#profileDialog .profile-activity-panel h3{font-size:17px!important;font-weight:600!important;color:var(--ds-ink)!important}
+#profileDialog .profile-overview-course b,#profileDialog .profile-overview-next b{font-size:15px!important}
+#profileDialog .profile-overview-course strong{font-size:15px!important;color:var(--ds-blue)!important}
+#profileDialog .profile-overview-balance strong{color:var(--ds-warn)!important;font-size:28px!important;font-weight:700!important}
+#profileDialog .profile-activity-month b{font-size:12px!important}
+/* small items */
+#logRecordsPanel:not(.hidden):not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+#logRecordsPanel>*{grid-column:1/-1}
+#logRecordsPanel>.log-action-row{grid-column:2;grid-row:1;padding:0!important}
+#logRecordsPanel>.log-ring{grid-column:1;grid-row:1;min-width:0}
+#fullTimeStudentsPanel .ft-stat,#fullTimeStudentsPanel .ft-panel{border-radius:var(--ds-r2)!important;border-color:transparent!important;box-shadow:none!important}
+#fullTimeStudentsPanel .ft-stat span,#fullTimeStudentsPanel .ft-stat small,#fullTimeStudentsPanel .ft-muted{font-size:13px!important;color:var(--ds-ink3)!important}
+#fullTimeStudentsPanel .ft-stat b,#fullTimeStudentsPanel .ft-stat strong{font-size:22px!important;font-weight:700!important;color:var(--ds-ink)!important}
+#fullTimeStudentsPanel input,#fullTimeStudentsPanel #ftSearch{min-height:44px!important;border:0!important;border-radius:var(--ds-r1)!important;background:var(--ds-fill)!important;font-size:17px!important}
+#fullTimeStudentsPanel .ft-actions .btn,#fullTimeStudentsPanel .ft-actions label{min-height:44px!important;border-radius:var(--ds-r1)!important;font-size:15px!important}
+@media(max-width:360px){#islamic .isbanner h2{font-size:20px!important;white-space:nowrap}#islamic .isbanner p{font-size:13px!important;white-space:nowrap}}
+:root{--css-ver:341}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}

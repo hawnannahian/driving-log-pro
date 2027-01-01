@@ -24,6 +24,7 @@ for(const [w,h] of [[390,844],[320,568]]){
   const sm=await page.textContent("#smFullTime");if(sm!=="2 students")failures.push(`[${w}] settings row says "${sm}"`);
   if(process.env.SHOT)await page.evaluate(()=>document.querySelector('[data-sopen="fulltime"]').scrollIntoView({block:"center"})),await page.screenshot({path:`/tmp/sample/ft_menu_${w}.png`});
   await page.click('[data-sopen="fulltime"]');await page.waitForTimeout(300);
+  if(await page.evaluate(()=>{const p=document.getElementById("logRecordsPanel");return p&&p.offsetParent!==null}))failures.push(`[${w}] Log records still visible behind Settings`);
   if((await page.textContent("#settingsTitle"))!=="Old full-time register")failures.push(`[${w}] pane title wrong`);
   const rows=await page.evaluate(()=>[...document.querySelectorAll("#fullTimeStudentsPanel tbody tr")].filter(r=>r.offsetParent).length);
   if(rows!==2)failures.push(`[${w}] register shows ${rows} rows, expected 2`);

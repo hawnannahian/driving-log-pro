@@ -1,3 +1,12 @@
+## v1.341 — Forms and profile on the design rules, plus three small fixes (cache v406)
+
+- Owner approved the samples ("Yes"). CSS only, no data or logic change.
+- New lesson form (`#recordDialog` when not in expense mode): grey page background, borderless white panels (14 px corners), 44 px filled fields with 17 px text, 13 px field labels, shared switch for Single/Multiple Booking, 36 px student and duration chips, readable payment options (the grey "Course hours" text is now dark), 50 px Cancel/Save buttons.
+- Expense form: already iOS-style; only the type switch track, the amount card and small captions follow the rules.
+- Student profile: 28 px name, 15 px phone line, 50 px action buttons in one style, 22 px stat figures, amber 28 px outstanding figure, borderless 14 px cards, 13 px captions.
+- Log: the "All done" ring now sits on the same row as "+ Expense" (grid on `#logRecordsPanel`, which still hides when Settings opens). Old full-time register cards, search and buttons on the rules. Islamic banner title stays on one line at ≤360 px.
+- Tests: `audit-fixes.mjs` (form field height/labels/Save size, lesson form after an expense, profile name, Log ring row, banner title) and `ft-settings.mjs` (Log records hidden behind Settings). Not tested on a real iPhone.
+
 ## v1.340 — CSS cleanup, no visual change (cache v405)
 
 - Owner asked to clean up the old CSS. Done with an automatic, conservative pass (postcss), then checked by pixel comparison.
