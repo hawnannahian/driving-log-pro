@@ -1,3 +1,11 @@
+## v1.339 — One page background, calendar timeline fix, Islamic line icons (cache v404)
+
+- Owner approved the sample ("All").
+- Every tab now uses the design-rule background `--ds-bg` (#F2F2F7); Log is no longer beige.
+- Calendar day timeline bug: an old rule `#calendar .tlles.done,#calendar .tlles.past{position:relative}` (added for the green ✓) made finished lessons drop below the timeline, so with several lessons at the same time only the first was visible. Removed; blocks are absolutely placed again and the ✓ still shows. Blocks now show the student name first (13 px) and "1h · Paid · €" under it; the time range and car tag are hidden inside the block (the hour axis shows the time).
+- Islamic: the 11 emoji icons are drawn as blue line icons (`IS_ICO` / `isIco()` in islamic.js, emoji stays as fallback), also in the mini player. Content file unchanged.
+- `tests/browser/audit-fixes.mjs` extended. Not tested on a real iPhone.
+
 ## v1.338 — Reports and Islamic on the design rules; all six tabs done (cache v403)
 
 - Owner approved the samples ("Apply"). CSS only, no data or logic change.

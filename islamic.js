@@ -1,4 +1,6 @@
 "use strict";
+const IS_ICO={"🚗":'<path d="M5 16V11l2-5h10l2 5v5M3 11h18M5 16h14"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',"🏠":'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',"🛣️":'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>',"📖":'<path d="M12 6.5C10 5 7 4.5 4 5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v14"/>',"🌙":'<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>',"🛡️":'<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/><path d="M9 12l2 2 4-4"/>',"🚪":'<path d="M6 21V4h12v17M3 21h18M14.5 12.5h.01"/>',"🏁":'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',"🤲":'<path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 10.5V5.5a1.5 1.5 0 0 1 3 0V11M14 11V7.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5A5.5 5.5 0 0 1 5 14.5V12a1.5 1.5 0 0 1 3 0"/>',"✨":'<path d="M11 3l1.9 4.6L17.5 9.5l-4.6 1.9L11 16l-1.9-4.6L4.5 9.5l4.6-1.9zM18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>',"📜":'<path d="M8 4h10a2 2 0 0 1 0 4h-2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1h9M8 4a2 2 0 0 0-2 2v11M10 9h4M10 13h4"/>'};
+const isIco=x=>IS_ICO[x]?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+IS_ICO[x]+'</svg>':esc(x);
 // Islamic Companion tab (loaded after app.js; content is in islamic-content.js).
 // Saved data lives in state.islamic so JSON backup, restore and Cloud sync carry it:
 //   {v:1, fav:[dua ids], tasbih:{dhikr id:{n:count, t:target (0 = none)}}, tz:selected dhikr id}
@@ -23,7 +25,7 @@ const isTag=x=>`<em class="istag ${x.kind}">${x.kind==="quran"?"কুরআন"
 function isListHTML(){
  const d=isGet(),list=ISLAMIC_DUAS.filter(x=>isCat==="all"||(isCat==="fav"?d.fav.includes(x.id):x.tags.includes(isCat)));
  if(!list.length)return `<p class="emptynote">${isCat==="fav"?"No favourites yet. Tap ♡ on a dua to keep it here.":"Nothing in this category yet."}</p>`;
- return list.map(x=>{const fav=d.fav.includes(x.id);return `<div class="isrow"><button type="button" class="isrowmain" data-isopen="${x.id}"><span class="isico" aria-hidden="true">${x.icon}</span><span class="istxt"><b>${esc(x.bn)}</b><small>${isTag(x)}${esc(x.en)} · ${esc(x.refEn)}</small></span></button>
+ return list.map(x=>{const fav=d.fav.includes(x.id);return `<div class="isrow"><button type="button" class="isrowmain" data-isopen="${x.id}"><span class="isico" aria-hidden="true">${isIco(x.icon)}</span><span class="istxt"><b>${esc(x.bn)}</b><small>${isTag(x)}${esc(x.en)} · ${esc(x.refEn)}</small></span></button>
   <span class="isside">${x.audio?`<button type="button" class="isplay" data-isplay="${x.id}" aria-label="Play ${esc(x.en)}">${IS_PLAY}</button><small class="isdur">${isClock(x.audioLen)}</small>`:`<small class="isnoaudio">No audio yet</small>`}</span>
   <button type="button" class="isfav${fav?" on":""}" data-isfav="${x.id}" aria-pressed="${fav}" aria-label="${fav?"Remove from":"Add to"} Favorites">${IS_HEART}</button></div>`;}).join("");}
 
@@ -70,7 +72,7 @@ function isSyncAudio(){const a=$("duaAudio");if(!a)return;const id=a.dataset.dua
  document.querySelectorAll("[data-isseek]").forEach(r=>{if(document.activeElement!==r)r.value=dur?String(a.currentTime/dur*100):"0";});document.querySelectorAll("[data-iscur]").forEach(s=>{s.textContent=isClock(a.currentTime);});
  const show=!!x&&!$("islamic").classList.contains("hidden")&&(playing||a.currentTime>0&&!a.ended)&&!(isOpenId===id&&isView==="duas");
  $("isMini").classList.toggle("hidden",!show);document.body.classList.toggle("is-mini-on",show);
- if(show){$("isMiniOpen").querySelector(".isico").textContent=x.icon;$("isMiniTitle").textContent=x.bn;$("isMiniTime").textContent=`${isClock(a.currentTime)} / ${isClock(dur)}`;$("isMiniBar").style.width=(dur?a.currentTime/dur*100:0)+"%";$("isMiniPlay").dataset.isplay=id;$("isMiniOpen").dataset.isopen=id;}}
+ if(show){$("isMiniOpen").querySelector(".isico").innerHTML=isIco(x.icon);$("isMiniTitle").textContent=x.bn;$("isMiniTime").textContent=`${isClock(a.currentTime)} / ${isClock(dur)}`;$("isMiniBar").style.width=(dur?a.currentTime/dur*100:0)+"%";$("isMiniPlay").dataset.isplay=id;$("isMiniOpen").dataset.isopen=id;}}
 
 // One click handler for the whole tab.
 $("islamic").addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;const ds=t.dataset;
