@@ -5,6 +5,8 @@ Rules from `CLAUDE.md` still apply (fresh branches from latest `main`, draft PRs
 
 ## Recent handover entries
 
+- 2027-01-02 · v1.345 (cache v410): Fuel empty state explains tank fuel still in use when no fill-up/lesson yet this month (owner report, January 2027). Wording only. Tests: all unit + browser passed. Not run: real iPhone.
+
 - 2027-01-02 — v1.344: fuel calc — same-day odometer order bug fixed (`byReading`), new optional Fuel field `partial:true` for half fills (absent = full tank, backward compatible), full-tank method for L/100 km and €/km, nicer result tiles, usage-based fuel cost (avg € per lesson hour, 180 days, ≥10 h) in Log profit / After fuel and a Reports › Fuel "Fuel used" row; cash totals unchanged. Data: additive optional field only; no migration. Real iPhone not tested.
 
 - 2027-01-01 — v1.343: Purchase tile removed from the expense sheet (owner). Old Car Purchase records untouched and still counted; do not delete the type from TYPES/TYPE_LABEL/EXP_CAT_ORDER/#fType while such records exist. Real iPhone not tested.
