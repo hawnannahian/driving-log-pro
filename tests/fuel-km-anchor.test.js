@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert"),fs=require("fs");
 const app=fs.readFileSync(__dirname+"/../app.js","utf8");
 const grab=name=>{const i=app.indexOf("function "+name+"(");let d=0,j=app.indexOf("{",i);for(let k=j;k<app.length;k++){if(app[k]==="{")d++;else if(app[k]==="}"&&--d===0)return app.slice(i,k+1);}};
-const make=entries=>new Function("state","vehicles","vehId",[grab("withKmAnchors"),grab("carKmStats"),grab("kmStats")].join("\n")+";return{withKmAnchors,kmStats};")({entries},()=>[{id:"veh-m"},{id:"veh-a"}],e=>e.vehicle);
+const make=entries=>new Function("state","vehicles","vehId",[app.match(/^const byReading=.*$/m)[0],grab("withKmAnchors"),grab("carKmStats"),grab("kmStats")].join("\n")+";return{withKmAnchors,kmStats};")({entries},()=>[{id:"veh-m"},{id:"veh-a"}],e=>e.vehicle);
 const F=(id,date,cost,litres,km,vehicle="veh-m")=>({id,type:"Fuel",date,cost,litres,km,vehicle});
 test("a car with one reading this month uses the last earlier reading as start point",()=>{
   const nov=F("m0","2026-11-20",40,20,243100),late=F("m9","2026-11-28",20,10,0),dec=F("m1","2026-12-04",45,23,243400),entries=[nov,late,dec];

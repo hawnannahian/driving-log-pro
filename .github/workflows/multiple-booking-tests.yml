@@ -55,6 +55,8 @@ jobs:
         run: node tests/browser/ft-settings.mjs
       - name: Expense pages polish
         run: node tests/browser/expense-polish.mjs
+      - name: Fuel calculation (same-day order, full tank)
+        run: node tests/browser/fuel-calc.mjs
       - name: Accounting invariants (seeded synthetic data)
         run: node tests/browser/accounting-invariants.mjs
       - name: Prepaid list by student

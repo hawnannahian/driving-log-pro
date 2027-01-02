@@ -5,7 +5,7 @@ test("v1.197: Fuel form has an optional Litres field and the report tiles exist"
   assert.ok(!/id="fLitres"[^>]*required/.test(html));
 });
 test("v1.197: litres is saved only on Fuel records and only when > 0 (old records keep working)",()=>{
-  assert.match(app,/if\(type==="Fuel"\)\{const lt=num\(\$\("fLitres"\)\.value\);if\(lt>0\)e\.litres=round2\(lt\);\}/);
+  assert.match(app,/if\(type==="Fuel"\)\{const lt=num\(\$\("fLitres"\)\.value\);if\(lt>0\)e\.litres=round2\(lt\);if\(!\$\("fFull"\)\.checked\)e\.partial=true;\}/);
 });
 test("v1.197: consumption needs litres on every fill-up in the odometer span",()=>{
   assert.match(app,/lAll=fe\.length>0&&fe\.every\(e=>Number\(e\.litres\)>0\)/);
