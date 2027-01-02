@@ -60,5 +60,9 @@ await page.evaluate(()=>{const s=$("periodValue");if(![...s.options].some(o=>o.v
 const rp=await page.evaluate(()=>[$("rProfit").textContent,$("rExpenses").textContent].map(x=>x.replace(/\s/g," ")));
 eq(rp,["55,60 €","0,00 €"],"January: profit = 70 € taught − ≈14,40 € fuel used; money spent 0 €");
 eq(await page.evaluate(()=>[...document.querySelectorAll("#carCostTable th[scope=row]")].some(th=>th.textContent==="Fuel used ≈")),true,"car table shows fuel used");
+// v1.345: no fuel bought yet this month and no lessons taught yet → say the tank fuel is still in use, not "add a fill-up"
+await page.evaluate(()=>{state.entries=state.entries.filter(e=>!String(e.date).startsWith("2027-01"));save();document.querySelector('[data-rview-go="fuel"]').click();const A=vehicles().find(v=>/auto/i.test(v.transmission))||vehicles()[1];fuelCar=A.id;render();});await page.waitForTimeout(500);
+const em=await page.evaluate(()=>[!$("fuelEmpty").classList.contains("hidden"),$("fuelEmptyTitle").textContent,$("fuelEmptyText").textContent.replace(/\s/g," ")]);
+eq(em[0],true,"empty card shown");eq(/fuel bought · January 2027/.test(em[1]),true,"title says no fuel bought");eq(/still using fuel from earlier fill-ups.*≈ 6,61 €/.test(em[2]),true,"shows the tank is still in use with the average");
 await browser.close();server.close();
 if(failures.length){console.error("FAIL\n"+failures.join("\n"));process.exit(1);}console.log("fuel-calc: ok");

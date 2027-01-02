@@ -1,3 +1,7 @@
+## v1.345 — 2027-01-02 (cache v410)
+
+- Reports › Fuel empty state: when a car has a fuel average (≥10 lesson hours in 6 months) but no fill-up and no taught lesson yet this month, the card says "No fuel bought · <month>" and explains the tank fuel from earlier fill-ups is still in use, with the ≈ €/lesson-hour average; it fills in as "Fuel used" after the first lesson. Wording only; no calculation or data change. Test: `tests/browser/fuel-calc.mjs`.
+
 ## v1.344 — Fuel calculation fixed, "Full tank" switch, fuel counted when used (cache v409)
 
 - A developer reported a fuel-calculation problem; owner: "Solve it. I usually fill full tank but sometimes half".
