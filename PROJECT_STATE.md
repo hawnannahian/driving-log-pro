@@ -1,3 +1,11 @@
+## v1.345 — Payment invariants test, distinct prepaid course names, receipt Undo (cache v410)
+
+- New CI test `tests/browser/payment-invariants.mjs` (60 seeded synthetic scenarios): due/over identity (`due - over = price - paid - retained`, never negative, never both), Total paid = course payments + retained receipts + individual paid lessons, void/un-void changes Total paid by exactly the amount, receipt removal lowers Total paid by exactly the receipt, Outstanding = sum of course dues + unpaid individual lessons. Mutation-checked: ignoring retained receipts in `courseDue` or ignoring `voidedAt` makes it fail.
+- Courses auto-named "Prepaid payment" now display as "Prepaid · 26 Dec 2026 · 4 h" (`courseTitle`; the stored name is unchanged), so several prepaid courses can be told apart.
+- "Remove receipt" now shows an Undo toast that restores the same receipt fields.
+- No storage or accounting change. Not tested on a real iPhone.
+- Still open (by choice): a button to move an overpayment to another course (today: remove the payment, then Record payment on the right course; both undoable), a merge-conflict warning, void for the remaining hard deletes (empty course delete is undoable but can still come back from a stale sync copy).
+
 ## v1.344 — Fuel calculation fixed, "Full tank" switch, fuel counted when used (cache v409)
 
 - A developer reported a fuel-calculation problem; owner: "Solve it. I usually fill full tank but sometimes half".

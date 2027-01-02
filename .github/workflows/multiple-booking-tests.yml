@@ -67,3 +67,5 @@ jobs:
         run: node tests/browser/payment-void.mjs
       - name: Remove course with lessons
         run: node tests/browser/course-remove.mjs
+      - name: Payment accounting invariants
+        run: node tests/browser/payment-invariants.mjs
