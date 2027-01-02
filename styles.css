@@ -5622,7 +5622,7 @@ html,body{background:var(--ds-bg)!important}
 #reports #fuelCars button[aria-pressed="true"]{background:#fff!important;color:var(--ds-ink)!important;font-weight:600!important;box-shadow:0 1px 3px #0000001f!important}
 #reports #fuelAdd{min-height:50px!important;border-radius:12px!important;background:var(--ds-blue)!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
 #fuelRows .fr-used>span{min-width:0;padding-right:12px}
-:root{--css-ver:345}
+:root{--css-ver:346}
 
 /* v1.317/v1.318 — prepaid balance by student (list opens under the card) */
 #reports .dashmini .prepaid-toggle{cursor:default;position:relative}
