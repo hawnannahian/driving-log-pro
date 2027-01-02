@@ -134,7 +134,7 @@
         </div>
         <p class="ap-cap" id="logExpCapt">Where the money went</p>
         <ul class="ap-list" id="logExpCats"></ul>
-        <p class="ap-note">Profit is based on lessons taught, paid or not. Same rule as Reports.</p>
+        <p class="ap-note">Profit is based on lessons taught, paid or not. Fuel counts when it is used (your average cost per lesson hour), not when you buy it.</p>
       </section>
       <section class="log-summary log-hero log-exp log-les log-apl hidden" id="logLesHero" aria-label="Lessons taught by car">
         <div class="ap-nav"><button type="button" class="ap-link" id="logLesPrev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg><span id="logLesPrevL">Previous</span></button><button type="button" class="ap-link" id="logLesNext"><span id="logLesNextL">Next</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -154,10 +154,10 @@
         </ul>
         <p class="ap-cap">After fuel</p>
         <ul class="ap-list ap-plain">
-          <li class="ap-row"><span class="ap-n">Fuel spent</span><b id="logLesF">0,00 €</b></li>
+          <li class="ap-row"><span class="ap-n"><span id="logLesFL">Fuel used</span><small id="logLesFNote">estimate · average cost per lesson hour</small></span><b id="logLesF">0,00 €</b></li>
           <li class="ap-row ap-total"><span class="ap-n">Left after fuel</span><b id="logLesL">0,00 €</b></li>
         </ul>
-        <p class="ap-note">Only lessons already taught. Only fuel is taken off, not other costs.</p>
+        <p class="ap-note">Only lessons already taught. Only fuel is taken off, as the fuel these lessons used (average cost per hour), not other costs.</p>
       </section>
       <div class="log-list-heading"><h3 id="logListTitle">Records</h3><button type="button" class="log-exp-clear hidden" id="logExpClear">Show all</button><span id="logResultCount">0 records</span><label class="log-sort"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg><select id="logSort" aria-label="Sort records"><option value="latest">Latest first</option><option value="oldest">Oldest first</option><option value="amount">Highest amount</option><option value="outstanding">Highest outstanding</option></select></label></div>
       <div id="logList" class="recordlist empty">No records yet.</div>
@@ -308,7 +308,7 @@
             <p class="pr-foot">Used every day instead of the mosque or calculated times. Friday uses the Jum’a time. A blank time falls back to the automatic time.</p>
           </div>
         </div>
-        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.343</p>
+        <p class="app-version" data-spane="menu" id="appVersion">Driving Log Pro · Version v1.344</p>
         <p class="settings-note" data-spane="menu">These settings are saved with your app data and included in backup and sync. Lesson timer and completed-hour accounting are not affected.</p>
       </section>
     </section>
@@ -347,12 +347,12 @@
           <div class="rs-row"><i class="rs-ic ic-b" aria-hidden="true">＋</i><span>Profit from lessons</span><b id="rProfit">€0.00</b></div>
           <div class="rs-row"><i class="rs-ic ic-p" aria-hidden="true">€</i><span>Cash left</span><b id="rCashAfter">€0.00</b></div>
         </div>
-        <p class="rs-foot">Profit = lessons taught − money spent. Cash left = money received − money spent. Received can be higher than taught because students often pay in advance, and that money only becomes profit when the lesson is taught.</p>
+        <p class="rs-foot">Profit = lessons taught − costs, with fuel counted when it is used (your average fuel cost per lesson hour, not the day you buy it). Cash left = money received − money spent. Received can be higher than taught because students often pay in advance, and that money only becomes profit when the lesson is taught.</p>
         <div class="dashactions" data-rview="summary"><button type="button" class="chipbtn" id="exportPdf">⇩ PDF</button><button type="button" class="chipbtn" id="dashCsv">⇩ CSV</button><button type="button" class="chipbtn" id="dashShare">↗ Share</button><button type="button" class="chipbtn" id="dashPrint">⎙ Print</button></div>
         <div class="hero-hidden" hidden><span>Outstanding</span><b id="rUnpaid" class="owe">€0.00</b></div>
       </section>
       <section class="rep-due hidden" data-rview="summary" id="repDue" aria-labelledby="repDueTitle"><div class="rep-due-head"><span id="repDueTitle">Collect money</span><em id="repDueTotal"></em></div><div class="rep-due-list" id="repDueList"></div></section>
-      <section class="carcost hidden" data-rview="summary" id="carCost" aria-labelledby="carCostTitle"><div class="cc-head"><h3 id="carCostTitle">Results by car</h3><span id="carCostWhen"></span></div><div class="cc-scroll"><table id="carCostTable"></table></div><p class="cc-note hidden" id="carCostNote">* Some fill-ups have no litres, so litres are incomplete.</p></section>
+      <section class="carcost hidden" data-rview="summary" id="carCost" aria-labelledby="carCostTitle"><div class="cc-head"><h3 id="carCostTitle">Results by car</h3><span id="carCostWhen"></span></div><div class="cc-scroll"><table id="carCostTable"></table></div><p class="cc-note hidden" id="carCostNote">* Some fill-ups have no litres, so litres are incomplete.</p><p class="cc-note hidden" id="carCostUsedNote">Profit counts fuel as used (≈ your average cost per lesson hour). "Fuel bought" and "Total cost" are what you paid in this period.</p></section>
       <div class="reportgrid dashmini" data-rview="summary">
         <article class="report rep-t" data-ico="◷" data-col="2563eb"><span>Driving hours</span><strong id="rHours">0 h</strong></article>
         <article class="report rep-t" data-ico="✓" data-col="16a34a"><span>Completed lessons</span><strong id="rCount">0</strong></article>
@@ -372,6 +372,7 @@
           <div><span>Lesson hours done</span><b id="rFuelHours">–</b></div>
           <div class="fh-split hidden" id="fuelHoursSplit" aria-label="Lesson hours by car"><div class="fh-bar" id="fuelHoursBar"></div><div class="fh-legend" id="fuelHoursLegend"></div></div>
           <div><span>Fuel cost per lesson hour</span><b id="rFuelHour">–</b></div>
+          <div class="fr-used"><span>Fuel used<small id="fuelUsedNote"></small></span><b id="rFuelUsed">–</b></div>
         </div>
         <div class="fuel-empty hidden" id="fuelEmpty"><b id="fuelEmptyTitle"></b><p>Add a fill-up with litres and odometer to see your costs.</p></div>
         <button type="button" class="btn primary fuel-add" id="fuelAdd">Add fuel</button>
@@ -538,6 +539,7 @@
         <p class="course-rate-note hidden" id="courseRateNote" role="status"></p>
         <label class="kmfield litresfield">Litres (L)<input type="text" data-dec id="fLitres" min="0" step=".01" inputmode="decimal" enterkeyhint="next" placeholder="e.g. 18.78"></label>
         <label class="kmfield litresfield">Price per litre (€/L)<input type="text" data-dec id="fPPL" min="0" step=".001" inputmode="decimal" enterkeyhint="next" placeholder="Auto"></label>
+        <label class="kmfield litresfield fullfield">Full tank<input type="checkbox" id="fFull" role="switch" checked aria-describedby="fFullHint"><span class="sr-only" id="fFullHint">Turn off if you only filled part of the tank</span></label>
         <label class="kmfield">Odometer (km)<input type="text" data-dec id="fKm" min="0" step=".1" inputmode="decimal" enterkeyhint="done" placeholder="e.g. 42 150"></label>
         <div class="odo-live wide hidden" id="odoLive" aria-live="polite"><p class="odo-last" id="odoLast"></p><div class="odo-calc" id="odoCalc"></div><p class="odo-status" id="odoStatus"></p><button type="button" class="odo-fix hidden" id="odoFix"></button></div>
         <section class="lessonfield wide payment-method hidden" id="paymentMethodRow" aria-label="Payment method">
@@ -695,6 +697,6 @@
     <button type="button" class="tab" data-tab="islamic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6.5 20v-6.5c0-3 2.5-5 5.5-6.5 3 1.5 5.5 3.5 5.5 6.5V20"/><path d="M12 4.5v2.5"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/><path d="M3.5 20v-8M20.5 20v-8"/></svg><span>Islamic</span></button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer><span>Driving Log Pro</span><span>Personal business manager · v1.343</span></footer>
+  <footer><span>Driving Log Pro</span><span>Personal business manager · v1.344</span></footer>
 </body>
 </html>

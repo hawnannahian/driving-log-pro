@@ -46,8 +46,9 @@ function dashCount(el,val,fmt){if(!el)return;const from=Number(el.dataset.v),sho
 function renderDashboard(){return typeof withRC=="function"?withRC(drawDashboard):drawDashboard();}
 function drawDashboard(){
  const p=$("period")?.value||"month",v=$("periodValue")?.value||"",s=dashStats(p,v);
- dashCount($("rIncome"),s.rev,euro);dashCount($("rExpenses"),s.exp,euro);dashCount($("rProfit"),s.net,euro);dashCount($("rCashAfter"),dashRound(s.col-s.exp),euro);dashCount($("rCollected"),s.col,euro);dashCount($("rUnpaid"),s.out,euro);
- $("rProfit").classList.toggle("neg",s.net<0);
+ dashCount($("rIncome"),s.rev,euro);dashCount($("rExpenses"),s.exp,euro);const net=typeof fuelAdj==="function"?dashRound(s.net-fuelAdj(state.entries.filter(e=>inSel(e.date,p,v)))):s.net; // v1.344: profit counts fuel as used; money spent and cash left stay as bought
+ dashCount($("rProfit"),net,euro);dashCount($("rCashAfter"),dashRound(s.col-s.exp),euro);dashCount($("rCollected"),s.col,euro);dashCount($("rUnpaid"),s.out,euro);
+ $("rProfit").classList.toggle("neg",net<0);
  $("rHours").textContent=fmtH(s.hours)+" h";$("rCount").textContent=String(s.lessons);$("rStudents").textContent=String(s.students);$("rAvg").textContent=s.hours>0?euro(s.rev/s.hours):"–";
  try{dashSeg(p);dashDelta(p,v,s);dashDue();}catch(err){}
  dashInsights(p,v,s);dashStudentPerformance(p,v);dashAttendanceInsights(p,v);dashDonut(s);dashWeeks();dashHealth(p,v,s);dashHeat(p,v);}
